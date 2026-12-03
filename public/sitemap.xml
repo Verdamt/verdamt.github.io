@@ -5,25 +5,18 @@
 >
   <url>
     <loc>https://verdamt.github.io/</loc>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://verdamt.github.io/assets/logo.jpeg</image:loc>
-      <image:title>Verdamt-Snipe Spider-V Emblem by Samasta-Baskara</image:title>
-      <image:caption>Official logo for Verdamt-Snipe v0.4.2 ANTARES async web security framework created by Samasta-Baskara.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://verdamt.github.io/assets/textual_cockpit_v042.png</image:loc>
-      <image:title>Verdamt-Snipe v0.4.2 ANTARES Hybrid Textual TUI Cockpit</image:title>
-      <image:caption>Adaptive 30 FPS Textual and Rich terminal cockpit with live RPS sparklines and pipeline progress.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://verdamt.github.io/assets/doctor_preflight_v042.png</image:loc>
-      <image:title>Verdamt-Snipe v0.4.2 snipe --doctor Preflight Diagnostics</image:title>
-      <image:caption>Honest preflight readiness check verifying Python 3.15+, Rust snipe-rs, Go verdamt-engine Proto v4, and 10 Go binaries.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://verdamt.github.io/assets/html_report_v042.png</image:loc>
-      <image:title>Verdamt-Snipe v0.4.2 Interactive HTML Security Report</image:title>
-      <image:caption>PEP 750 auto-escaped interactive HTML security report with CVSS v3.1, OWASP Top 10:2021, and verdamt.evidence/v1 proofs.</image:caption>
     </image:image>
   </url>
 </urlset>
