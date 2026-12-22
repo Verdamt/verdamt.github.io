@@ -6,6 +6,7 @@ import { HeroSection } from './components/HeroSection'
 import { RevealInView } from './components/MotionPrimitives'
 import { Navbar } from './components/Navbar'
 import { ProductShowcase } from './components/ProductShowcase'
+import { ProjectsBackground } from './components/ProjectsBackground'
 import {
   ECOSYSTEM_INDEX,
   ENGINEERING_PRINCIPLES,
@@ -90,31 +91,71 @@ export function App() {
           <HeroSection lang={lang} tags={tags} />
 
           {/* Flagship Projects Showcase */}
-          <section id="projects" className="py-20 sm:py-28">
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <RevealInView className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div className="max-w-2xl">
-                  <SectionEyebrow
-                    index="I"
-                    label={lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
-                  />
-                  <h2
-                    className="font-editorial mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl"
-                    style={{ color: 'var(--ink)' }}
-                  >
-                    {lang === 'id'
-                      ? 'Dua proyek open-source, satu standar rekayasa.'
-                      : 'Two open-source projects, one engineering bar.'}
-                  </h2>
+          <section id="projects" className="projects-myth-section overflow-hidden pt-14 pb-22 md:pt-22 sm:pb-28">
+            <ProjectsBackground />
+
+            <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+              {/* Centered Monumental Pantheon Header framed between Atlas (left) & Winged Deity (right) */}
+              <RevealInView className="mx-auto flex flex-col items-center justify-center pt-56 pb-4 text-center md:min-h-[310px] md:max-w-md md:pt-10 md:pb-10 lg:min-h-[350px] lg:max-w-lg xl:min-h-[395px] xl:max-w-2xl">
+                <div className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase">
+                  <span aria-hidden="true" className="h-px w-6" style={{ backgroundColor: 'rgba(242, 239, 233, 0.34)' }} />
+                  <span style={{ color: 'var(--gold-bright)' }}>I</span>
+                  <span aria-hidden="true" className="h-1 w-1 rotate-45" style={{ backgroundColor: 'rgba(242, 239, 233, 0.72)' }} />
+                  <span style={{ color: 'var(--ink)' }}>
+                    {lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
+                  </span>
+                  <span aria-hidden="true" className="h-px w-6" style={{ backgroundColor: 'rgba(242, 239, 233, 0.34)' }} />
                 </div>
-                <p className="max-w-md text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+
+                <h2
+                  className="font-editorial mt-4 text-[2.25rem] font-normal leading-[1.06] sm:mt-5 sm:text-[2.6rem] lg:text-[2.85rem] xl:text-[3.5rem]"
+                  style={{
+                    color: 'var(--ink)',
+                    textShadow: '0 4px 28px rgba(2, 3, 5, 0.9)',
+                  }}
+                >
+                  {lang === 'id'
+                    ? 'Dua proyek open-source, satu standar rekayasa.'
+                    : 'Two open-source projects, one engineering bar.'}
+                </h2>
+
+                <p
+                  className="mt-4 max-w-md text-sm leading-relaxed xl:max-w-xl xl:text-[15px]"
+                  style={{
+                    color: 'var(--ink-2)',
+                    textShadow: '0 2px 18px rgba(2, 3, 5, 0.92)',
+                  }}
+                >
                   {lang === 'id'
                     ? 'Setiap proyek memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
                     : 'Each project maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
                 </p>
+
+                {/* Subtle Alabaster-White & Antique-Gold Pediment Rule */}
+                <div aria-hidden="true" className="mt-7 flex items-center justify-center gap-3">
+                  <span
+                    className="h-px w-14 sm:w-20"
+                    style={{
+                      background: 'linear-gradient(to right, transparent, rgba(242, 239, 233, 0.42))',
+                    }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rotate-45 border"
+                    style={{
+                      backgroundColor: '#020305',
+                      borderColor: 'rgba(242, 239, 233, 0.72)',
+                    }}
+                  />
+                  <span
+                    className="h-px w-14 sm:w-20"
+                    style={{
+                      background: 'linear-gradient(to left, transparent, rgba(242, 239, 233, 0.42))',
+                    }}
+                  />
+                </div>
               </RevealInView>
 
-              <div className="mt-12 space-y-8">
+              <div className="mt-8 space-y-8 sm:mt-12">
                 {FLAGSHIP_PRODUCTS.map((product) => (
                   <ProductShowcase
                     key={product.id}

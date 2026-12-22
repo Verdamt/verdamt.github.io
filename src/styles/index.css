@@ -124,6 +124,151 @@
   mask-image: radial-gradient(ellipse 96% 90% at 52% 46%, #000 28%, transparent 94%);
 }
 
+/* Section I — Flagship Projects Mythology Observatory Backdrop */
+.projects-myth-section {
+  position: relative;
+  background-color: var(--bg);
+}
+
+.projects-blueprint-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 233, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 174, 116, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 22%, transparent 92%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 22%, transparent 92%);
+}
+
+/* Full-body flanking mythological relief plates (Atlas left, Winged Deity right) */
+.projects-pantheon-stage {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: min(1440px, 100%);
+  height: 495px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 84%, transparent 100%);
+}
+
+.projects-myth-atlas,
+.projects-myth-deity {
+  position: absolute;
+  top: 0;
+  height: 490px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0.94;
+  mix-blend-mode: lighten;
+  filter: contrast(1.07) brightness(1.05);
+}
+
+.projects-myth-atlas {
+  left: 16px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 100%);
+}
+
+.projects-myth-deity {
+  right: 16px;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 8%, #000 76%, transparent 100%);
+}
+
+@media (max-width: 1279px) {
+  .projects-pantheon-stage {
+    height: 415px;
+  }
+  .projects-myth-atlas,
+  .projects-myth-deity {
+    height: 410px;
+  }
+  .projects-myth-atlas {
+    left: -12px;
+  }
+  .projects-myth-deity {
+    right: -12px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .projects-pantheon-stage {
+    height: 350px;
+  }
+  .projects-myth-atlas,
+  .projects-myth-deity {
+    height: 345px;
+    opacity: 0.9;
+  }
+  .projects-myth-atlas {
+    left: -14px;
+  }
+  .projects-myth-deity {
+    right: -14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects-pantheon-stage {
+    top: 30px;
+    height: 255px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 80%, transparent 100%);
+  }
+  .projects-myth-atlas,
+  .projects-myth-deity {
+    height: 250px;
+    opacity: 0.94;
+  }
+  .projects-myth-atlas {
+    left: 2px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  }
+  .projects-myth-deity {
+    right: 2px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 8%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  }
+}
+
+/* Subtle alabaster-white + obsidian-black chiaroscuro glass plate for Section I showcase cards */
+.project-showcase-plate {
+  background-color: rgba(11, 13, 19, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(242, 239, 233, 0.14);
+  box-shadow:
+    0 1px 0 rgba(242, 239, 233, 0.14) inset,
+    0 -1px 0 rgba(2, 3, 5, 0.9) inset,
+    0 32px 68px -24px rgba(2, 3, 5, 0.96);
+}
+
+.project-showcase-plate::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(242, 239, 233, 0.42) 32%,
+    rgba(227, 206, 157, 0.52) 50%,
+    rgba(242, 239, 233, 0.42) 68%,
+    transparent 100%
+  );
+  opacity: 0.78;
+}
+
+.project-showcase-plate:hover {
+  background-color: rgba(13, 16, 23, 0.88);
+  border-color: rgba(200, 174, 116, 0.36);
+  box-shadow:
+    0 1px 0 rgba(242, 239, 233, 0.2) inset,
+    0 36px 76px -22px rgba(2, 3, 5, 0.98);
+}
+
 /* Full-Span Precision Observatory Astrolabe Positioning & Ultra-Slow Orbits */
 .hero-astrolabe-wrap {
   position: absolute;

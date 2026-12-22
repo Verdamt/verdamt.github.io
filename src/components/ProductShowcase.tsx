@@ -29,7 +29,7 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
   return (
     <RevealInView>
       <article
-        className="studio-plate spotlight-surface rounded-xl p-6 sm:p-9 lg:p-11"
+        className="studio-plate project-showcase-plate spotlight-surface rounded-xl p-6 sm:p-9 lg:p-11"
         onMouseMove={handleSpotlight}
       >
         <div className="relative z-10 grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
