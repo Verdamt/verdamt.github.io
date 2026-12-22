@@ -3,7 +3,13 @@ import { type Lang, STUDIO_LINKS } from '../data/studio'
 
 export function Footer({ lang }: { lang: Lang }) {
   return (
-    <footer className="border-t py-14" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)' }}>
+    <footer
+      className="relative z-10 border-t py-14 backdrop-blur-[2px]"
+      style={{
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        backgroundColor: 'rgba(6, 13, 28, 0.34)',
+      }}
+    >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">

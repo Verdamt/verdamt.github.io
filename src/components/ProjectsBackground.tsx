@@ -34,16 +34,23 @@ export function ProjectsBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* 1. Dominant Deep Midnight-Navy Base Canvas (rich, moody regal navy matching VERDAMT Crest) */}
+      {/* 1. Continuous Dominant Deep Midnight-Navy Base Canvas (Section I -> Section IV -> Footer) */}
       <div
         className="absolute inset-0"
         style={{
           background: [
-            'radial-gradient(ellipse 92% 52% at 50% 6%, rgba(20, 44, 92, 0.54) 0%, rgba(12, 27, 58, 0.42) 44%, rgba(7, 16, 36, 0.26) 76%, transparent 100%)',
-            'radial-gradient(ellipse 76% 48% at 14% 48%, rgba(16, 36, 78, 0.46) 0%, rgba(9, 21, 46, 0.26) 55%, transparent 86%)',
-            'radial-gradient(ellipse 76% 48% at 86% 62%, rgba(16, 36, 78, 0.46) 0%, rgba(9, 21, 46, 0.26) 55%, transparent 86%)',
-            'radial-gradient(ellipse 84% 42% at 50% 96%, rgba(15, 34, 72, 0.42) 0%, rgba(8, 18, 40, 0.28) 56%, transparent 92%)',
-            'linear-gradient(180deg, #060c18 0%, #09142a 22%, #081124 56%, #091328 84%, #060a14 100%)',
+            /* Section I canopy wash */
+            'radial-gradient(ellipse 90% 24% at 50% 4%, rgba(20, 44, 92, 0.56) 0%, rgba(12, 27, 58, 0.42) 44%, transparent 86%)',
+            /* Section I -> II left/right staggered washes */
+            'radial-gradient(ellipse 74% 22% at 14% 26%, rgba(17, 38, 82, 0.48) 0%, rgba(9, 21, 46, 0.26) 54%, transparent 86%)',
+            'radial-gradient(ellipse 74% 22% at 86% 40%, rgba(17, 38, 82, 0.48) 0%, rgba(9, 21, 46, 0.26) 54%, transparent 86%)',
+            /* Section II -> III mid-lower washes */
+            'radial-gradient(ellipse 76% 22% at 20% 60%, rgba(16, 36, 78, 0.46) 0%, rgba(9, 21, 46, 0.24) 54%, transparent 86%)',
+            'radial-gradient(ellipse 76% 22% at 82% 76%, rgba(16, 36, 78, 0.46) 0%, rgba(9, 21, 46, 0.24) 54%, transparent 86%)',
+            /* Section IV & Footer grounding wash */
+            'radial-gradient(ellipse 84% 18% at 50% 96%, rgba(16, 36, 76, 0.46) 0%, rgba(8, 18, 40, 0.28) 56%, transparent 92%)',
+            /* Deep continuous vertical navy base */
+            'linear-gradient(180deg, #060c18 0%, #09142a 14%, #081124 38%, #091328 64%, #081124 86%, #060b16 100%)',
           ].join(', '),
         }}
       />
@@ -53,22 +60,25 @@ export function ProjectsBackground() {
         className="absolute inset-0"
         style={{
           background: [
-            /* Deep black museum plinth transitions at top & bottom borders */
-            'linear-gradient(to bottom, rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.36) 5%, transparent 12%)',
-            'linear-gradient(to top, rgba(3, 5, 10, 0.95) 0%, rgba(3, 5, 10, 0.4) 5.5%, transparent 13%)',
-            /* Crisp dark architectural outer corner shadows for sculpted depth */
-            'radial-gradient(ellipse 30% 24% at 0% 0%, rgba(2, 4, 8, 0.82) 0%, transparent 74%)',
-            'radial-gradient(ellipse 30% 24% at 100% 0%, rgba(2, 4, 8, 0.82) 0%, transparent 74%)',
-            /* Subtle central dark shadow spine anchoring the showcase card stack */
-            'radial-gradient(ellipse 54% 42% at 50% 60%, rgba(2, 4, 8, 0.56) 0%, transparent 78%)',
+            /* Top recessed plinth shadow seamlessly transitioning from Hero marquee */
+            'linear-gradient(to bottom, rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.34) 2.2%, transparent 5.5%)',
+            /* Bottom deep plinth vignette closing the Footer */
+            'linear-gradient(to top, rgba(2, 4, 8, 0.92) 0%, rgba(2, 4, 8, 0.34) 3%, transparent 7%)',
+            /* Outer top corner sculptural shadows */
+            'radial-gradient(ellipse 28% 12% at 0% 0%, rgba(2, 4, 8, 0.82) 0%, transparent 74%)',
+            'radial-gradient(ellipse 28% 12% at 100% 0%, rgba(2, 4, 8, 0.82) 0%, transparent 74%)',
+            /* Subtle central shadow spine anchoring the main content blocks */
+            'radial-gradient(ellipse 52% 22% at 50% 24%, rgba(2, 4, 8, 0.48) 0%, transparent 78%)',
+            'radial-gradient(ellipse 52% 22% at 50% 58%, rgba(2, 4, 8, 0.46) 0%, transparent 78%)',
+            'radial-gradient(ellipse 54% 18% at 50% 88%, rgba(2, 4, 8, 0.44) 0%, transparent 78%)',
           ].join(', '),
         }}
       />
 
-      {/* 3. Crisp White & Black Engraved Architectural Blueprint Grid */}
+      {/* 3. Continuous Crisp White & Pitch-Black Engraved Blueprint Grid (Sections I -> Footer) */}
       <div className="projects-blueprint-grid" />
 
-      {/* 4. Upper Monumental Architectural Observatory SVG (Pure White & Pitch-Black Linework on Full Navy) */}
+      {/* 4. Upper Monumental Architectural Observatory SVG (Section I Canopy) */}
       <div className="absolute inset-x-0 top-0 mx-auto h-[660px] max-w-[1480px]">
         <svg
           viewBox="0 0 1440 660"
@@ -88,15 +98,13 @@ export function ProjectsBackground() {
             </mask>
           </defs>
 
-          {/* Symmetrical Dark-Black Geometric Wing Facets & Architectural Louver Ribs (smooth bottom fade into navy) */}
+          {/* Symmetrical Dark-Black Geometric Wing Facets & Architectural Louver Ribs */}
           <g mask="url(#wingFadeMask)">
             <polygon points="0,30 356,30 142,418 0,418" fill="#03060C" fillOpacity="0.54" />
             <polygon points="1440,30 1084,30 1298,418 1440,418" fill="#03060C" fillOpacity="0.54" />
 
-            {/* Diagonal Architectural Sightlines & Geometric Wing Ribs (White + Carved Black Shadow Offset) */}
             {flankRays.map((r) => (
               <g key={r.idx}>
-                {/* Left architectural rib */}
                 <line
                   x1={24 + r.step}
                   y1="32"
@@ -115,7 +123,6 @@ export function ProjectsBackground() {
                   strokeOpacity={r.idx === 0 || r.idx === 6 ? '0.24' : '0.11'}
                   strokeWidth="1"
                 />
-                {/* Right architectural rib */}
                 <line
                   x1={1416 - r.step}
                   y1="32"
@@ -138,13 +145,13 @@ export function ProjectsBackground() {
             ))}
           </g>
 
-          {/* Carved Pitch-Black Shadow Offset + Razor-Sharp Alabaster-White Top Architrave Double Rules */}
+          {/* Carved Pitch-Black Shadow Offset + Alabaster-White Top Architrave Double Rules */}
           <line x1="56" y1="30" x2="1384" y2="30" stroke="#020408" strokeOpacity="0.96" strokeWidth="2.5" />
           <line x1="56" y1="28" x2="1384" y2="28" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1.2" />
           <line x1="112" y1="39" x2="1328" y2="39" stroke="#020408" strokeOpacity="0.88" strokeWidth="2" />
           <line x1="112" y1="37" x2="1328" y2="37" stroke="#F2EFE9" strokeOpacity="0.14" strokeWidth="1" />
 
-          {/* Calibrated Architectural Frieze Graduation Ticks (White & Soft Ivory) */}
+          {/* Calibrated Architectural Frieze Graduation Ticks */}
           {lintelTicks.map((t) => (
             <line
               key={t.i}
@@ -158,7 +165,7 @@ export function ProjectsBackground() {
             />
           ))}
 
-          {/* Center Pediment Apex Diamond (Pitch-Black Core + Crisp White Edge) */}
+          {/* Center Pediment Apex Diamond */}
           <polygon
             points="720,15 728,28 720,41 712,28"
             fill="#020408"
@@ -168,7 +175,7 @@ export function ProjectsBackground() {
           />
           <circle cx="720" cy="28" r="2.2" fill="#FFFFFF" fillOpacity="0.88" />
 
-          {/* Corner Architectural L-Brackets + Pitch-Black Recessed Drop */}
+          {/* Corner Architectural L-Brackets */}
           <g stroke="#020408" strokeOpacity="0.92" strokeWidth="3">
             <path d="M 57 62 L 57 30 L 89 30" />
             <path d="M 1383 62 L 1383 30 L 1351 30" />
@@ -178,7 +185,7 @@ export function ProjectsBackground() {
             <path d="M 1384 60 L 1384 28 L 1352 28" />
           </g>
 
-          {/* Grand Celestial Vault Concentric Arcs (Crisp White + Carved Black Shadow + Dashed Meridians) */}
+          {/* Grand Celestial Vault Concentric Arcs */}
           <path
             d="M 180 587 A 540 540 0 0 1 1260 587"
             stroke="#020408"
@@ -205,7 +212,7 @@ export function ProjectsBackground() {
             strokeWidth="1.1"
           />
 
-          {/* Azimuth Degree Graduation Notches along the Outer Celestial Vault */}
+          {/* Azimuth Degree Graduation Notches */}
           {vaultTicks.map((t) => (
             <line
               key={t.i}
@@ -214,7 +221,7 @@ export function ProjectsBackground() {
               x2={t.x2}
               y2={t.y2}
               stroke="#FFFFFF"
-              strokeOpacity={t.major ? '0.54' : '0.22'}
+              strokeOpacity={t.major ? '0.46' : '0.18'}
               strokeWidth={t.major ? '1.35' : '0.9'}
             />
           ))}
@@ -227,7 +234,7 @@ export function ProjectsBackground() {
             ry="136"
             transform="rotate(-8 720 275)"
             stroke="#FFFFFF"
-            strokeOpacity="0.18"
+            strokeOpacity="0.16"
             strokeWidth="1.1"
           />
           <ellipse
@@ -247,31 +254,30 @@ export function ProjectsBackground() {
             ry="136"
             transform="rotate(8 720 275)"
             stroke="#F2EFE9"
-            strokeOpacity="0.16"
+            strokeOpacity="0.14"
             strokeWidth="1"
             strokeDasharray="5 9"
           />
 
-          {/* Horizontal Horizon Datum Rule with Flanking Reticle Nodes */}
+          {/* Horizontal Horizon Datum Rule with Flanking Medallion Reticle Nodes */}
           <line x1="92" y1="277" x2="1348" y2="277" stroke="#020408" strokeOpacity="0.78" strokeWidth="2" />
-          <line x1="92" y1="275" x2="1348" y2="275" stroke="#FFFFFF" strokeOpacity="0.16" strokeWidth="1" />
+          <line x1="92" y1="275" x2="1348" y2="275" stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="1" />
 
-          {/* Left & Right Symmetrical White/Black Architectural Medallion Nodes on the Horizon Axis */}
           {[250, 1190].map((cx) => (
             <g key={cx}>
-              <circle cx={cx} cy="275" r="24" fill="#020408" fillOpacity="0.65" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1.2" />
-              <circle cx={cx} cy="275" r="14" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="2 4" />
-              <line x1={cx - 34} y1="275" x2={cx + 34} y2="275" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1" />
-              <line x1={cx} y1="241" x2={cx} y2="309" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1" />
+              <circle cx={cx} cy="275" r="24" fill="#020408" fillOpacity="0.65" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1.2" />
+              <circle cx={cx} cy="275" r="14" stroke="#FFFFFF" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="2 4" />
+              <line x1={cx - 34} y1="275" x2={cx + 34} y2="275" stroke="#FFFFFF" strokeOpacity="0.36" strokeWidth="1" />
+              <line x1={cx} y1="241" x2={cx} y2="309" stroke="#FFFFFF" strokeOpacity="0.36" strokeWidth="1" />
               <polygon
                 points={`${cx},269 ${cx + 6},275 ${cx},281 ${cx - 6},275`}
                 fill="#FFFFFF"
-                fillOpacity="0.88"
+                fillOpacity="0.86"
               />
             </g>
           ))}
 
-          {/* Precision Crosshair Reticles & Crisp White Starlight Glints */}
+          {/* Precision Crosshair Reticles & Starlight Glints */}
           {[
             [442, 118],
             [998, 118],
@@ -281,9 +287,9 @@ export function ProjectsBackground() {
             [918, 76],
           ].map(([x, y], idx) => (
             <g key={idx}>
-              <circle cx={x} cy={y} r={idx < 2 ? '2' : '1.4'} fill="#FFFFFF" fillOpacity={idx < 2 ? '0.78' : '0.52'} />
+              <circle cx={x} cy={y} r={idx < 2 ? '2' : '1.4'} fill="#FFFFFF" fillOpacity={idx < 2 ? '0.72' : '0.46'} />
               {idx < 2 && (
-                <g stroke="#FFFFFF" strokeOpacity="0.34" strokeWidth="0.9">
+                <g stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="0.9">
                   <line x1={x - 7} y1={y} x2={x + 7} y2={y} />
                   <line x1={x} y1={y - 7} x2={x} y2={y + 7} />
                 </g>
@@ -291,87 +297,104 @@ export function ProjectsBackground() {
             </g>
           ))}
 
-          {/* Crisp 4-Point White Engraved Zenith Star directly above Section Eyebrow */}
+          {/* Crisp 4-Point White Engraved Zenith Star */}
           <g stroke="#020408" strokeOpacity="0.9" strokeWidth="3">
             <line x1="709" y1="74" x2="731" y2="74" />
             <line x1="720" y1="63" x2="720" y2="85" />
           </g>
-          <g stroke="#FFFFFF" strokeOpacity="0.82" strokeWidth="1.2">
+          <g stroke="#FFFFFF" strokeOpacity="0.78" strokeWidth="1.2">
             <line x1="710" y1="74" x2="730" y2="74" />
             <line x1="720" y1="64" x2="720" y2="84" />
           </g>
-          <circle cx="720" cy="74" r="2.2" fill="#FFFFFF" fillOpacity="0.96" />
+          <circle cx="720" cy="74" r="2.2" fill="#FFFFFF" fillOpacity="0.92" />
         </svg>
       </div>
 
-      {/* 5. Full-Height Architectural White & Pitch-Black Double-Rule Side Pilasters */}
+      {/* 5. Unbroken Full-Height Architectural White & Pitch-Black Double-Rule Side Pilasters (Section I -> Footer) */}
       <div className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-[1560px] -translate-x-1/2">
-        {/* Left Double Pilaster (Crisp White Hairline + Deep Pitch-Black Shadow Groove + Accent Nodes) */}
         <div
           className="absolute inset-y-12 left-2.5 hidden w-px xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 12%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 88%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 4%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 96%, transparent)',
           }}
         />
         <div
           className="absolute inset-y-12 left-[12px] hidden w-[2px] xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 14%, rgba(2, 4, 8, 0.92) 86%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 5%, rgba(2, 4, 8, 0.92) 95%, transparent)',
           }}
         />
         <div
           className="absolute inset-y-24 left-[20px] hidden w-px xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 8%, rgba(255, 255, 255, 0.11) 92%, transparent)',
           }}
         />
 
-        {/* Right Double Pilaster */}
         <div
           className="absolute inset-y-12 right-2.5 hidden w-px xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 12%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 88%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 4%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 96%, transparent)',
           }}
         />
         <div
           className="absolute inset-y-12 right-[12px] hidden w-[2px] xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 14%, rgba(2, 4, 8, 0.92) 86%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 5%, rgba(2, 4, 8, 0.92) 95%, transparent)',
           }}
         />
         <div
           className="absolute inset-y-24 right-[20px] hidden w-px xl:block"
           style={{
             background:
-              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, transparent)',
+              'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 8%, rgba(255, 255, 255, 0.11) 92%, transparent)',
           }}
         />
       </div>
 
-      {/* 6. Mid-Section Subtle Architectural Divider Rings (Peeking cleanly between Card 1 & Card 2) */}
-      <div className="pointer-events-none absolute inset-x-0 top-[54%] mx-auto h-[320px] max-w-[1440px] -translate-y-1/2 opacity-75">
+      {/* 6. Rhythmic Architectural Datum & Compass Bands across Sections II & III/IV */}
+      <div className="pointer-events-none absolute inset-x-0 top-[39%] mx-auto h-[340px] max-w-[1520px] -translate-y-1/2 opacity-80">
         <svg
-          viewBox="0 0 1440 320"
+          viewBox="0 0 1440 340"
           preserveAspectRatio="xMidYMid slice"
           className="h-full w-full"
           fill="none"
           shapeRendering="geometricPrecision"
         >
-          <line x1="40" y1="162" x2="1400" y2="162" stroke="#020408" strokeOpacity="0.92" strokeWidth="2.4" />
-          <line x1="40" y1="160" x2="1400" y2="160" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />
-          <circle cx="720" cy="160" r="140" stroke="#FFFFFF" strokeOpacity="0.11" strokeWidth="1" strokeDasharray="4 8" />
-          <polygon points="36,154 42,160 36,166 30,160" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.46" strokeWidth="1.1" />
-          <polygon points="1404,154 1410,160 1404,166 1398,160" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.46" strokeWidth="1.1" />
+          <line x1="36" y1="172" x2="1404" y2="172" stroke="#020408" strokeOpacity="0.92" strokeWidth="2.4" />
+          <line x1="36" y1="170" x2="1404" y2="170" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />
+          <circle cx="720" cy="170" r="156" stroke="#020408" strokeOpacity="0.6" strokeWidth="2" />
+          <circle cx="720" cy="170" r="156" stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="4 8" />
+          <ellipse cx="720" cy="170" rx="440" ry="74" stroke="#FFFFFF" strokeOpacity="0.09" strokeWidth="1" />
+          <polygon points="36,164 42,170 36,176 30,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
+          <polygon points="1404,164 1410,170 1404,176 1398,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
         </svg>
       </div>
 
-      {/* 7. Lower-Section Celestial Meridian Compass & Pitch-Black/White Plinth */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[520px] max-w-[1440px] opacity-85">
+      <div className="pointer-events-none absolute inset-x-0 top-[67.5%] mx-auto h-[340px] max-w-[1520px] -translate-y-1/2 opacity-80">
+        <svg
+          viewBox="0 0 1440 340"
+          preserveAspectRatio="xMidYMid slice"
+          className="h-full w-full"
+          fill="none"
+          shapeRendering="geometricPrecision"
+        >
+          <line x1="36" y1="172" x2="1404" y2="172" stroke="#020408" strokeOpacity="0.92" strokeWidth="2.4" />
+          <line x1="36" y1="170" x2="1404" y2="170" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />
+          <circle cx="240" cy="170" r="96" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 8" />
+          <circle cx="1200" cy="170" r="96" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 8" />
+          <polygon points="36,164 42,170 36,176 30,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
+          <polygon points="1404,164 1410,170 1404,176 1398,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
+        </svg>
+      </div>
+
+      {/* 7. Lower-Section Celestial Meridian Compass & Pitch-Black/White Plinth (Closing Footer) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[520px] max-w-[1480px] opacity-85">
         <svg
           viewBox="0 0 1440 520"
           preserveAspectRatio="xMidYMax slice"
@@ -383,7 +406,7 @@ export function ProjectsBackground() {
           <circle cx="720" cy="486" r="410" stroke="#FFFFFF" strokeOpacity="0.17" strokeWidth="1.2" />
           <circle cx="720" cy="486" r="392" stroke="#F2EFE9" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="3 10" />
           <circle cx="720" cy="486" r="256" stroke="#FFFFFF" strokeOpacity="0.11" strokeWidth="1" />
-          {/* Bottom Plinth Rule (Carved Black + Crisp White + Diamond Anchor) */}
+          {/* Bottom Plinth Rule */}
           <line x1="72" y1="490" x2="1368" y2="490" stroke="#020408" strokeOpacity="0.96" strokeWidth="2.6" />
           <line x1="72" y1="488" x2="1368" y2="488" stroke="#FFFFFF" strokeOpacity="0.26" strokeWidth="1.15" />
           <polygon

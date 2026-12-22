@@ -90,11 +90,13 @@ export function App() {
           {/* Editorial Split Architectural Hero + Hairline Facts Strip */}
           <HeroSection lang={lang} tags={tags} />
 
-          {/* Flagship Projects Showcase */}
-          <section id="projects" className="projects-myth-section overflow-hidden pt-20 pb-22 sm:pt-24 sm:pb-28">
+          {/* Unified Deep-Navy Architectural Observatory Canvas: Section I -> IV -> Footer */}
+          <div className="projects-myth-section relative overflow-hidden">
             <ProjectsBackground />
 
-            <div className="relative z-10 mx-auto max-w-[1560px] px-3 sm:px-6 lg:px-7 xl:px-9">
+            {/* Flagship Projects Showcase */}
+            <section id="projects" className="relative z-10 pt-20 pb-22 sm:pt-24 sm:pb-28">
+              <div className="mx-auto max-w-[1560px] px-3 sm:px-6 lg:px-7 xl:px-9">
               {/* Centered Monumental Architectural Header on Full-Navy Observatory Canvas */}
               <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pt-6 pb-4 text-center sm:pt-10 sm:pb-8">
                 <div className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase">
@@ -172,8 +174,8 @@ export function App() {
           {/* Engineering Principles — Unified 2x2 Architectural Hairline Grid */}
           <section
             id="principles"
-            className="border-t py-20 sm:py-28"
-            style={{ borderColor: 'var(--border)' }}
+            className="relative z-10 border-t py-20 sm:py-28"
+            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView className="max-w-2xl">
@@ -194,8 +196,7 @@ export function App() {
               {/* 4-Column Native Systems Stack Disciplines */}
               <RevealInView className="mt-11">
                 <div
-                  className="grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-4"
-                  style={{ backgroundColor: 'var(--recessed)', borderColor: 'var(--border)' }}
+                  className="project-showcase-plate grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-4"
                 >
                   {STACK_DISCIPLINES.map((disc, idx) => {
                     const borderCls =
@@ -209,8 +210,8 @@ export function App() {
                     return (
                       <div
                         key={disc.lang}
-                        className={`p-5 transition-colors hover:bg-[var(--gold-soft)]/45 ${borderCls}`}
-                        style={{ borderColor: 'var(--border)' }}
+                        className={`p-5 transition-colors hover:bg-white/[0.04] ${borderCls}`}
+                        style={{ borderColor: 'rgba(255, 255, 255, 0.09)' }}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-sm font-semibold" style={{ color: 'var(--gold-bright)' }}>
@@ -234,8 +235,7 @@ export function App() {
 
               <RevealInView className="mt-6">
                 <div
-                  className="studio-plate spotlight-surface grid overflow-hidden rounded-xl md:grid-cols-2"
-                  style={{ borderColor: 'var(--border)' }}
+                  className="studio-plate project-showcase-plate spotlight-surface grid overflow-hidden rounded-xl md:grid-cols-2"
                   onMouseMove={handleSpotlight}
                 >
                   {ENGINEERING_PRINCIPLES.map((p, idx) => {
@@ -251,7 +251,7 @@ export function App() {
                     <div
                       key={p.num}
                       className={`p-7 sm:p-9 ${cellBorder}`}
-                      style={{ borderColor: 'var(--border)' }}
+                      style={{ borderColor: 'rgba(255, 255, 255, 0.09)' }}
                     >
                       <span
                         className="font-mono text-xs font-semibold tracking-[0.18em]"
@@ -276,8 +276,8 @@ export function App() {
           {/* Ecosystem Directory */}
           <section
             id="ecosystem"
-            className="border-t py-20 sm:py-24"
-            style={{ borderColor: 'var(--border)' }}
+            className="relative z-10 border-t py-20 sm:py-24"
+            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView>
@@ -294,7 +294,7 @@ export function App() {
                     : 'Direct index of live endpoints & repositories.'}
                 </h2>
 
-                <div className="studio-plate mt-8 overflow-x-auto rounded-xl p-2 sm:p-4">
+                <div className="studio-plate project-showcase-plate mt-8 overflow-x-auto rounded-xl p-2 sm:p-4">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead>
                       <tr className="border-b font-mono text-[11px] uppercase tracking-[0.12em]" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
@@ -359,8 +359,8 @@ export function App() {
           {/* Lab & Founder Plate */}
           <section
             id="about"
-            className="border-t py-18 sm:py-22"
-            style={{ borderColor: 'var(--border)' }}
+            className="relative z-10 border-t py-18 sm:py-22"
+            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView>
@@ -368,7 +368,7 @@ export function App() {
                   itemScope
                   itemType="https://schema.org/Person"
                   onMouseMove={handleSpotlight}
-                  className="crest-frame spotlight-surface flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
+                  className="crest-frame project-showcase-plate spotlight-surface flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
                 >
                   <span aria-hidden="true" className="crest-corner crest-corner-tl" />
                   <span aria-hidden="true" className="crest-corner crest-corner-tr" />
@@ -436,9 +436,10 @@ export function App() {
               </RevealInView>
             </div>
           </section>
-        </main>
 
-        <Footer lang={lang} />
+            <Footer lang={lang} />
+          </div>
+        </main>
       </div>
     </MotionConfig>
   )
