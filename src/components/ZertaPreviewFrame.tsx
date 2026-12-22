@@ -15,7 +15,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
   return (
     <div
-      className="frame-shadow relative flex aspect-[16/11] w-full flex-col justify-between overflow-hidden rounded-lg border p-3.5 sm:p-4"
+      className="frame-shadow relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-lg border p-3.5 sm:p-4"
       style={{
         backgroundColor: '#090b0f',
         borderColor: 'var(--border)',

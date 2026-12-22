@@ -94,7 +94,7 @@ export function App() {
           <section id="projects" className="projects-myth-section overflow-hidden pt-20 pb-22 sm:pt-24 sm:pb-28">
             <ProjectsBackground />
 
-            <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+            <div className="relative z-10 mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-7 xl:px-9">
               {/* Centered Monumental Architectural Header on Full-Navy Observatory Canvas */}
               <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pt-6 pb-4 text-center sm:pt-10 sm:pb-8">
                 <div className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase">

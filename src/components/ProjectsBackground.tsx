@@ -305,24 +305,24 @@ export function ProjectsBackground() {
       </div>
 
       {/* 5. Full-Height Architectural White & Pitch-Black Double-Rule Side Pilasters */}
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-[1440px] -translate-x-1/2">
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-[1560px] -translate-x-1/2">
         {/* Left Double Pilaster (Crisp White Hairline + Deep Pitch-Black Shadow Groove + Accent Nodes) */}
         <div
-          className="absolute inset-y-12 left-4 hidden w-px xl:block"
+          className="absolute inset-y-12 left-2.5 hidden w-px xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 12%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 88%, transparent)',
           }}
         />
         <div
-          className="absolute inset-y-12 left-[18px] hidden w-[2px] xl:block"
+          className="absolute inset-y-12 left-[12px] hidden w-[2px] xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 14%, rgba(2, 4, 8, 0.92) 86%, transparent)',
           }}
         />
         <div
-          className="absolute inset-y-24 left-[28px] hidden w-px xl:block"
+          className="absolute inset-y-24 left-[20px] hidden w-px xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, transparent)',
@@ -331,21 +331,21 @@ export function ProjectsBackground() {
 
         {/* Right Double Pilaster */}
         <div
-          className="absolute inset-y-12 right-4 hidden w-px xl:block"
+          className="absolute inset-y-12 right-2.5 hidden w-px xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 12%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.24) 88%, transparent)',
           }}
         />
         <div
-          className="absolute inset-y-12 right-[18px] hidden w-[2px] xl:block"
+          className="absolute inset-y-12 right-[12px] hidden w-[2px] xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(2, 4, 8, 0.96) 14%, rgba(2, 4, 8, 0.92) 86%, transparent)',
           }}
         />
         <div
-          className="absolute inset-y-24 right-[28px] hidden w-px xl:block"
+          className="absolute inset-y-24 right-[20px] hidden w-px xl:block"
           style={{
             background:
               'linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, transparent)',

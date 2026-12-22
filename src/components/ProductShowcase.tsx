@@ -149,63 +149,61 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
               <div
                 aria-hidden={isPreview}
                 inert={isPreview}
-                className={`swipe-slide-panel col-start-1 row-start-1 flex h-full flex-col justify-between ${
+                className={`swipe-slide-panel col-start-1 row-start-1 flex h-full flex-col justify-center gap-6 ${
                   isPreview
                     ? 'pointer-events-none -translate-x-[104%] opacity-0'
                     : 'pointer-events-auto translate-x-0 opacity-100'
                 }`}
               >
-                <div>
-                  {/* 3 Verified Metrics Strip */}
-                  <div
-                    className="grid grid-cols-3 divide-x rounded-md border"
-                    style={{
-                      backgroundColor: 'rgba(6, 10, 20, 0.85)',
-                      borderColor: 'rgba(255, 255, 255, 0.09)',
-                    }}
-                  >
-                    {product.metrics.map((m) => (
-                      <div key={m.value} className="px-2.5 py-3 xl:px-3.5">
-                        <div
-                          className="tabular font-mono text-[15px] font-semibold xl:text-[17px]"
-                          style={{ color: 'var(--ink)' }}
-                        >
-                          {m.value}
-                        </div>
-                        <div className="mt-0.5 text-[10.5px] leading-snug xl:text-[11px]" style={{ color: 'var(--muted)' }}>
-                          {pick(m.label, lang)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Key Capabilities */}
-                  <ul className="mt-4 space-y-2.5">
-                    {product.highlights.map((hl) => (
-                      <li
-                        key={hl.en}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed xl:text-[13px]"
-                        style={{ color: 'var(--ink-2)' }}
+                {/* 3 Verified Metrics Strip */}
+                <div
+                  className="grid grid-cols-3 divide-x rounded-md border"
+                  style={{
+                    backgroundColor: 'rgba(6, 10, 20, 0.85)',
+                    borderColor: 'rgba(255, 255, 255, 0.09)',
+                  }}
+                >
+                  {product.metrics.map((m) => (
+                    <div key={m.value} className="px-3 py-3.5 xl:px-4 xl:py-4">
+                      <div
+                        className="tabular font-mono text-base font-semibold xl:text-[19px]"
+                        style={{ color: 'var(--ink)' }}
                       >
-                        <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                          style={{ color: 'var(--gold)' }}
-                        />
-                        <span>{pick(hl, lang)}</span>
-                      </li>
-                    ))}
-                  </ul>
+                        {m.value}
+                      </div>
+                      <div className="mt-1 text-[10.5px] leading-snug xl:text-[11.5px]" style={{ color: 'var(--muted)' }}>
+                        {pick(m.label, lang)}
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
+                {/* Key Capabilities */}
+                <ul className="space-y-3">
+                  {product.highlights.map((hl) => (
+                    <li
+                      key={hl.en}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed xl:text-[13.5px]"
+                      style={{ color: 'var(--ink-2)' }}
+                    >
+                      <Check
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                        style={{ color: 'var(--gold)' }}
+                      />
+                      <span>{pick(hl, lang)}</span>
+                    </li>
+                  ))}
+                </ul>
+
                 {/* Stack Tags */}
-                <div className="mt-4 flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-2">
                   {product.stack.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-sm border px-2.5 py-1 font-mono text-[10.5px]"
+                      className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
                       style={{
                         backgroundColor: 'rgba(8, 14, 28, 0.82)',
-                        borderColor: 'rgba(255, 255, 255, 0.08)',
+                        borderColor: 'rgba(255, 255, 255, 0.09)',
                         color: 'var(--ink-2)',
                       }}
                     >
