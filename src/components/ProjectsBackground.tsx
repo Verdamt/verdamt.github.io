@@ -1,3 +1,102 @@
+const DIVIDER_TICKS = Array.from({ length: 33 }, (_, i) => {
+  const x = 240 + i * 30
+  const major = i % 4 === 0
+  const center = i === 16
+  return { i, x, major, center }
+})
+
+/**
+ * Centered architectural architrave separator echoing Section I's observatory canopy:
+ * carved pitch-black & crisp white double-rule, calibrated ticks, diamond apex,
+ * 4-point zenith star, and subtle flanking compass arcs — aligned in DOM flow
+ * so it stays pixel-perfect across desktop and mobile.
+ */
+export function SectionDivider({ compact = false }: { compact?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none relative mx-auto w-full max-w-[1480px] select-none overflow-hidden ${
+        compact ? 'h-[78px] sm:h-[92px]' : 'h-[92px] sm:h-[112px]'
+      }`}
+    >
+      <svg
+        viewBox="0 0 1440 112"
+        preserveAspectRatio="xMidYMin slice"
+        className="h-full w-full"
+        fill="none"
+        shapeRendering="geometricPrecision"
+      >
+        {/* Subtle Celestial Vault Echo Arc beneath the Architrave */}
+        <path
+          d="M 300 112 A 480 480 0 0 1 1140 112"
+          stroke="#FFFFFF"
+          strokeOpacity="0.12"
+          strokeWidth="1"
+          strokeDasharray="4 9"
+        />
+        <ellipse
+          cx="720"
+          cy="112"
+          rx="310"
+          ry="58"
+          stroke="#FFFFFF"
+          strokeOpacity="0.1"
+          strokeWidth="1"
+        />
+
+        {/* Carved Pitch-Black Shadow Offset + Crisp White Top Architrave Double Rules */}
+        <line x1="56" y1="30" x2="1384" y2="30" stroke="#020408" strokeOpacity="0.96" strokeWidth="2.5" />
+        <line x1="56" y1="28" x2="1384" y2="28" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1.15" />
+        <line x1="140" y1="39" x2="1300" y2="39" stroke="#020408" strokeOpacity="0.86" strokeWidth="2" />
+        <line x1="140" y1="37" x2="1300" y2="37" stroke="#F2EFE9" strokeOpacity="0.13" strokeWidth="1" />
+
+        {/* Calibrated Frieze Graduation Ticks */}
+        {DIVIDER_TICKS.map((t) => (
+          <line
+            key={t.i}
+            x1={t.x}
+            y1="28"
+            x2={t.x}
+            y2={t.center ? '50' : t.major ? '42' : '35'}
+            stroke="#FFFFFF"
+            strokeOpacity={t.center ? '0.78' : t.major ? '0.36' : '0.15'}
+            strokeWidth={t.center ? '1.5' : t.major ? '1.15' : '0.9'}
+          />
+        ))}
+
+        {/* Flanking End-Cap Diamonds */}
+        <polygon points="56,22 62,28 56,34 50,28" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.46" strokeWidth="1.1" />
+        <polygon points="1384,22 1390,28 1384,34 1378,28" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.46" strokeWidth="1.1" />
+
+        {/* Center Pediment Apex Diamond */}
+        <polygon
+          points="720,15 728,28 720,41 712,28"
+          fill="#020408"
+          stroke="#FFFFFF"
+          strokeOpacity="0.72"
+          strokeWidth="1.35"
+        />
+        <circle cx="720" cy="28" r="2.1" fill="#FFFFFF" fillOpacity="0.9" />
+
+        {/* Crisp 4-Point White Engraved Zenith Star */}
+        <g stroke="#020408" strokeOpacity="0.9" strokeWidth="3">
+          <line x1="710" y1="74" x2="730" y2="74" />
+          <line x1="720" y1="64" x2="720" y2="84" />
+        </g>
+        <g stroke="#FFFFFF" strokeOpacity="0.78" strokeWidth="1.15">
+          <line x1="711" y1="74" x2="729" y2="74" />
+          <line x1="720" y1="65" x2="720" y2="83" />
+        </g>
+        <circle cx="720" cy="74" r="2" fill="#FFFFFF" fillOpacity="0.92" />
+
+        {/* Subtle Starlight Glints flanking the Zenith Star */}
+        <circle cx="520" cy="74" r="1.4" fill="#FFFFFF" fillOpacity="0.44" />
+        <circle cx="920" cy="74" r="1.4" fill="#FFFFFF" fillOpacity="0.44" />
+      </svg>
+    </div>
+  )
+}
+
 export function ProjectsBackground() {
   // Precision calibrated frieze tick marks along the upper architrave
   const lintelTicks = Array.from({ length: 41 }, (_, i) => {
@@ -357,43 +456,7 @@ export function ProjectsBackground() {
         />
       </div>
 
-      {/* 6. Rhythmic Architectural Datum & Compass Bands across Sections II & III/IV */}
-      <div className="pointer-events-none absolute inset-x-0 top-[39%] mx-auto h-[340px] max-w-[1520px] -translate-y-1/2 opacity-80">
-        <svg
-          viewBox="0 0 1440 340"
-          preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full"
-          fill="none"
-          shapeRendering="geometricPrecision"
-        >
-          <line x1="36" y1="172" x2="1404" y2="172" stroke="#020408" strokeOpacity="0.92" strokeWidth="2.4" />
-          <line x1="36" y1="170" x2="1404" y2="170" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />
-          <circle cx="720" cy="170" r="156" stroke="#020408" strokeOpacity="0.6" strokeWidth="2" />
-          <circle cx="720" cy="170" r="156" stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="4 8" />
-          <ellipse cx="720" cy="170" rx="440" ry="74" stroke="#FFFFFF" strokeOpacity="0.09" strokeWidth="1" />
-          <polygon points="36,164 42,170 36,176 30,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
-          <polygon points="1404,164 1410,170 1404,176 1398,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
-        </svg>
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-0 top-[67.5%] mx-auto h-[340px] max-w-[1520px] -translate-y-1/2 opacity-80">
-        <svg
-          viewBox="0 0 1440 340"
-          preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full"
-          fill="none"
-          shapeRendering="geometricPrecision"
-        >
-          <line x1="36" y1="172" x2="1404" y2="172" stroke="#020408" strokeOpacity="0.92" strokeWidth="2.4" />
-          <line x1="36" y1="170" x2="1404" y2="170" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />
-          <circle cx="240" cy="170" r="96" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 8" />
-          <circle cx="1200" cy="170" r="96" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 8" />
-          <polygon points="36,164 42,170 36,176 30,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
-          <polygon points="1404,164 1410,170 1404,176 1398,170" fill="#020408" stroke="#FFFFFF" strokeOpacity="0.48" strokeWidth="1.1" />
-        </svg>
-      </div>
-
-      {/* 7. Lower-Section Celestial Meridian Compass & Pitch-Black/White Plinth (Closing Footer) */}
+      {/* 6. Lower-Section Celestial Meridian Compass & Pitch-Black/White Plinth (Closing Footer) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-[520px] max-w-[1480px] opacity-85">
         <svg
           viewBox="0 0 1440 520"

@@ -6,7 +6,7 @@ import { HeroSection } from './components/HeroSection'
 import { RevealInView } from './components/MotionPrimitives'
 import { Navbar } from './components/Navbar'
 import { ProductShowcase } from './components/ProductShowcase'
-import { ProjectsBackground } from './components/ProjectsBackground'
+import { ProjectsBackground, SectionDivider } from './components/ProjectsBackground'
 import {
   ECOSYSTEM_INDEX,
   ENGINEERING_PRINCIPLES,
@@ -36,10 +36,42 @@ function readInitialLang(): Lang {
 
 function SectionEyebrow({ index, label }: { index: string; label: string }) {
   return (
-    <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-      <span style={{ color: 'var(--gold)' }}>{index}</span>
-      <span aria-hidden="true" className="h-px w-6" style={{ backgroundColor: 'var(--border-strong)' }} />
-      <span style={{ color: 'var(--muted)' }}>{label}</span>
+    <div className="inline-flex items-center justify-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
+      <span aria-hidden="true" className="h-px w-4 shrink-0 sm:w-7" style={{ backgroundColor: 'rgba(255, 255, 255, 0.42)' }} />
+      <span className="shrink-0" style={{ color: '#ffffff' }}>{index}</span>
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 shrink-0 rotate-45 border"
+        style={{ backgroundColor: '#020408', borderColor: 'rgba(255, 255, 255, 0.82)' }}
+      />
+      <span className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>{label}</span>
+      <span aria-hidden="true" className="h-px w-4 shrink-0 sm:w-7" style={{ backgroundColor: 'rgba(255, 255, 255, 0.42)' }} />
+    </div>
+  )
+}
+
+function PedimentRule({ className = 'mt-7' }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`${className} flex items-center justify-center gap-3`}>
+      <span
+        className="h-px w-16 sm:w-24"
+        style={{
+          background: 'linear-gradient(to right, transparent, rgba(255, 255, 255, 0.54))',
+        }}
+      />
+      <span
+        className="h-2 w-2 rotate-45 border"
+        style={{
+          backgroundColor: '#020408',
+          borderColor: 'rgba(255, 255, 255, 0.84)',
+        }}
+      />
+      <span
+        className="h-px w-16 sm:w-24"
+        style={{
+          background: 'linear-gradient(to left, transparent, rgba(255, 255, 255, 0.54))',
+        }}
+      />
     </div>
   )
 }
@@ -99,15 +131,10 @@ export function App() {
               <div className="mx-auto max-w-[1560px] px-3 sm:px-6 lg:px-7 xl:px-9">
               {/* Centered Monumental Architectural Header on Full-Navy Observatory Canvas */}
               <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pt-6 pb-4 text-center sm:pt-10 sm:pb-8">
-                <div className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase">
-                  <span aria-hidden="true" className="h-px w-7" style={{ backgroundColor: 'rgba(255, 255, 255, 0.42)' }} />
-                  <span style={{ color: '#ffffff' }}>I</span>
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border" style={{ backgroundColor: '#020408', borderColor: 'rgba(255, 255, 255, 0.82)' }} />
-                  <span style={{ color: 'var(--ink)' }}>
-                    {lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
-                  </span>
-                  <span aria-hidden="true" className="h-px w-7" style={{ backgroundColor: 'rgba(255, 255, 255, 0.42)' }} />
-                </div>
+                <SectionEyebrow
+                  index="I"
+                  label={lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
+                />
 
                 <h2
                   className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.5rem]"
@@ -133,28 +160,7 @@ export function App() {
                     : 'Each project maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
                 </p>
 
-                {/* Crisp White & Pitch-Black Pediment Rule */}
-                <div aria-hidden="true" className="mt-7 flex items-center justify-center gap-3">
-                  <span
-                    className="h-px w-16 sm:w-24"
-                    style={{
-                      background: 'linear-gradient(to right, transparent, rgba(255, 255, 255, 0.54))',
-                    }}
-                  />
-                  <span
-                    className="h-2 w-2 rotate-45 border"
-                    style={{
-                      backgroundColor: '#020408',
-                      borderColor: 'rgba(255, 255, 255, 0.84)',
-                    }}
-                  />
-                  <span
-                    className="h-px w-16 sm:w-24"
-                    style={{
-                      background: 'linear-gradient(to left, transparent, rgba(255, 255, 255, 0.54))',
-                    }}
-                  />
-                </div>
+                <PedimentRule />
               </RevealInView>
 
               <div className="mt-8 grid grid-cols-1 items-stretch gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-7">
@@ -171,26 +177,31 @@ export function App() {
             </div>
           </section>
 
-          {/* Engineering Principles — Unified 2x2 Architectural Hairline Grid */}
+          {/* Engineering Principles — Centered Architectural Header + 2x2 Hairline Grid */}
           <section
             id="principles"
-            className="relative z-10 border-t py-20 sm:py-28"
-            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
+            className="relative z-10 pb-20 sm:pb-28"
           >
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <RevealInView className="max-w-2xl">
+            <SectionDivider />
+
+            <div className="mx-auto max-w-7xl px-6 pt-4 sm:px-10 lg:px-12">
+              <RevealInView className="mx-auto flex max-w-2xl flex-col items-center text-center">
                 <SectionEyebrow
                   index="II"
                   label={lang === 'id' ? 'Prinsip Rekayasa' : 'Engineering Principles'}
                 />
                 <h2
-                  className="font-editorial mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl"
-                  style={{ color: 'var(--ink)' }}
+                  className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.25rem]"
+                  style={{
+                    color: '#ffffff',
+                    textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
+                  }}
                 >
                   {lang === 'id'
                     ? 'Dibangun untuk kejelasan, kecepatan, dan batas tegas.'
                     : 'Built for clarity, speed, and hard boundaries.'}
                 </h2>
+                <PedimentRule />
               </RevealInView>
 
               {/* 4-Column Native Systems Stack Disciplines */}
@@ -276,25 +287,32 @@ export function App() {
           {/* Ecosystem Directory */}
           <section
             id="ecosystem"
-            className="relative z-10 border-t py-20 sm:py-24"
-            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
+            className="relative z-10 pb-20 sm:pb-24"
           >
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <RevealInView>
-                <SectionEyebrow
-                  index="III"
-                  label={lang === 'id' ? 'Direktori Ekosistem' : 'Ecosystem Directory'}
-                />
-                <h2
-                  className="font-editorial mt-4 text-3xl font-normal sm:text-4xl"
-                  style={{ color: 'var(--ink)' }}
-                >
-                  {lang === 'id'
-                    ? 'Akses langsung seluruh situs & repositori.'
-                    : 'Direct index of live endpoints & repositories.'}
-                </h2>
+            <SectionDivider />
 
-                <div className="studio-plate project-showcase-plate mt-8 overflow-x-auto rounded-xl p-2 sm:p-4">
+            <div className="mx-auto max-w-7xl px-6 pt-4 sm:px-10 lg:px-12">
+              <RevealInView>
+                <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+                  <SectionEyebrow
+                    index="III"
+                    label={lang === 'id' ? 'Direktori Ekosistem' : 'Ecosystem Directory'}
+                  />
+                  <h2
+                    className="font-editorial mt-5 text-3xl font-normal leading-[1.08] sm:text-4xl lg:text-[2.9rem]"
+                    style={{
+                      color: '#ffffff',
+                      textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
+                    }}
+                  >
+                    {lang === 'id'
+                      ? 'Akses langsung seluruh situs & repositori.'
+                      : 'Direct index of live endpoints & repositories.'}
+                  </h2>
+                  <PedimentRule />
+                </div>
+
+                <div className="studio-plate project-showcase-plate mt-10 overflow-x-auto rounded-xl p-2 sm:p-4">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead>
                       <tr className="border-b font-mono text-[11px] uppercase tracking-[0.12em]" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
@@ -359,47 +377,52 @@ export function App() {
           {/* Lab & Founder Plate */}
           <section
             id="about"
-            className="relative z-10 border-t py-18 sm:py-22"
-            style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}
+            className="relative z-10 pb-20 sm:pb-24"
           >
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+            <SectionDivider compact />
+
+            <div className="mx-auto max-w-5xl px-6 pt-4 sm:px-10 lg:px-12">
               <RevealInView>
                 <div
                   itemScope
                   itemType="https://schema.org/Person"
                   onMouseMove={handleSpotlight}
-                  className="crest-frame project-showcase-plate spotlight-surface flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
+                  className="crest-frame project-showcase-plate spotlight-surface flex flex-col items-center rounded-xl p-7 text-center sm:p-11"
                 >
                   <span aria-hidden="true" className="crest-corner crest-corner-tl" />
                   <span aria-hidden="true" className="crest-corner crest-corner-tr" />
                   <span aria-hidden="true" className="crest-corner crest-corner-bl" />
                   <span aria-hidden="true" className="crest-corner crest-corner-br" />
 
-                  <div className="max-w-2xl">
+                  <div className="mx-auto flex max-w-2xl flex-col items-center">
                     <SectionEyebrow
                       index="IV"
                       label={lang === 'id' ? 'Pendiri & Pengembang' : 'Founder & Maintainer'}
                     />
                     <h2
-                      className="font-editorial mt-3.5 text-3xl font-normal sm:text-4xl"
-                      style={{ color: 'var(--ink)' }}
+                      className="font-editorial mt-4 text-3xl font-normal sm:text-4xl lg:text-[2.85rem]"
+                      style={{
+                        color: '#ffffff',
+                        textShadow: '0 4px 24px rgba(2, 4, 8, 0.88)',
+                      }}
                     >
                       <span itemProp="name">Samasta Baskara</span>
                     </h2>
                     <p
-                      className="mt-2.5 text-sm leading-[1.72] sm:text-[15px]"
-                      style={{ color: 'var(--ink-2)' }}
+                      className="mt-3 text-sm leading-[1.72] sm:text-[15px]"
+                      style={{ color: 'rgba(226, 232, 244, 0.8)' }}
                       itemProp="description"
                     >
                       {lang === 'id'
                         ? 'Perancang di balik VERDAMT — laboratorium riset dan pengembangan open-source pribadi yang berfokus pada keamanan aplikasi web, rekayasa sistem native (Rust, Go, Python), serta antarmuka operator yang minimalis dan bebas distraksi.'
                         : 'Independent security engineer and systems developer behind VERDAMT — a personal open-source lab focused on web security auditing, native systems engineering (Rust, Go, Python), and calm, distraction-free operator interfaces.'}
                     </p>
+                    <PedimentRule className="mt-6" />
                     <meta itemProp="alternateName" content="Samasta-Baskara" />
                     <meta itemProp="url" content="https://verdamt.github.io/" />
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap gap-2.5">
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                     <a
                       href={STUDIO_LINKS.githubProfile}
                       target="_blank"
