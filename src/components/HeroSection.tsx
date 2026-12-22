@@ -309,40 +309,64 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Unified Architectural 4-Column Studio Facts Strip */}
-      <div className="border-y" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)' }}>
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4">
-            {STUDIO_FACTS.map((fact, idx) => {
-              const cellBorder =
-                idx === 0
-                  ? 'pr-4 lg:pr-7'
-                  : idx === 1
-                    ? 'border-l pl-5 sm:pl-6 lg:px-7'
-                    : idx === 2
-                      ? 'border-t pr-4 lg:border-t-0 lg:border-l lg:px-7'
-                      : 'border-t border-l pl-5 sm:pl-6 lg:border-t-0 lg:pl-7'
-              return (
-                <div
-                  key={fact.value}
-                  className={`py-6 sm:py-7 ${cellBorder}`}
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <div
-                    className="tabular font-mono text-xl font-semibold sm:text-2xl"
-                    style={{ color: 'var(--ink)' }}
-                  >
-                    {fact.value}
-                  </div>
-                  <div className="mt-1.5 text-xs font-medium sm:text-[13px]" style={{ color: 'var(--gold)' }}>
-                    {pick(fact.label, lang)}
-                  </div>
-                  <div className="mt-1 font-mono text-[11px]" style={{ color: 'var(--muted)' }}>
-                    {pick(fact.detail, lang)}
-                  </div>
-                </div>
-              )
-            })}
+      {/* Infinite Editorial Ticker Strip (Sponsor-Style Smooth Marquee) */}
+      <div
+        className="border-y"
+        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)' }}
+        aria-label={lang === 'id' ? 'Ringkasan standar rekayasa VERDAMT' : 'VERDAMT studio engineering standards'}
+      >
+        <div className="marquee-mask mx-auto max-w-[1600px]">
+          <div className="marquee-track">
+            {[0, 1].map((half) => (
+              <div
+                key={half}
+                className="flex shrink-0 items-stretch"
+                aria-hidden={half === 1 ? true : undefined}
+              >
+                {[0, 1].map((rep) =>
+                  STUDIO_FACTS.map((fact) => (
+                    <div
+                      key={`${half}-${rep}-${fact.value}`}
+                      aria-hidden={half === 1 || rep === 1 ? true : undefined}
+                      className="flex shrink-0 items-center"
+                    >
+                      <div className="flex items-center gap-4 px-8 py-5 sm:px-10 sm:py-6">
+                        <span
+                          className="tabular whitespace-nowrap font-mono text-lg font-semibold sm:text-xl"
+                          style={{ color: 'var(--ink)' }}
+                        >
+                          {fact.value}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="h-7 w-px shrink-0"
+                          style={{ backgroundColor: 'var(--border)' }}
+                        />
+                        <div className="whitespace-nowrap">
+                          <div
+                            className="text-xs font-medium sm:text-[13px]"
+                            style={{ color: 'var(--gold)' }}
+                          >
+                            {pick(fact.label, lang)}
+                          </div>
+                          <div
+                            className="mt-0.5 font-mono text-[11px]"
+                            style={{ color: 'var(--muted)' }}
+                          >
+                            {pick(fact.detail, lang)}
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rotate-45"
+                        style={{ backgroundColor: 'var(--border-strong)' }}
+                      />
+                    </div>
+                  )),
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>
