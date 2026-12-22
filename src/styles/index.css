@@ -124,10 +124,10 @@
   mask-image: radial-gradient(ellipse 96% 90% at 52% 46%, #000 28%, transparent 94%);
 }
 
-/* Section I — Flagship Projects Full-Navy Architectural Backdrop (White & Black Line Accents) */
+/* Section I — Flagship Projects Deep-Navy Architectural Backdrop (White & Black Line Accents) */
 .projects-myth-section {
   position: relative;
-  background-color: #091326;
+  background-color: #070e1d;
 }
 
 .projects-blueprint-grid {
@@ -135,48 +135,48 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.052) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
-    linear-gradient(to right, rgba(2, 4, 8, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(2, 4, 8, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.034) 1px, transparent 1px),
+    linear-gradient(to right, rgba(2, 4, 8, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 4, 8, 0.5) 1px, transparent 1px);
   background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px;
   background-position: 0 0, 0 0, 1px 1px, 1px 1px;
   -webkit-mask-image: radial-gradient(ellipse 96% 90% at 50% 42%, #000 32%, transparent 95%);
   mask-image: radial-gradient(ellipse 96% 90% at 50% 42%, #000 32%, transparent 95%);
 }
 
-/* Full-Navy Chiaroscuro Glass Plate with Crisp White & Pitch-Black Bevel Accents */
+/* Deep-Navy Chiaroscuro Glass Plate with Crisp White & Pitch-Black Bevel Accents */
 .project-showcase-plate {
-  background-color: rgba(7, 13, 26, 0.84);
+  background-color: rgba(6, 10, 20, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
     0 -1px 0 rgba(2, 4, 8, 0.96) inset,
-    0 0 0 1px rgba(2, 4, 8, 0.85),
-    0 32px 68px -22px rgba(2, 4, 8, 0.96);
+    0 0 0 1px rgba(2, 4, 8, 0.88),
+    0 32px 68px -22px rgba(2, 4, 8, 0.98);
 }
 
 .project-showcase-plate::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.28) 22%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0.28) 78%,
+    rgba(255, 255, 255, 0.22) 22%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(255, 255, 255, 0.22) 78%,
     transparent 100%
   );
-  opacity: 0.86;
+  opacity: 0.82;
 }
 
 .project-showcase-plate:hover {
-  background-color: rgba(9, 17, 34, 0.88);
-  border-color: rgba(255, 255, 255, 0.34);
+  background-color: rgba(8, 14, 28, 0.9);
+  border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.26) inset,
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
     0 -1px 0 rgba(2, 4, 8, 0.98) inset,
-    0 0 0 1px rgba(2, 4, 8, 0.9),
+    0 0 0 1px rgba(2, 4, 8, 0.92),
     0 36px 76px -20px rgba(2, 4, 8, 0.98);
 }
 
