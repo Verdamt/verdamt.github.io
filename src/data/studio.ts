@@ -137,7 +137,7 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
     license: 'GPL-3.0',
     accent: 'var(--zerta)',
     accentSoft: 'var(--zerta-soft)',
-    iconSrc: './assets/zerta-256.png',
+    iconSrc: './assets/zerta-mark-128.png',
     siteUrl: STUDIO_LINKS.zertaSite,
     repoUrl: STUDIO_LINKS.zertaRepo,
     releasesUrl: STUDIO_LINKS.zertaReleases,
