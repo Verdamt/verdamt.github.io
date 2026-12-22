@@ -3,7 +3,7 @@ import { type Lang, STUDIO_LINKS } from '../data/studio'
 
 export function Footer({ lang }: { lang: Lang }) {
   return (
-    <footer className="border-t py-14" style={{ borderColor: 'var(--border)' }}>
+    <footer className="border-t py-14" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)' }}>
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
@@ -12,12 +12,12 @@ export function Footer({ lang }: { lang: Lang }) {
               alt="VERDAMT"
               width={38}
               height={38}
-              className="h-9.5 w-9.5 rounded-lg border object-cover"
-              style={{ borderColor: 'var(--border-strong)' }}
+              className="h-9.5 w-9.5 rounded-md border object-cover"
+              style={{ borderColor: 'var(--gold-ring)' }}
             />
             <div>
               <div
-                className="font-mono text-sm font-semibold tracking-[0.18em]"
+                className="font-mono text-sm font-semibold tracking-[0.2em]"
                 style={{ color: 'var(--ink)' }}
               >
                 VERDAMT
@@ -30,7 +30,7 @@ export function Footer({ lang }: { lang: Lang }) {
                   href={STUDIO_LINKS.githubProfile}
                   target="_blank"
                   rel="author noreferrer"
-                  className="font-medium underline decoration-transparent underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-current"
+                  className="font-medium underline decoration-transparent underline-offset-4 transition-colors hover:text-[var(--gold-bright)] hover:decoration-current"
                   style={{ color: 'var(--ink-2)' }}
                 >
                   Samasta Baskara
@@ -43,22 +43,22 @@ export function Footer({ lang }: { lang: Lang }) {
             className="flex flex-wrap items-center gap-6 text-xs sm:text-[13px]"
             style={{ color: 'var(--muted)' }}
           >
-            <a href="#products" className="transition-colors hover:text-[var(--ink)]">
+            <a href="#products" className="transition-colors hover:text-[var(--gold-bright)]">
               {lang === 'id' ? 'Produk' : 'Products'}
             </a>
-            <a href="#principles" className="transition-colors hover:text-[var(--ink)]">
+            <a href="#principles" className="transition-colors hover:text-[var(--gold-bright)]">
               {lang === 'id' ? 'Prinsip' : 'Principles'}
             </a>
             <a
               href={STUDIO_LINKS.snipeSite}
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--gold-bright)]"
             >
               <span>Verdamt-Snipe</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href={STUDIO_LINKS.zertaSite}
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--gold-bright)]"
             >
               <span>ZERTA</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -67,7 +67,7 @@ export function Footer({ lang }: { lang: Lang }) {
               href={STUDIO_LINKS.githubProfile}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--gold-bright)]"
             >
               <span>GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

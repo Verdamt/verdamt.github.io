@@ -14,40 +14,50 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
 
   return (
     <RevealInView>
-      <article className="card-elevated overflow-hidden rounded-[26px] p-6 sm:p-9 lg:p-11">
+      <article className="studio-plate overflow-hidden rounded-xl p-6 sm:p-9 lg:p-11">
         <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Information Column */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className="font-mono text-xs font-semibold"
-                style={{ color: 'var(--muted)' }}
+                className="font-mono text-xs font-semibold tracking-[0.14em]"
+                style={{ color: 'var(--gold)' }}
               >
                 {product.index}
               </span>
+              <span aria-hidden="true" className="h-3 w-px" style={{ backgroundColor: 'var(--border-strong)' }} />
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium"
-                style={{ backgroundColor: product.accentSoft, color: product.accent }}
+                className="inline-flex items-center rounded-sm border px-2.5 py-0.5 font-mono text-[11px] font-medium"
+                style={{
+                  backgroundColor: product.accentSoft,
+                  borderColor: 'var(--border)',
+                  color: product.accent,
+                }}
               >
-                <span>{versionLabel}</span>
+                {versionLabel}
               </span>
               <span
-                className="rounded-full border px-2.5 py-0.5 font-mono text-[10.5px]"
-                style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}
+                className="font-mono text-[11px]"
+                style={{ color: 'var(--muted)' }}
               >
                 {pick(product.category, lang)} · {product.license}
               </span>
             </div>
 
-            <div className="mt-5 flex items-center gap-3.5">
+            <div className="mt-5 flex items-center gap-4">
               <img
                 src={product.iconSrc}
                 alt={product.name}
-                className="h-11 w-11 rounded-xl border object-cover"
-                style={{ borderColor: 'var(--border)' }}
+                width={46}
+                height={46}
+                className="h-11.5 w-11.5 rounded-lg border object-cover"
+                style={{ borderColor: 'var(--gold-ring)' }}
               />
               <div>
-                <h3 className="text-2xl font-semibold sm:text-3xl" style={{ color: 'var(--ink)' }}>
+                <h3
+                  className="font-editorial text-3xl font-normal leading-tight sm:text-4xl"
+                  style={{ color: 'var(--ink)' }}
+                >
                   {product.name}
                 </h3>
                 <p className="mt-0.5 text-xs sm:text-[13.5px]" style={{ color: 'var(--muted)' }}>
@@ -56,17 +66,17 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
               </div>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed sm:text-[15.5px]" style={{ color: 'var(--ink-2)' }}>
+            <p className="mt-5 text-sm leading-[1.72] sm:text-[15px]" style={{ color: 'var(--ink-2)' }}>
               {pick(product.summary, lang)}
             </p>
 
-            {/* 3 Verified Metrics */}
+            {/* 3 Verified Metrics — Hairline Divided Telemetry Strip */}
             <div
-              className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border p-4"
+              className="mt-6 grid grid-cols-3 divide-x rounded-lg border"
               style={{ backgroundColor: 'var(--recessed)', borderColor: 'var(--border)' }}
             >
               {product.metrics.map((m) => (
-                <div key={m.value}>
+                <div key={m.value} className="px-3.5 py-3.5 sm:px-4">
                   <div
                     className="tabular font-mono text-base font-semibold sm:text-lg"
                     style={{ color: 'var(--ink)' }}
@@ -90,7 +100,7 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
                 >
                   <Check
                     className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                    style={{ color: product.accent }}
+                    style={{ color: 'var(--gold)' }}
                   />
                   <span>{pick(hl, lang)}</span>
                 </li>
@@ -98,14 +108,14 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
             </ul>
 
             {/* Stack Tags */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-1.5">
               {product.stack.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border px-2.5 py-1 font-mono text-[11px]"
+                  className="rounded-sm border px-2.5 py-1 font-mono text-[10.5px]"
                   style={{
-                    backgroundColor: 'var(--subtle)',
-                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--recessed)',
+                    borderColor: 'var(--border-subtle)',
                     color: 'var(--ink-2)',
                   }}
                 >
@@ -114,11 +124,11 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
               ))}
             </div>
 
-            {/* Actions */}
+            {/* Sharp Architectural Actions */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={product.siteUrl}
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-opacity hover:opacity-90"
+                className="group inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-opacity hover:opacity-90"
                 style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-fg)' }}
               >
                 <span>{pick(product.ctaLabel, lang)}</span>
@@ -129,15 +139,15 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
                 href={product.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--subtle)]"
+                className="inline-flex items-center gap-1.5 rounded-md border px-4.5 py-3 text-sm font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
                 style={{
                   backgroundColor: 'var(--surface)',
-                  borderColor: 'var(--border)',
+                  borderColor: 'var(--border-strong)',
                   color: 'var(--ink)',
                 }}
               >
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--muted)' }} />
+                <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
               </a>
             </div>
           </div>
@@ -147,8 +157,8 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
             {product.id === 'snipe' ? (
               <a
                 href={product.siteUrl}
-                className="group block overflow-hidden rounded-2xl border transition-colors hover:border-[var(--border-strong)]"
-                style={{ backgroundColor: '#111114', borderColor: 'var(--border)' }}
+                className="frame-shadow group block overflow-hidden rounded-lg border transition-colors hover:border-[var(--gold-ring)]"
+                style={{ backgroundColor: '#0c0d10', borderColor: 'var(--border)' }}
                 aria-label="Open Verdamt-Snipe live showcase"
               >
                 <div
@@ -156,7 +166,10 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)', color: 'var(--muted)' }}
                 >
                   <span className="truncate">verdamt.github.io/Snipe/ · Textual 30 FPS Cockpit</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: 'var(--gold)' }}
+                  />
                 </div>
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img

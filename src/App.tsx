@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Terminal } from 'lucide-react'
-import { MotionConfig, motion } from 'motion/react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { MotionConfig } from 'motion/react'
 import { Footer } from './components/Footer'
-import {
-  ParallaxHero,
-  RevealInView,
-  StaggerGrid,
-  StaggerItem,
-} from './components/MotionPrimitives'
+import { HeroSection } from './components/HeroSection'
+import { RevealInView } from './components/MotionPrimitives'
 import { Navbar } from './components/Navbar'
 import { ProductShowcase } from './components/ProductShowcase'
 import {
@@ -15,13 +11,10 @@ import {
   ENGINEERING_PRINCIPLES,
   FLAGSHIP_PRODUCTS,
   type Lang,
-  STUDIO_FACTS,
   STUDIO_LINKS,
   fetchLatestTag,
   pick,
 } from './data/studio'
-
-const EASE_STUDIO: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 function readInitialLang(): Lang {
   try {
@@ -31,6 +24,16 @@ function readInitialLang(): Lang {
     // ignore storage restrictions
   }
   return 'en'
+}
+
+function SectionEyebrow({ index, label }: { index: string; label: string }) {
+  return (
+    <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
+      <span style={{ color: 'var(--gold)' }}>{index}</span>
+      <span aria-hidden="true" className="h-px w-6" style={{ backgroundColor: 'var(--border-strong)' }} />
+      <span style={{ color: 'var(--muted)' }}>{label}</span>
+    </div>
+  )
 }
 
 export function App() {
@@ -76,149 +79,22 @@ export function App() {
         <Navbar lang={lang} onToggleLang={toggleLang} />
 
         <main className="flex-1">
-          {/* Studio Hero */}
-          <ParallaxHero>
-            <section className="mx-auto max-w-5xl px-6 pt-18 pb-16 text-center sm:px-10 sm:pt-22 sm:pb-20 lg:px-12">
-              <div className="mx-auto flex flex-col items-center">
-                <motion.img
-                  src="./assets/verdamt-crest-512.png"
-                  alt="VERDAMT Emblem"
-                  width={128}
-                  height={128}
-                  initial={{ opacity: 0, scale: 0.94, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  transition={{ duration: 0.52, ease: EASE_STUDIO }}
-                  className="h-28 w-28 rounded-2xl border object-cover shadow-md sm:h-32 sm:w-32"
-                  style={{ borderColor: 'var(--border-strong)' }}
-                />
-
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.06, ease: EASE_STUDIO }}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-medium"
-                  style={{
-                    backgroundColor: 'var(--surface)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--ink-2)',
-                    boxShadow: 'var(--shadow-card)',
-                  }}
-                >
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--sage)' }} />
-                  <span>
-                    {lang === 'id'
-                      ? 'Personal Open-Source Labs · Samasta Baskara'
-                      : 'Personal Open-Source Labs · Samasta Baskara'}
-                  </span>
-                </motion.div>
-
-                <motion.h1
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.58, delay: 0.08, ease: EASE_STUDIO }}
-                  className="mt-7 max-w-4xl text-4xl font-semibold leading-[1.06] sm:text-6xl lg:text-[68px]"
-                  style={{ color: 'var(--ink)' }}
-                >
-                  {lang === 'id' ? (
-                    <>
-                      Perangkat lunak sistem &amp; keamanan,
-                      <br />
-                      dirancang tanpa kebisingan.
-                    </>
-                  ) : (
-                    <>
-                      Systems &amp; security software,
-                      <br />
-                      engineered without noise.
-                    </>
-                  )}
-                </motion.h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.16, ease: EASE_STUDIO }}
-                  className="mt-6 max-w-2xl text-base leading-relaxed sm:text-[18.5px]"
-                  style={{ color: 'var(--ink-2)' }}
-                >
-                  {lang === 'id'
-                    ? 'VERDAMT adalah laboratorium open-source independen oleh Samasta Baskara — membangun kakas keamanan deterministik dan workstation desktop native menggunakan Rust, Go, dan Python.'
-                    : 'VERDAMT is an independent open-source lab by Samasta Baskara — building deterministic security tooling and native desktop systems in Rust, Go, and Python.'}
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.24, ease: EASE_STUDIO }}
-                  className="mt-9 flex flex-wrap items-center justify-center gap-4"
-                >
-                  <a
-                    href="#products"
-                    className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium transition-opacity hover:opacity-90"
-                    style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-fg)' }}
-                  >
-                    <span>{lang === 'id' ? 'Jelajahi Produk' : 'Explore Products'}</span>
-                    <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                  </a>
-
-                  <a
-                    href={STUDIO_LINKS.githubProfile}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="card-interactive inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-sm font-medium"
-                    style={{ color: 'var(--ink)' }}
-                  >
-                    <span>GitHub (@Verdamt)</span>
-                    <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--muted)' }} />
-                  </a>
-                </motion.div>
-              </div>
-            </section>
-          </ParallaxHero>
-
-          {/* Quiet 4-Column Studio Facts Strip */}
-          <section className="border-t py-14" style={{ borderColor: 'var(--border)' }}>
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-              <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {STUDIO_FACTS.map((fact) => (
-                  <StaggerItem key={fact.value}>
-                    <div className="card-elevated h-full rounded-2xl p-6">
-                      <div
-                        className="tabular font-mono text-2xl font-semibold sm:text-[26px]"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        {fact.value}
-                      </div>
-                      <div className="mt-2 text-sm font-semibold" style={{ color: 'var(--ink-2)' }}>
-                        {pick(fact.label, lang)}
-                      </div>
-                      <p className="mt-1 font-mono text-[11.5px]" style={{ color: 'var(--muted)' }}>
-                        {pick(fact.detail, lang)}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGrid>
-            </div>
-          </section>
+          {/* Editorial Split Architectural Hero + Hairline Facts Strip */}
+          <HeroSection lang={lang} tags={tags} />
 
           {/* Flagship Products Showcase */}
-          <section
-            id="products"
-            className="border-t py-20 sm:py-28"
-            style={{ borderColor: 'var(--border)' }}
-          >
+          <section id="products" className="py-20 sm:py-28">
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold"
-                    style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                  <SectionEyebrow
+                    index="I"
+                    label={lang === 'id' ? 'Produk Unggulan' : 'Flagship Products'}
+                  />
+                  <h2
+                    className="font-editorial mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl"
+                    style={{ color: 'var(--ink)' }}
                   >
-                    <Terminal className="h-3.5 w-3.5" />
-                    <span>{lang === 'id' ? 'Produk Unggulan' : 'Flagship Products'}</span>
-                  </span>
-                  <h2 className="mt-4 text-3xl font-semibold sm:text-4xl" style={{ color: 'var(--ink)' }}>
                     {lang === 'id'
                       ? 'Dua sistem open-source, satu standar rekayasa.'
                       : 'Two open-source systems, one engineering bar.'}
@@ -226,7 +102,7 @@ export function App() {
                 </div>
                 <p className="max-w-md text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {lang === 'id'
-                    ? 'Setiap produk memiliki situs dokumentasi, benchmark, dan jalur rilis independen di bawah ekosistem Verdamt.'
+                    ? 'Setiap produk memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
                     : 'Each product maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
                 </p>
               </RevealInView>
@@ -244,7 +120,7 @@ export function App() {
             </div>
           </section>
 
-          {/* Engineering Principles */}
+          {/* Engineering Principles — Unified 2x2 Architectural Hairline Grid */}
           <section
             id="principles"
             className="border-t py-20 sm:py-28"
@@ -252,39 +128,57 @@ export function App() {
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView className="max-w-2xl">
-                <span
-                  className="inline-flex rounded-full px-3 py-1 font-mono text-[11px] font-semibold"
-                  style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                <SectionEyebrow
+                  index="II"
+                  label={lang === 'id' ? 'Prinsip Rekayasa' : 'Engineering Principles'}
+                />
+                <h2
+                  className="font-editorial mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl"
+                  style={{ color: 'var(--ink)' }}
                 >
-                  {lang === 'id' ? 'Prinsip Rekayasa' : 'Engineering Principles'}
-                </span>
-                <h2 className="mt-4 text-3xl font-semibold sm:text-4xl" style={{ color: 'var(--ink)' }}>
                   {lang === 'id'
-                    ? 'Dibangun untuk kejelasan, kecepatan, dan keamanan.'
+                    ? 'Dibangun untuk kejelasan, kecepatan, dan batas tegas.'
                     : 'Built for clarity, speed, and hard boundaries.'}
                 </h2>
               </RevealInView>
 
-              <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2">
-                {ENGINEERING_PRINCIPLES.map((p) => (
-                  <StaggerItem key={p.num}>
-                    <div className="card-elevated h-full rounded-[22px] p-7">
+              <RevealInView className="mt-12">
+                <div
+                  className="studio-plate grid overflow-hidden rounded-xl md:grid-cols-2"
+                  style={{ borderColor: 'var(--border)' }}
+                >
+                  {ENGINEERING_PRINCIPLES.map((p, idx) => {
+                    const cellBorder =
+                      idx === 0
+                        ? ''
+                        : idx === 1
+                          ? 'border-t md:border-t-0 md:border-l'
+                          : idx === 2
+                            ? 'border-t'
+                            : 'border-t md:border-l'
+                    return (
+                    <div
+                      key={p.num}
+                      className={`p-7 sm:p-9 ${cellBorder}`}
+                      style={{ borderColor: 'var(--border)' }}
+                    >
                       <span
-                        className="inline-flex rounded-md px-2.5 py-0.5 font-mono text-[11px] font-semibold"
-                        style={{ backgroundColor: 'var(--subtle)', color: 'var(--accent)' }}
+                        className="font-mono text-xs font-semibold tracking-[0.18em]"
+                        style={{ color: 'var(--gold)' }}
                       >
                         {p.num}
                       </span>
-                      <h3 className="mt-4 text-lg font-semibold" style={{ color: 'var(--ink)' }}>
+                      <h3 className="mt-3.5 text-lg font-semibold tracking-tight" style={{ color: 'var(--ink)' }}>
                         {pick(p.title, lang)}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>
+                      <p className="mt-2.5 text-sm leading-[1.72]" style={{ color: 'var(--ink-2)' }}>
                         {pick(p.body, lang)}
                       </p>
                     </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGrid>
+                    )
+                  })}
+                </div>
+              </RevealInView>
             </div>
           </section>
 
@@ -296,23 +190,23 @@ export function App() {
           >
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView>
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                  <div>
-                    <h2 className="text-2xl font-semibold sm:text-3xl" style={{ color: 'var(--ink)' }}>
-                      {lang === 'id' ? 'Direktori Ekosistem' : 'Ecosystem Directory'}
-                    </h2>
-                    <p className="mt-1.5 text-sm" style={{ color: 'var(--muted)' }}>
-                      {lang === 'id'
-                        ? 'Akses langsung ke portal, dokumentasi produk, dan repositori sumber.'
-                        : 'Direct endpoints across the Verdamt portal, product hubs, and source repositories.'}
-                    </p>
-                  </div>
-                </div>
+                <SectionEyebrow
+                  index="III"
+                  label={lang === 'id' ? 'Direktori Ekosistem' : 'Ecosystem Directory'}
+                />
+                <h2
+                  className="font-editorial mt-4 text-3xl font-normal sm:text-4xl"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {lang === 'id'
+                    ? 'Akses langsung seluruh situs & repositori.'
+                    : 'Direct index of live endpoints & repositories.'}
+                </h2>
 
-                <div className="card-elevated mt-8 overflow-x-auto rounded-[22px] p-3 sm:p-5">
+                <div className="studio-plate mt-8 overflow-x-auto rounded-xl p-2 sm:p-4">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead>
-                      <tr className="border-b" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
+                      <tr className="border-b font-mono text-[11px] uppercase tracking-[0.12em]" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
                         <th className="py-3.5 pr-6 pl-3 font-medium">Endpoint</th>
                         <th className="py-3.5 pr-6 font-medium">Product</th>
                         <th className="py-3.5 pr-6 font-medium">Scope</th>
@@ -320,7 +214,7 @@ export function App() {
                         <th className="py-3.5 pr-3 font-medium">Repository</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y" style={{ borderColor: 'var(--border)' }}>
+                    <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                       {ECOSYSTEM_INDEX.map((entry) => {
                         const version =
                           entry.name === 'Verdamt-Snipe'
@@ -329,12 +223,12 @@ export function App() {
                               ? tags.Zerta
                               : entry.status
                         return (
-                          <tr key={entry.endpoint} className="transition-colors hover:bg-[var(--subtle)]/50">
+                          <tr key={entry.endpoint} className="transition-colors hover:bg-[var(--gold-soft)]/50">
                             <td className="py-4 pr-6 pl-3 whitespace-nowrap font-mono text-xs font-medium">
                               <a
                                 href={entry.href}
                                 className="inline-flex items-center gap-1 hover:underline"
-                                style={{ color: 'var(--accent)' }}
+                                style={{ color: 'var(--gold-bright)' }}
                               >
                                 <span>{entry.endpoint}</span>
                                 <ArrowUpRight className="h-3 w-3" />
@@ -346,7 +240,7 @@ export function App() {
                             <td className="py-4 pr-6" style={{ color: 'var(--ink-2)' }}>
                               {pick(entry.role, lang)}
                             </td>
-                            <td className="py-4 pr-6 whitespace-nowrap font-mono text-xs" style={{ color: 'var(--muted)' }}>
+                            <td className="py-4 pr-6 whitespace-nowrap font-mono text-xs" style={{ color: 'var(--gold)' }}>
                               {version}
                             </td>
                             <td className="py-4 pr-3 whitespace-nowrap font-mono text-xs">
@@ -371,7 +265,7 @@ export function App() {
             </div>
           </section>
 
-          {/* Lab & Founder Card */}
+          {/* Lab & Founder Plate */}
           <section
             id="about"
             className="border-t py-18 sm:py-22"
@@ -382,20 +276,26 @@ export function App() {
                 <div
                   itemScope
                   itemType="https://schema.org/Person"
-                  className="card-elevated flex flex-col justify-between gap-7 rounded-[24px] p-7 sm:flex-row sm:items-center sm:p-10"
+                  className="crest-frame flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
                 >
+                  <span aria-hidden="true" className="crest-corner crest-corner-tl" />
+                  <span aria-hidden="true" className="crest-corner crest-corner-tr" />
+                  <span aria-hidden="true" className="crest-corner crest-corner-bl" />
+                  <span aria-hidden="true" className="crest-corner crest-corner-br" />
+
                   <div className="max-w-2xl">
-                    <span
-                      className="inline-flex rounded-full px-3 py-1 font-mono text-[11px] font-semibold"
-                      style={{ backgroundColor: 'var(--sage-soft)', color: 'var(--sage)' }}
+                    <SectionEyebrow
+                      index="IV"
+                      label={lang === 'id' ? 'Pendiri & Pengembang' : 'Founder & Maintainer'}
+                    />
+                    <h2
+                      className="font-editorial mt-3.5 text-3xl font-normal sm:text-4xl"
+                      style={{ color: 'var(--ink)' }}
                     >
-                      {lang === 'id' ? 'Pendiri & Pengembang' : 'Founder & Maintainer'}
-                    </span>
-                    <h2 className="mt-3.5 text-2xl font-semibold sm:text-3xl" style={{ color: 'var(--ink)' }}>
                       <span itemProp="name">Samasta Baskara</span>
                     </h2>
                     <p
-                      className="mt-2.5 text-sm leading-relaxed sm:text-[15px]"
+                      className="mt-2.5 text-sm leading-[1.72] sm:text-[15px]"
                       style={{ color: 'var(--ink-2)' }}
                       itemProp="description"
                     >
@@ -407,13 +307,13 @@ export function App() {
                     <meta itemProp="url" content="https://verdamt.github.io/" />
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap gap-3">
+                  <div className="flex shrink-0 flex-wrap gap-2.5">
                     <a
                       href={STUDIO_LINKS.githubProfile}
                       target="_blank"
                       rel="me author noreferrer"
                       itemProp="sameAs"
-                      className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium transition-opacity hover:opacity-90"
                       style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-fg)' }}
                     >
                       <span>GitHub (@Verdamt)</span>
@@ -423,21 +323,21 @@ export function App() {
                       href={STUDIO_LINKS.zertaReleases}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-medium transition-colors hover:bg-[var(--subtle)]"
-                      style={{ borderColor: 'var(--border)', color: 'var(--ink)' }}
+                      className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                      style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                     >
                       <span>ZERTA Releases</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--muted)' }} />
+                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                     <a
                       href={STUDIO_LINKS.snipeReleases}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-medium transition-colors hover:bg-[var(--subtle)]"
-                      style={{ borderColor: 'var(--border)', color: 'var(--ink)' }}
+                      className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                      style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                     >
                       <span>Snipe Releases</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--muted)' }} />
+                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                   </div>
                 </div>

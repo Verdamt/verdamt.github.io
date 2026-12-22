@@ -4,9 +4,9 @@ import type { Lang } from '../data/studio'
 const ZERTA_SWATCHES = [
   { id: 'tron', label: 'Tron', hex: '#aacfd1' },
   { id: 'blade', label: 'Blade', hex: '#99aa99' },
-  { id: 'red', label: 'Red', hex: '#ff6666' },
-  { id: 'apollo', label: 'Apollo', hex: '#cccccc' },
-  { id: 'chalkboard', label: 'Chalkboard', hex: '#ffffff' },
+  { id: 'red', label: 'Red', hex: '#d47474' },
+  { id: 'apollo', label: 'Apollo', hex: '#c8ae74' },
+  { id: 'chalkboard', label: 'Chalkboard', hex: '#f2efe9' },
 ] as const
 
 export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
@@ -15,16 +15,16 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
   return (
     <div
-      className="frame-shadow relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border p-4 sm:p-5"
+      className="frame-shadow relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-lg border p-4 sm:p-5"
       style={{
-        backgroundColor: '#0b0d0e',
-        borderColor: 'var(--border-strong)',
+        backgroundColor: '#090b0f',
+        borderColor: 'var(--border)',
       }}
     >
       {/* Window Header */}
       <div
         className="flex items-center justify-between border-b pb-2.5 font-mono text-[10px]"
-        style={{ borderColor: 'rgba(255,255,255,0.08)' }}
+        style={{ borderColor: 'var(--border)' }}
       >
         <div className="flex items-center gap-2">
           <span
@@ -60,10 +60,10 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
       <div className="my-3 grid flex-1 grid-cols-12 gap-2.5 overflow-hidden font-mono text-[9.5px] sm:text-[10px]">
         {/* Left Telemetry Rail */}
         <div
-          className="col-span-3 flex flex-col justify-between rounded-lg border p-2.5"
+          className="col-span-3 flex flex-col justify-between rounded-md border p-2.5"
           style={{
-            backgroundColor: 'rgba(255,255,255,0.02)',
-            borderColor: 'rgba(255,255,255,0.07)',
+            backgroundColor: 'rgba(255,255,255,0.018)',
+            borderColor: 'var(--border-subtle)',
           }}
         >
           <div>
@@ -92,7 +92,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="border-t pt-2 text-[8.5px]" style={{ borderColor: 'rgba(255,255,255,0.07)', color: 'var(--muted)' }}>
+          <div className="border-t pt-2 text-[8.5px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}>
             <div>SOCKETS: <span style={{ color: active.hex }}>0</span></div>
             <div>UNSAFE: <span style={{ color: active.hex }}>0</span></div>
           </div>
@@ -100,10 +100,10 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
         {/* Center Native PTY Terminal */}
         <div
-          className="col-span-6 flex flex-col justify-between rounded-lg border p-3"
+          className="col-span-6 flex flex-col justify-between rounded-md border p-3"
           style={{
-            backgroundColor: '#070809',
-            borderColor: `color-mix(in srgb, ${active.hex} 28%, transparent)`,
+            backgroundColor: '#06070a',
+            borderColor: `color-mix(in srgb, ${active.hex} 30%, transparent)`,
           }}
         >
           <div className="space-y-1.5 leading-relaxed">
@@ -134,7 +134,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
           <div
             className="flex items-center justify-between border-t pt-2 text-[8.5px]"
-            style={{ borderColor: 'rgba(255,255,255,0.07)', color: 'var(--muted)' }}
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}
           >
             <span>PTY READY</span>
             <span>107/107 TESTS</span>
@@ -143,10 +143,10 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
         {/* Right WGSL 3D Globe Schematic */}
         <div
-          className="col-span-3 flex flex-col items-center justify-between rounded-lg border p-2.5"
+          className="col-span-3 flex flex-col items-center justify-between rounded-md border p-2.5"
           style={{
-            backgroundColor: 'rgba(255,255,255,0.02)',
-            borderColor: 'rgba(255,255,255,0.07)',
+            backgroundColor: 'rgba(255,255,255,0.018)',
+            borderColor: 'var(--border-subtle)',
           }}
         >
           <div className="w-full text-[8.5px] uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
@@ -170,7 +170,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
       {/* Bottom Status Strip */}
       <div
         className="flex items-center justify-between border-t pt-2 font-mono text-[9.5px]"
-        style={{ borderColor: 'rgba(255,255,255,0.08)', color: 'var(--muted)' }}
+        style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}
       >
         <span>{lang === 'id' ? 'Klik titik tema di kanan atas' : 'Click theme dots above to preview'}</span>
         <span style={{ color: active.hex }}>GPL-3.0 · Linux x86_64</span>
