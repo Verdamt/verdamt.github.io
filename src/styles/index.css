@@ -180,6 +180,14 @@
     0 36px 76px -20px rgba(2, 4, 8, 0.98);
 }
 
+/* Smooth GPU-accelerated horizontal swipe transition inside side-by-side project cards */
+.swipe-slide-panel {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease;
+  will-change: transform, opacity;
+}
+
 /* Full-Span Precision Observatory Astrolabe Positioning & Ultra-Slow Orbits */
 .hero-astrolabe-wrap {
   position: absolute;
@@ -452,5 +460,8 @@
   .astrolabe-cw,
   .astrolabe-ccw {
     animation: none;
+  }
+  .swipe-slide-panel {
+    transition: none;
   }
 }

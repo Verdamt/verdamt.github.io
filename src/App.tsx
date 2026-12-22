@@ -155,13 +155,14 @@ export function App() {
                 </div>
               </RevealInView>
 
-              <div className="mt-8 space-y-8 sm:mt-10">
-                {FLAGSHIP_PRODUCTS.map((product) => (
+              <div className="mt-8 grid grid-cols-1 items-stretch gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-7">
+                {FLAGSHIP_PRODUCTS.map((product, idx) => (
                   <ProductShowcase
                     key={product.id}
                     product={product}
                     lang={lang}
                     liveVersion={tags[product.repo]}
+                    delay={idx * 0.08}
                   />
                 ))}
               </div>

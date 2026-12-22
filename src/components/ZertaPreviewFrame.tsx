@@ -15,7 +15,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
   return (
     <div
-      className="frame-shadow relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-lg border p-4 sm:p-5"
+      className="frame-shadow relative flex aspect-[16/11] w-full flex-col justify-between overflow-hidden rounded-lg border p-3.5 sm:p-4"
       style={{
         backgroundColor: '#090b0f',
         borderColor: 'var(--border)',
@@ -23,7 +23,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
     >
       {/* Window Header */}
       <div
-        className="flex items-center justify-between border-b pb-2.5 font-mono text-[10px]"
+        className="flex items-center justify-between border-b pb-2 font-mono text-[9.5px] sm:text-[10px]"
         style={{ borderColor: 'var(--border)' }}
       >
         <div className="flex items-center gap-2">
@@ -57,31 +57,31 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
       </div>
 
       {/* 3-Column Workstation Schematic */}
-      <div className="my-3 grid flex-1 grid-cols-12 gap-2.5 overflow-hidden font-mono text-[9.5px] sm:text-[10px]">
+      <div className="my-2.5 grid flex-1 grid-cols-12 gap-2 overflow-hidden font-mono text-[9px] xl:text-[9.5px]">
         {/* Left Telemetry Rail */}
         <div
-          className="col-span-3 flex flex-col justify-between rounded-md border p-2.5"
+          className="col-span-3 flex flex-col justify-between rounded-md border p-2"
           style={{
             backgroundColor: 'rgba(255,255,255,0.018)',
             borderColor: 'var(--border-subtle)',
           }}
         >
           <div>
-            <div className="text-[8.5px] uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
+            <div className="text-[8px] uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
               TELEMETRY
             </div>
-            <div className="mt-2 space-y-2">
+            <div className="mt-1.5 space-y-1.5">
               {[
                 { k: 'CPU', w: '34%' },
                 { k: 'MEM', w: '48%' },
                 { k: 'GPU', w: '22%' },
               ].map((m) => (
                 <div key={m.k}>
-                  <div className="flex justify-between text-[8.5px]" style={{ color: 'var(--ink-2)' }}>
+                  <div className="flex justify-between text-[8px]" style={{ color: 'var(--ink-2)' }}>
                     <span>{m.k}</span>
                     <span style={{ color: active.hex }}>{m.w}</span>
                   </div>
-                  <div className="mt-1 h-1 w-full rounded-full bg-white/8">
+                  <div className="mt-0.5 h-1 w-full rounded-full bg-white/8">
                     <div
                       className="h-full rounded-full transition-colors"
                       style={{ width: m.w, backgroundColor: active.hex }}
@@ -92,7 +92,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="border-t pt-2 text-[8.5px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}>
+          <div className="border-t pt-1.5 text-[8px] leading-tight" style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}>
             <div>SOCKETS: <span style={{ color: active.hex }}>0</span></div>
             <div>UNSAFE: <span style={{ color: active.hex }}>0</span></div>
           </div>
@@ -100,13 +100,13 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
         {/* Center Native PTY Terminal */}
         <div
-          className="col-span-6 flex flex-col justify-between rounded-md border p-3"
+          className="col-span-6 flex flex-col justify-between rounded-md border p-2.5"
           style={{
             backgroundColor: '#06070a',
             borderColor: `color-mix(in srgb, ${active.hex} 30%, transparent)`,
           }}
         >
-          <div className="space-y-1.5 leading-relaxed">
+          <div className="space-y-1 leading-snug">
             <div style={{ color: 'var(--muted)' }}># native pty · alacritty_terminal</div>
             <div>
               <span style={{ color: active.hex }}>verdamt@linux</span>
@@ -120,20 +120,20 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
               ✓ offline-first · 0 listening sockets
             </div>
             <div style={{ color: 'var(--ink-2)' }}>
-              ✓ theme: <span style={{ color: active.hex }}>{active.label.toLowerCase()}</span> · 19 keyboard layouts
+              ✓ theme: <span style={{ color: active.hex }}>{active.label.toLowerCase()}</span> · 19 layouts
             </div>
-            <div className="pt-1">
+            <div className="pt-0.5">
               <span style={{ color: active.hex }}>verdamt@linux</span>
               <span style={{ color: 'var(--muted)' }}>:~$ </span>
               <span
-                className="inline-block h-3 w-1.5 align-middle"
+                className="inline-block h-2.5 w-1.5 align-middle"
                 style={{ backgroundColor: active.hex }}
               />
             </div>
           </div>
 
           <div
-            className="flex items-center justify-between border-t pt-2 text-[8.5px]"
+            className="flex items-center justify-between border-t pt-1.5 text-[8px]"
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}
           >
             <span>PTY READY</span>
@@ -143,16 +143,16 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
 
         {/* Right WGSL 3D Globe Schematic */}
         <div
-          className="col-span-3 flex flex-col items-center justify-between rounded-md border p-2.5"
+          className="col-span-3 flex flex-col items-center justify-between rounded-md border p-2"
           style={{
             backgroundColor: 'rgba(255,255,255,0.018)',
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="w-full text-[8.5px] uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
+          <div className="w-full text-[8px] uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
             WGSL GLOBE
           </div>
-          <svg viewBox="0 0 80 80" className="my-1 h-16 w-16 sm:h-20 sm:w-20" aria-hidden="true">
+          <svg viewBox="0 0 80 80" className="my-0.5 h-14 w-14 xl:h-16 xl:w-16" aria-hidden="true">
             <circle cx="40" cy="40" r="30" fill="none" stroke={active.hex} strokeOpacity="0.65" strokeWidth="1.2" />
             <ellipse cx="40" cy="40" rx="14" ry="30" fill="none" stroke={active.hex} strokeOpacity="0.4" strokeWidth="1" />
             <ellipse cx="40" cy="40" rx="25" ry="30" fill="none" stroke={active.hex} strokeOpacity="0.24" strokeWidth="0.9" />
