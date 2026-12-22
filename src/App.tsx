@@ -306,7 +306,7 @@ export function App() {
                   itemScope
                   itemType="https://schema.org/Person"
                   onMouseMove={handleSpotlight}
-                  className="crest-frame project-showcase-plate spotlight-surface flex flex-col items-center rounded-xl p-7 text-center sm:p-11"
+                  className="crest-frame project-showcase-plate spotlight-surface flex flex-col items-center rounded-xl px-5 py-7 text-center sm:p-11"
                 >
                   <span aria-hidden="true" className="crest-corner crest-corner-tl" />
                   <span aria-hidden="true" className="crest-corner crest-corner-tr" />
@@ -341,37 +341,37 @@ export function App() {
                     <meta itemProp="url" content="https://verdamt.github.io/" />
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                  <div className="mt-7 grid w-full max-w-[340px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
                     <a
                       href={STUDIO_LINKS.githubProfile}
                       target="_blank"
                       rel="me author noreferrer"
                       itemProp="sameAs"
-                      className="inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium transition-opacity hover:opacity-90"
+                      className="col-span-2 inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium whitespace-nowrap transition-opacity hover:opacity-90 sm:w-auto"
                       style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-fg)' }}
                     >
                       <span>GitHub (@Verdamt)</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </a>
                     <a
                       href={STUDIO_LINKS.zertaReleases}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                      className="inline-flex min-w-0 items-center justify-center gap-1 rounded-md border px-2 py-2.5 text-[11px] font-medium whitespace-nowrap transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)] sm:gap-1.5 sm:px-4 sm:text-xs"
                       style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                     >
                       <span>ZERTA Releases</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
+                      <ArrowUpRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                     <a
                       href={STUDIO_LINKS.antaresReleases}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                      className="inline-flex min-w-0 items-center justify-center gap-1 rounded-md border px-2 py-2.5 text-[11px] font-medium whitespace-nowrap transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)] sm:gap-1.5 sm:px-4 sm:text-xs"
                       style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                     >
                       <span>Antares Releases</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
+                      <ArrowUpRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                   </div>
                 </div>
