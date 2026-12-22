@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   Verdamt-Snipe — Pure Solid Matte Dark & Muted Sage Design System
-   Zero canvas patterns, zero grids, zero glowing washes — just clean dark calm.
+   VERDAMT — Studio Matte Dark Design System
+   Restrained architectural surfaces, hairline geometry, muted sage precision.
+   Zero glowing gradients, zero decorative noise.
    ============================================================================ */
 
 :root {
   --bg: #0a0a0b;
   --surface: #121315;
-  --surface-tint: #151719;
+  --surface-2: #151719;
   --subtle: #181a1c;
-  --code-bg: #0e0f11;
+  --recessed: #0e0f11;
   --border: #202325;
   --border-strong: #2e3336;
 
@@ -18,28 +19,22 @@
   --ink-2: #a9b0ac;
   --muted: #737a76;
 
-  /* Restrained Muted Sage accent */
+  /* Studio accent: muted sage */
   --accent: #7ea88c;
   --accent-soft: rgba(126, 168, 140, 0.11);
-  --accent-ring: rgba(126, 168, 140, 0.28);
-
   --sage: #7ea88c;
   --sage-soft: rgba(126, 168, 140, 0.11);
 
-  /* Quiet desaturated secondary & status tones */
-  --blue: #90a49b;
-  --blue-soft: rgba(144, 164, 155, 0.1);
-  --warn: #bda371;
-  --warn-soft: rgba(189, 163, 113, 0.11);
-  --danger: #c47e7e;
-  --danger-soft: rgba(196, 126, 126, 0.11);
+  /* Product accent token for ZERTA preview */
+  --zerta: #aacfd1;
+  --zerta-soft: rgba(170, 207, 209, 0.1);
 
   --btn-bg: #eef1ef;
   --btn-fg: #0a0a0b;
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -16px rgba(0, 0, 0, 0.65);
-  --shadow-card-hover: 0 1px 0 rgba(126, 168, 140, 0.1) inset, 0 20px 42px -18px rgba(0, 0, 0, 0.8);
-  --shadow-frame: 0 32px 84px -26px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 32px -18px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.055) inset, 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+  --shadow-frame: 0 28px 72px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.045);
 }
 
 @layer base {
@@ -55,6 +50,8 @@
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
 
   body {
@@ -66,7 +63,7 @@
   }
 
   h1, h2, h3, h4 {
-    letter-spacing: -0.028em;
+    letter-spacing: -0.03em;
     color: var(--ink);
   }
 
@@ -84,24 +81,26 @@
   }
 }
 
-/* Clean solid dark header container (zero background effects) */
-.hero-aura {
-  background-color: transparent;
-}
-
-/* Elevated Matte Dark Cards */
 .card-elevated {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
 }
 
 .card-interactive {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
 }
 
 .card-interactive:hover {
@@ -114,22 +113,10 @@
   box-shadow: var(--shadow-frame);
 }
 
-.soft-shadow {
-  box-shadow: var(--shadow-card);
-}
-
-.seg-track {
-  background-color: var(--subtle);
-  border: 1px solid var(--border);
-}
-
-.seg-active {
-  background-color: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .card-interactive:hover {
     transform: none;
   }

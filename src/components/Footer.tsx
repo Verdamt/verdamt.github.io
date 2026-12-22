@@ -1,54 +1,67 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { type Lang, STUDIO_LINKS } from '../data/studio'
 
-export function Footer() {
-  const { lang, navigate } = useApp()
-
+export function Footer({ lang }: { lang: Lang }) {
   return (
-    <footer className="border-t py-16" style={{ borderColor: 'var(--border)' }}>
+    <footer className="border-t py-14" style={{ borderColor: 'var(--border)' }}>
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
-            <img src="./assets/logo.jpeg" alt="Verdamt-Snipe" className="h-9 w-9 rounded-lg object-cover" />
+            <img
+              src="./assets/verdamt-mark.svg"
+              alt="VERDAMT"
+              className="h-9 w-9 rounded-lg"
+            />
             <div>
-              <div className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-                Verdamt-Snipe v0.4.2 ANTARES
+              <div
+                className="font-mono text-sm font-semibold tracking-[0.18em]"
+                style={{ color: 'var(--ink)' }}
+              >
+                VERDAMT
               </div>
               <div className="mt-0.5 text-xs" style={{ color: 'var(--muted)' }}>
-                &ldquo;Silent · Precise · Relentless.&rdquo; —{' '}
-                {lang === 'id' ? 'Dibuat oleh ' : 'Created by '}
+                {lang === 'id'
+                  ? 'Personal Open-Source Labs oleh '
+                  : 'Personal Open-Source Labs by '}
                 <a
-                  href="https://github.com/Verdamt"
+                  href={STUDIO_LINKS.githubProfile}
                   target="_blank"
                   rel="author noreferrer"
                   className="font-medium underline decoration-transparent underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-current"
                   style={{ color: 'var(--ink-2)' }}
                 >
-                  Samasta-Baskara
+                  Samasta Baskara
                 </a>
-                {' · MIT License'}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-7 text-xs sm:text-[13px]" style={{ color: 'var(--muted)' }}>
-            <button type="button" onClick={() => navigate('overview')} className="transition-colors hover:text-[var(--ink)] cursor-pointer">
-              {lang === 'id' ? 'Ringkasan' : 'Overview'}
-            </button>
-            <button type="button" onClick={() => navigate('architecture')} className="transition-colors hover:text-[var(--ink)] cursor-pointer">
-              {lang === 'id' ? 'Arsitektur' : 'Architecture'}
-            </button>
-            <button type="button" onClick={() => navigate('benchmarks')} className="transition-colors hover:text-[var(--ink)] cursor-pointer">
-              {lang === 'id' ? 'Benchmark' : 'Benchmarks'}
-            </button>
-            <button type="button" onClick={() => navigate('cli')} className="transition-colors hover:text-[var(--ink)] cursor-pointer">
-              {lang === 'id' ? 'CLI & Mode' : 'CLI & Modes'}
-            </button>
-            <button type="button" onClick={() => navigate('install')} className="transition-colors hover:text-[var(--ink)] cursor-pointer">
-              {lang === 'id' ? 'Instalasi' : 'Install'}
-            </button>
+          <div
+            className="flex flex-wrap items-center gap-6 text-xs sm:text-[13px]"
+            style={{ color: 'var(--muted)' }}
+          >
+            <a href="#products" className="transition-colors hover:text-[var(--ink)]">
+              {lang === 'id' ? 'Produk' : 'Products'}
+            </a>
+            <a href="#principles" className="transition-colors hover:text-[var(--ink)]">
+              {lang === 'id' ? 'Prinsip' : 'Principles'}
+            </a>
             <a
-              href="https://github.com/Verdamt/Verdamt-Snipe"
+              href={STUDIO_LINKS.snipeSite}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+            >
+              <span>Verdamt-Snipe</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={STUDIO_LINKS.zertaSite}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
+            >
+              <span>ZERTA</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={STUDIO_LINKS.githubProfile}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink)]"
@@ -59,10 +72,13 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 border-t pt-6 text-xs leading-relaxed" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
+        <p
+          className="mt-9 border-t pt-6 text-xs leading-relaxed"
+          style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}
+        >
           {lang === 'id'
-            ? 'Untuk pengujian keamanan yang berotorisasi tertulis (Program Bug Bounty / Penetration Testing Agreement). Hormati batas scope, rate-limit, dan hukum yang berlaku.'
-            : 'Intended strictly for authorized security assessments (Bug Bounty Programs / Penetration Testing Agreements). Always respect scope boundaries, rate limits, and applicable laws.'}
+            ? 'Seluruh proyek di bawah VERDAMT dirilis sebagai perangkat lunak open-source (MIT & GPL-3.0) tanpa skrip pelacakan atau telemetri eksternal.'
+            : 'All software under VERDAMT is published as auditable open source (MIT & GPL-3.0). Static site with zero analytics or tracking scripts.'}
         </p>
       </div>
     </footer>

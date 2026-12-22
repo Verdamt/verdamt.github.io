@@ -1,10 +1,10 @@
 {
-  "name": "verdamt-snipe-web",
+  "name": "verdamt-portal",
   "private": true,
-  "version": "0.4.2",
-  "author": "Samasta-Baskara <https://github.com/Verdamt>",
+  "version": "1.0.0",
+  "author": "Samasta Baskara <https://github.com/Verdamt>",
   "type": "module",
-  "description": "Official interactive technical showcase for Verdamt-Snipe v0.4.2 ANTARES — Async-First Web Security Framework with Tri-Engine Native Core (Python 3.15+ + Rust + Go).",
+  "description": "VERDAMT — Personal Open-Source Labs by Samasta Baskara. Main studio portal linking Verdamt-Snipe and ZERTA.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
