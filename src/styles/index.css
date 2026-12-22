@@ -444,6 +444,10 @@
   animation: studio-marquee 48s linear infinite;
 }
 
+.stack-marquee-track {
+  animation-duration: 30s;
+}
+
 .marquee-mask:hover .marquee-track,
 .marquee-mask:focus-within .marquee-track {
   animation-play-state: paused;

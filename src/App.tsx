@@ -5,14 +5,13 @@ import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
 import { RevealInView } from './components/MotionPrimitives'
 import { Navbar } from './components/Navbar'
+import { PrinciplesShowcase } from './components/PrinciplesShowcase'
 import { ProductShowcase } from './components/ProductShowcase'
 import { ProjectsBackground, SectionDivider } from './components/ProjectsBackground'
 import {
   ECOSYSTEM_INDEX,
-  ENGINEERING_PRINCIPLES,
   FLAGSHIP_PRODUCTS,
   type Lang,
-  STACK_DISCIPLINES,
   STUDIO_LINKS,
   fetchLatestTag,
   pick,
@@ -177,14 +176,14 @@ export function App() {
             </div>
           </section>
 
-          {/* Engineering Principles — Centered Architectural Header + 2x2 Hairline Grid */}
+          {/* Engineering Principles — Centered Header + Stack Marquee Card + Swipeable 01-04 Deck */}
           <section
             id="principles"
             className="relative z-10 pb-20 sm:pb-28"
           >
             <SectionDivider />
 
-            <div className="mx-auto max-w-7xl px-6 pt-4 sm:px-10 lg:px-12">
+            <div className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 lg:px-10">
               <RevealInView className="mx-auto flex max-w-2xl flex-col items-center text-center">
                 <SectionEyebrow
                   index="II"
@@ -204,83 +203,7 @@ export function App() {
                 <PedimentRule />
               </RevealInView>
 
-              {/* 4-Column Native Systems Stack Disciplines */}
-              <RevealInView className="mt-11">
-                <div
-                  className="project-showcase-plate grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-4"
-                >
-                  {STACK_DISCIPLINES.map((disc, idx) => {
-                    const borderCls =
-                      idx === 0
-                        ? ''
-                        : idx === 1
-                          ? 'border-t sm:border-t-0 sm:border-l'
-                          : idx === 2
-                            ? 'border-t lg:border-t-0 lg:border-l'
-                            : 'border-t sm:border-l lg:border-t-0'
-                    return (
-                      <div
-                        key={disc.lang}
-                        className={`p-5 transition-colors hover:bg-white/[0.04] ${borderCls}`}
-                        style={{ borderColor: 'rgba(255, 255, 255, 0.09)' }}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-sm font-semibold" style={{ color: 'var(--gold-bright)' }}>
-                            {disc.lang}
-                          </span>
-                          <span className="font-mono text-[10px]" style={{ color: 'var(--muted)' }}>
-                            0{idx + 1}
-                          </span>
-                        </div>
-                        <div className="mt-1.5 font-mono text-[11px]" style={{ color: 'var(--ink)' }}>
-                          {disc.spec}
-                        </div>
-                        <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
-                          {pick(disc.role, lang)}
-                        </p>
-                      </div>
-                    )
-                  })}
-                </div>
-              </RevealInView>
-
-              <RevealInView className="mt-6">
-                <div
-                  className="studio-plate project-showcase-plate spotlight-surface grid overflow-hidden rounded-xl md:grid-cols-2"
-                  onMouseMove={handleSpotlight}
-                >
-                  {ENGINEERING_PRINCIPLES.map((p, idx) => {
-                    const cellBorder =
-                      idx === 0
-                        ? ''
-                        : idx === 1
-                          ? 'border-t md:border-t-0 md:border-l'
-                          : idx === 2
-                            ? 'border-t'
-                            : 'border-t md:border-l'
-                    return (
-                    <div
-                      key={p.num}
-                      className={`p-7 sm:p-9 ${cellBorder}`}
-                      style={{ borderColor: 'rgba(255, 255, 255, 0.09)' }}
-                    >
-                      <span
-                        className="font-mono text-xs font-semibold tracking-[0.18em]"
-                        style={{ color: 'var(--gold)' }}
-                      >
-                        {p.num}
-                      </span>
-                      <h3 className="mt-3.5 text-lg font-semibold tracking-tight" style={{ color: 'var(--ink)' }}>
-                        {pick(p.title, lang)}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-[1.72]" style={{ color: 'var(--ink-2)' }}>
-                        {pick(p.body, lang)}
-                      </p>
-                    </div>
-                    )
-                  })}
-                </div>
-              </RevealInView>
+              <PrinciplesShowcase lang={lang} />
             </div>
           </section>
 
