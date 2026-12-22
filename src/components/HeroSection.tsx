@@ -162,27 +162,27 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 : 'VERDAMT is an independent open-source engineering lab by Samasta Baskara — crafting deterministic web security tooling and native desktop systems in Rust, Go, and Python under strict offline-first, fail-closed guarantees.'}
             </motion.p>
 
-            {/* Sharp Architectural Action Row */}
+            {/* Sharp Architectural Action Row — Side-by-side on Mobile & Desktop */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_ATELIER }}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
+              className="mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-medium transition-opacity hover:opacity-90"
+                className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-3 text-[12.5px] font-medium transition-opacity hover:opacity-90 sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                 style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-fg)' }}
               >
                 <span>{lang === 'id' ? 'Jelajahi Proyek' : 'Explore Projects'}</span>
-                <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                <ArrowDown className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
               </a>
 
               <a
                 href={STUDIO_LINKS.githubProfile}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border px-5 py-3.5 text-sm font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-3 text-[12.5px] font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)] sm:gap-2 sm:px-5 sm:py-3.5 sm:text-sm"
                 style={{
                   backgroundColor: 'var(--surface)',
                   borderColor: 'var(--border-strong)',
@@ -190,7 +190,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 }}
               >
                 <span>GitHub (@Verdamt)</span>
-                <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--gold)' }} />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" style={{ color: 'var(--gold)' }} />
               </a>
             </motion.div>
 
@@ -199,29 +199,31 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[11px]"
+              className="mt-5 flex flex-col items-start gap-2 font-mono text-[11px] sm:mt-6 sm:flex-row sm:items-center sm:gap-2.5"
             >
               <span className="uppercase tracking-[0.16em]" style={{ color: 'var(--muted)' }}>
                 {lang === 'id' ? 'Rilis Aktif:' : 'Live Releases:'}
               </span>
-              <a
-                href={STUDIO_LINKS.snipeSite}
-                className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--gold)' }} />
-                <span>Snipe {tags.Snipe}</span>
-                <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--gold)' }} />
-              </a>
-              <a
-                href={STUDIO_LINKS.zertaSite}
-                className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--zerta)] hover:bg-[var(--zerta-soft)]"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--zerta)' }} />
-                <span>ZERTA {tags.Zerta}</span>
-                <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--zerta)' }} />
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={STUDIO_LINKS.snipeSite}
+                  className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--gold)' }} />
+                  <span>Snipe {tags.Snipe}</span>
+                  <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--gold)' }} />
+                </a>
+                <a
+                  href={STUDIO_LINKS.zertaSite}
+                  className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--zerta)] hover:bg-[var(--zerta-soft)]"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--zerta)' }} />
+                  <span>ZERTA {tags.Zerta}</span>
+                  <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--zerta)' }} />
+                </a>
+              </div>
             </motion.div>
 
             {/* Quiet Studio Colophon Strip */}
