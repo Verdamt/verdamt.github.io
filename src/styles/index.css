@@ -117,33 +117,48 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(200, 174, 116, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 174, 116, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 54% 44%, #000 18%, transparent 84%);
-  mask-image: radial-gradient(ellipse 82% 76% at 54% 44%, #000 18%, transparent 84%);
+    linear-gradient(to right, rgba(200, 174, 116, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 174, 116, 0.075) 1px, transparent 1px);
+  background-size: 68px 68px;
+  -webkit-mask-image: radial-gradient(ellipse 96% 90% at 52% 46%, #000 28%, transparent 94%);
+  mask-image: radial-gradient(ellipse 96% 90% at 52% 46%, #000 28%, transparent 94%);
 }
 
-/* Precision Observatory Astrolabe Positioning & Ultra-Slow Orbits */
+/* Full-Span Precision Observatory Astrolabe Positioning & Ultra-Slow Orbits */
 .hero-astrolabe-wrap {
   position: absolute;
-  top: 47%;
-  left: 60%;
-  width: 1100px;
-  height: 1100px;
+  top: 48%;
+  left: 56%;
+  width: 1360px;
+  height: 1360px;
   transform: translate(-50%, -50%);
-  opacity: 0.96;
-  -webkit-mask-image: radial-gradient(circle at center, #000 52%, transparent 92%);
-  mask-image: radial-gradient(circle at center, #000 52%, transparent 92%);
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(circle at center, #000 66%, transparent 99%);
+  mask-image: radial-gradient(circle at center, #000 66%, transparent 99%);
+}
+
+.hero-left-arc {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 420px;
+  height: 760px;
+  transform: translateY(-50%);
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 40%, transparent 100%);
 }
 
 @media (max-width: 1023px) {
   .hero-astrolabe-wrap {
-    top: 34%;
-    left: 56%;
-    width: 680px;
-    height: 680px;
-    opacity: 0.72;
+    top: 38%;
+    left: 54%;
+    width: 820px;
+    height: 820px;
+    opacity: 0.85;
+  }
+  .hero-left-arc {
+    display: none;
   }
 }
 
