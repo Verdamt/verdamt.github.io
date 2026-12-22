@@ -100,9 +100,9 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       <HeroBackground activeTheme={current.id} pointerRef={pointerRef} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-10 sm:pt-20 sm:pb-22 lg:px-12 lg:pt-24 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Editorial Typography Column */}
-          <div className="min-w-0 lg:col-span-7">
+        <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-9">
+          {/* 1. Left Editorial Typography Column */}
+          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -193,48 +193,14 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" style={{ color: 'var(--gold)' }} />
               </a>
             </motion.div>
-
-            {/* Quiet Studio Colophon Strip */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="mt-10 grid grid-cols-3 gap-4 border-t pt-6 font-mono text-[11px]"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              <div>
-                <div className="uppercase tracking-[0.14em]" style={{ color: 'var(--muted)' }}>
-                  {lang === 'id' ? 'Pendiri' : 'Founder'}
-                </div>
-                <div className="mt-1 font-medium" style={{ color: 'var(--ink)' }}>
-                  Samasta Baskara
-                </div>
-              </div>
-              <div>
-                <div className="uppercase tracking-[0.14em]" style={{ color: 'var(--muted)' }}>
-                  {lang === 'id' ? 'Mesin Inti' : 'Core Stack'}
-                </div>
-                <div className="mt-1 font-medium" style={{ color: 'var(--ink)' }}>
-                  Rust · Go · Python
-                </div>
-              </div>
-              <div>
-                <div className="uppercase tracking-[0.14em]" style={{ color: 'var(--muted)' }}>
-                  {lang === 'id' ? 'Lisensi' : 'Licenses'}
-                </div>
-                <div className="mt-1 font-medium" style={{ color: 'var(--ink)' }}>
-                  MIT &amp; GPL-3.0
-                </div>
-              </div>
-            </motion.div>
           </div>
 
-          {/* Right Observatory Crest Frame Column */}
+          {/* 2. Observatory Crest Frame Column (2nd on mobile, spans right side on desktop) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.14, ease: EASE_ATELIER }}
-            className="min-w-0 lg:col-span-5"
+            className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center"
           >
             <div
               className="crest-frame spotlight-surface rounded-xl"
@@ -364,6 +330,48 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                     </button>
                   )
                 })}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* 3. Studio Colophon Box (below Plate on mobile, bottom-left under CTAs on desktop) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.28, ease: EASE_ATELIER }}
+            className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start"
+          >
+            <div
+              className="studio-plate spotlight-surface grid grid-cols-3 divide-x rounded-lg font-mono backdrop-blur-md"
+              style={{
+                backgroundColor: 'color-mix(in srgb, var(--surface) 86%, transparent)',
+                borderColor: 'var(--border)',
+              }}
+              onMouseMove={handleSpotlight}
+            >
+              <div className="px-3 py-3.5 sm:px-5 sm:py-4">
+                <div className="text-[9.5px] uppercase tracking-[0.14em] sm:text-[10.5px]" style={{ color: 'var(--gold)' }}>
+                  {lang === 'id' ? 'Pendiri' : 'Founder'}
+                </div>
+                <div className="mt-1.5 text-[11px] font-medium leading-snug sm:text-xs" style={{ color: 'var(--ink)' }}>
+                  Samasta Baskara
+                </div>
+              </div>
+              <div className="px-3 py-3.5 sm:px-5 sm:py-4" style={{ borderColor: 'var(--border)' }}>
+                <div className="text-[9.5px] uppercase tracking-[0.14em] sm:text-[10.5px]" style={{ color: 'var(--gold)' }}>
+                  {lang === 'id' ? 'Mesin Inti' : 'Core Stack'}
+                </div>
+                <div className="mt-1.5 text-[11px] font-medium leading-snug sm:text-xs" style={{ color: 'var(--ink)' }}>
+                  Rust · Go · Python
+                </div>
+              </div>
+              <div className="px-3 py-3.5 sm:px-5 sm:py-4" style={{ borderColor: 'var(--border)' }}>
+                <div className="text-[9.5px] uppercase tracking-[0.14em] sm:text-[10.5px]" style={{ color: 'var(--gold)' }}>
+                  {lang === 'id' ? 'Lisensi' : 'Licenses'}
+                </div>
+                <div className="mt-1.5 text-[11px] font-medium leading-snug sm:text-xs" style={{ color: 'var(--ink)' }}>
+                  MIT &amp; GPL-3.0
+                </div>
               </div>
             </div>
           </motion.div>
