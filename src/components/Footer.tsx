@@ -43,8 +43,8 @@ export function Footer({ lang }: { lang: Lang }) {
             className="flex flex-wrap items-center gap-6 text-xs sm:text-[13px]"
             style={{ color: 'var(--muted)' }}
           >
-            <a href="#products" className="transition-colors hover:text-[var(--gold-bright)]">
-              {lang === 'id' ? 'Produk' : 'Products'}
+            <a href="#projects" className="transition-colors hover:text-[var(--gold-bright)]">
+              {lang === 'id' ? 'Proyek' : 'Projects'}
             </a>
             <a href="#principles" className="transition-colors hover:text-[var(--gold-bright)]">
               {lang === 'id' ? 'Prinsip' : 'Principles'}

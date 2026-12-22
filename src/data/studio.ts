@@ -29,7 +29,7 @@ export interface StudioFact {
 export const STUDIO_FACTS: StudioFact[] = [
   {
     value: '02',
-    label: { en: 'Flagship Systems', id: 'Sistem Unggulan' },
+    label: { en: 'Flagship Projects', id: 'Proyek Unggulan' },
     detail: { en: 'Verdamt-Snipe · ZERTA', id: 'Verdamt-Snipe · ZERTA' },
   },
   {

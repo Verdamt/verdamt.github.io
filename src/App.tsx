@@ -82,28 +82,28 @@ export function App() {
           {/* Editorial Split Architectural Hero + Hairline Facts Strip */}
           <HeroSection lang={lang} tags={tags} />
 
-          {/* Flagship Products Showcase */}
-          <section id="products" className="py-20 sm:py-28">
+          {/* Flagship Projects Showcase */}
+          <section id="projects" className="py-20 sm:py-28">
             <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
               <RevealInView className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-2xl">
                   <SectionEyebrow
                     index="I"
-                    label={lang === 'id' ? 'Produk Unggulan' : 'Flagship Products'}
+                    label={lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
                   />
                   <h2
                     className="font-editorial mt-4 text-4xl font-normal leading-[1.08] sm:text-5xl"
                     style={{ color: 'var(--ink)' }}
                   >
                     {lang === 'id'
-                      ? 'Dua sistem open-source, satu standar rekayasa.'
-                      : 'Two open-source systems, one engineering bar.'}
+                      ? 'Dua proyek open-source, satu standar rekayasa.'
+                      : 'Two open-source projects, one engineering bar.'}
                   </h2>
                 </div>
                 <p className="max-w-md text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                   {lang === 'id'
-                    ? 'Setiap produk memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
-                    : 'Each product maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
+                    ? 'Setiap proyek memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
+                    : 'Each project maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
                 </p>
               </RevealInView>
 
@@ -208,7 +208,7 @@ export function App() {
                     <thead>
                       <tr className="border-b font-mono text-[11px] uppercase tracking-[0.12em]" style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}>
                         <th className="py-3.5 pr-6 pl-3 font-medium">Endpoint</th>
-                        <th className="py-3.5 pr-6 font-medium">Product</th>
+                        <th className="py-3.5 pr-6 font-medium">Project</th>
                         <th className="py-3.5 pr-6 font-medium">Scope</th>
                         <th className="py-3.5 pr-6 font-medium">Version</th>
                         <th className="py-3.5 pr-3 font-medium">Repository</th>

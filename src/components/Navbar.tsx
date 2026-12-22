@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#products', en: 'Products', id: 'Produk' },
+  { href: '#projects', en: 'Projects', id: 'Proyek' },
   { href: '#principles', en: 'Principles', id: 'Prinsip' },
   { href: '#ecosystem', en: 'Directory', id: 'Direktori' },
   { href: '#about', en: 'Lab', id: 'Lab' },
