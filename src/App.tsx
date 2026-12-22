@@ -125,87 +125,83 @@ export function App() {
           <div className="projects-myth-section relative overflow-hidden">
             <ProjectsBackground />
 
-            {/* Flagship Projects Showcase */}
-            <section id="projects" className="relative z-10 pt-20 pb-22 sm:pt-24 sm:pb-28">
-              <div className="mx-auto max-w-[1560px] px-3 sm:px-6 lg:px-7 xl:px-9">
-              {/* Centered Monumental Architectural Header on Full-Navy Observatory Canvas */}
-              <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pt-6 pb-4 text-center sm:pt-10 sm:pb-8">
-                <SectionEyebrow
-                  index="I"
-                  label={lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
-                />
-
-                <h2
-                  className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.5rem]"
-                  style={{
-                    color: '#ffffff',
-                    textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
-                  }}
-                >
-                  {lang === 'id'
-                    ? 'Dua proyek open-source, satu standar rekayasa.'
-                    : 'Two open-source projects, one engineering bar.'}
-                </h2>
-
-                <p
-                  className="mt-4 max-w-xl text-sm leading-relaxed sm:text-[15px]"
-                  style={{
-                    color: 'rgba(226, 232, 244, 0.78)',
-                    textShadow: '0 2px 18px rgba(2, 4, 8, 0.9)',
-                  }}
-                >
-                  {lang === 'id'
-                    ? 'Setiap proyek memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
-                    : 'Each project maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
-                </p>
-
-                <PedimentRule />
-              </RevealInView>
-
-              <div className="mt-8 grid grid-cols-1 items-stretch gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-7">
-                {FLAGSHIP_PRODUCTS.map((product, idx) => (
-                  <ProductShowcase
-                    key={product.id}
-                    product={product}
-                    lang={lang}
-                    liveVersion={tags[product.repo]}
-                    delay={idx * 0.08}
+            {/* I — Engineering Principles (Stack Marquee Card + Swipeable 01-04 Deck) */}
+            <section id="principles" className="relative z-10 pt-20 pb-22 sm:pt-24 sm:pb-28">
+              <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10">
+                <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pt-6 pb-2 text-center sm:pt-10 sm:pb-4">
+                  <SectionEyebrow
+                    index="I"
+                    label={lang === 'id' ? 'Prinsip Rekayasa' : 'Engineering Principles'}
                   />
-                ))}
+                  <h2
+                    className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.5rem]"
+                    style={{
+                      color: '#ffffff',
+                      textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
+                    }}
+                  >
+                    {lang === 'id'
+                      ? 'Dibangun untuk kejelasan, kecepatan, dan batas tegas.'
+                      : 'Built for clarity, speed, and hard boundaries.'}
+                  </h2>
+                  <PedimentRule />
+                </RevealInView>
+
+                <PrinciplesShowcase lang={lang} />
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* Engineering Principles — Centered Header + Stack Marquee Card + Swipeable 01-04 Deck */}
-          <section
-            id="principles"
-            className="relative z-10 pb-20 sm:pb-28"
-          >
-            <SectionDivider />
+            {/* II — Flagship Projects Showcase */}
+            <section id="projects" className="relative z-10 pb-20 sm:pb-28">
+              <SectionDivider />
 
-            <div className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 lg:px-10">
-              <RevealInView className="mx-auto flex max-w-2xl flex-col items-center text-center">
-                <SectionEyebrow
-                  index="II"
-                  label={lang === 'id' ? 'Prinsip Rekayasa' : 'Engineering Principles'}
-                />
-                <h2
-                  className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.25rem]"
-                  style={{
-                    color: '#ffffff',
-                    textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
-                  }}
-                >
-                  {lang === 'id'
-                    ? 'Dibangun untuk kejelasan, kecepatan, dan batas tegas.'
-                    : 'Built for clarity, speed, and hard boundaries.'}
-                </h2>
-                <PedimentRule />
-              </RevealInView>
+              <div className="mx-auto max-w-[1560px] px-3 pt-4 sm:px-6 lg:px-7 xl:px-9">
+                <RevealInView className="mx-auto flex max-w-2xl flex-col items-center justify-center pb-4 text-center sm:pb-6">
+                  <SectionEyebrow
+                    index="II"
+                    label={lang === 'id' ? 'Proyek Unggulan' : 'Flagship Projects'}
+                  />
 
-              <PrinciplesShowcase lang={lang} />
-            </div>
-          </section>
+                  <h2
+                    className="font-editorial mt-5 text-4xl font-normal leading-[1.06] sm:text-5xl lg:text-[3.35rem]"
+                    style={{
+                      color: '#ffffff',
+                      textShadow: '0 4px 28px rgba(2, 4, 8, 0.9)',
+                    }}
+                  >
+                    {lang === 'id'
+                      ? 'Dua proyek open-source, satu standar rekayasa.'
+                      : 'Two open-source projects, one engineering bar.'}
+                  </h2>
+
+                  <p
+                    className="mt-4 max-w-xl text-sm leading-relaxed sm:text-[15px]"
+                    style={{
+                      color: 'rgba(226, 232, 244, 0.78)',
+                      textShadow: '0 2px 18px rgba(2, 4, 8, 0.9)',
+                    }}
+                  >
+                    {lang === 'id'
+                      ? 'Setiap proyek memiliki situs dokumentasi, benchmark reproducible, dan jalur rilis independen di bawah ekosistem Verdamt.'
+                      : 'Each project maintains its own dedicated documentation, reproducible benchmarks, and release pipeline under Verdamt.'}
+                  </p>
+
+                  <PedimentRule />
+                </RevealInView>
+
+                <div className="mt-8 grid grid-cols-1 items-stretch gap-6 sm:mt-10 lg:grid-cols-2 lg:gap-7">
+                  {FLAGSHIP_PRODUCTS.map((product, idx) => (
+                    <ProductShowcase
+                      key={product.id}
+                      product={product}
+                      lang={lang}
+                      liveVersion={tags[product.repo]}
+                      delay={idx * 0.08}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
 
           {/* Ecosystem Directory */}
           <section
