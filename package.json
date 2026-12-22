@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "Samasta Baskara <https://github.com/Verdamt>",
   "type": "module",
-  "description": "VERDAMT — Personal Open-Source Labs by Samasta Baskara. Main studio portal linking Verdamt-Snipe and ZERTA.",
+  "description": "VERDAMT — Personal Open-Source Labs by Samasta Baskara. Main studio portal linking Antares and ZERTA.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -223,12 +223,12 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                     : 'pointer-events-none translate-x-[104%] opacity-0'
                 }`}
               >
-                {product.id === 'snipe' ? (
+                {product.id === 'antares' ? (
                   <a
                     href={product.siteUrl}
                     className="frame-shadow group block w-full min-w-0 overflow-hidden rounded-lg border transition-colors hover:border-[var(--gold-ring)]"
                     style={{ backgroundColor: '#0c0d10', borderColor: 'rgba(255, 255, 255, 0.14)' }}
-                    aria-label="Open Verdamt-Snipe live showcase"
+                    aria-label="Open Antares live showcase"
                   >
                     <div
                       className="flex min-w-0 items-center justify-between gap-2 border-b px-3 py-2 font-mono text-[9.5px] sm:px-3.5 sm:text-[10px]"
@@ -238,7 +238,7 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                         color: 'var(--muted)',
                       }}
                     >
-                      <span className="min-w-0 truncate">verdamt.github.io/Snipe/ · Textual 30 FPS Cockpit</span>
+                      <span className="min-w-0 truncate">verdamt.github.io/Antares/ · Textual 30 FPS Cockpit</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         style={{ color: 'var(--gold)' }}
@@ -246,8 +246,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                     </div>
                     <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
-                        src="./assets/snipe-cockpit.png"
-                        alt="Verdamt-Snipe Hybrid Textual TUI Cockpit"
+                        src="./assets/antares-cockpit.png"
+                        alt="Antares Hybrid Textual TUI Cockpit"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                       />
                     </div>

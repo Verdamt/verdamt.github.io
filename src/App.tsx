@@ -77,8 +77,8 @@ function PedimentRule({ className = 'mt-7' }: { className?: string }) {
 
 export function App() {
   const [lang, setLang] = useState<Lang>(readInitialLang)
-  const [tags, setTags] = useState<{ Snipe: string; Zerta: string }>({
-    Snipe: 'v0.4.4',
+  const [tags, setTags] = useState<{ Antares: string; Zerta: string }>({
+    Antares: 'v0.4.4',
     Zerta: 'v0.1.0',
   })
 
@@ -102,11 +102,11 @@ export function App() {
   useEffect(() => {
     const controller = new AbortController()
     Promise.all([
-      fetchLatestTag('Snipe', 'v0.4.4', controller.signal),
+      fetchLatestTag('Antares', 'v0.4.4', controller.signal),
       fetchLatestTag('Zerta', 'v0.1.0', controller.signal),
-    ]).then(([snipeTag, zertaTag]) => {
+    ]).then(([antaresTag, zertaTag]) => {
       if (!controller.signal.aborted) {
-        setTags({ Snipe: snipeTag, Zerta: zertaTag })
+        setTags({ Antares: antaresTag, Zerta: zertaTag })
       }
     })
     return () => controller.abort()
@@ -245,8 +245,8 @@ export function App() {
                     <tbody className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                       {ECOSYSTEM_INDEX.map((entry) => {
                         const version =
-                          entry.name === 'Verdamt-Snipe'
-                            ? tags.Snipe
+                          entry.name === 'Antares'
+                            ? tags.Antares
                             : entry.name === 'ZERTA'
                               ? tags.Zerta
                               : entry.status
@@ -364,13 +364,13 @@ export function App() {
                       <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                     <a
-                      href={STUDIO_LINKS.snipeReleases}
+                      href={STUDIO_LINKS.antaresReleases}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-xs font-medium transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
                       style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                     >
-                      <span>Snipe Releases</span>
+                      <span>Antares Releases</span>
                       <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--gold)' }} />
                     </a>
                   </div>

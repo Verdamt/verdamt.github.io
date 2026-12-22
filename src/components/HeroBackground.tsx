@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react'
 
-export type HeroAmbientTheme = 'verdamt' | 'snipe' | 'zerta'
+export type HeroAmbientTheme = 'verdamt' | 'antares' | 'zerta'
 
 interface HeroBackgroundProps {
   activeTheme: HeroAmbientTheme
@@ -393,7 +393,7 @@ export function HeroBackground({ activeTheme, pointerRef }: HeroBackgroundProps)
       <div
         className="hero-ambient-layer"
         style={{
-          opacity: activeTheme === 'snipe' ? 1 : 0,
+          opacity: activeTheme === 'antares' ? 1 : 0,
           background:
             'radial-gradient(ellipse 78% 72% at 68% 44%, rgba(102, 18, 26, 0.52) 0%, rgba(48, 10, 14, 0.24) 46%, transparent 82%), radial-gradient(ellipse 48% 48% at 14% 78%, rgba(74, 14, 20, 0.2) 0%, transparent 74%)',
         }}

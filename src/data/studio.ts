@@ -12,9 +12,9 @@ export function pick(text: BilingualText, lang: Lang): string {
 export const STUDIO_LINKS = {
   portal: 'https://verdamt.github.io/',
   githubProfile: 'https://github.com/Verdamt',
-  snipeSite: 'https://verdamt.github.io/Snipe/',
-  snipeRepo: 'https://github.com/Verdamt/Snipe',
-  snipeReleases: 'https://github.com/Verdamt/Snipe/releases',
+  antaresSite: 'https://verdamt.github.io/Antares/',
+  antaresRepo: 'https://github.com/Verdamt/Antares',
+  antaresReleases: 'https://github.com/Verdamt/Antares/releases',
   zertaSite: 'https://verdamt.github.io/Zerta/',
   zertaRepo: 'https://github.com/Verdamt/Zerta',
   zertaReleases: 'https://github.com/Verdamt/Zerta/releases',
@@ -30,7 +30,7 @@ export const STUDIO_FACTS: StudioFact[] = [
   {
     value: '02',
     label: { en: 'Flagship Projects', id: 'Proyek Unggulan' },
-    detail: { en: 'Verdamt-Snipe · ZERTA', id: 'Verdamt-Snipe · ZERTA' },
+    detail: { en: 'Antares · ZERTA', id: 'Antares · ZERTA' },
   },
   {
     value: 'Rust · Go · Py',
@@ -40,7 +40,7 @@ export const STUDIO_FACTS: StudioFact[] = [
   {
     value: '1,915+',
     label: { en: 'Verified Tests', id: 'Unit Test Terverifikasi' },
-    detail: { en: 'Snipe 1,808+ · ZERTA 107/107', id: 'Snipe 1.808+ · ZERTA 107/107' },
+    detail: { en: 'Antares 1,808+ · ZERTA 107/107', id: 'Antares 1.808+ · ZERTA 107/107' },
   },
   {
     value: '73.60×',
@@ -104,11 +104,11 @@ export interface ProductMetric {
 }
 
 export interface FlagshipProduct {
-  id: 'snipe' | 'zerta'
+  id: 'antares' | 'zerta'
   index: string
   name: string
   subtitle: BilingualText
-  repo: 'Snipe' | 'Zerta'
+  repo: 'Antares' | 'Zerta'
   fallbackVersion: string
   codename?: string
   category: BilingualText
@@ -129,31 +129,30 @@ export interface FlagshipProduct {
 
 export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
   {
-    id: 'snipe',
+    id: 'antares',
     index: '01',
-    name: 'Verdamt-Snipe',
+    name: 'Antares',
     subtitle: {
       en: 'Async-First Web Security & Vulnerability Auditing Framework',
       id: 'Framework Audit Keamanan Web & Kerentanan Async-First',
     },
-    repo: 'Snipe',
+    repo: 'Antares',
     fallbackVersion: 'v0.4.4',
-    codename: 'ANTARES',
     category: { en: 'Security Framework', id: 'Framework Keamanan' },
     license: 'MIT',
     accent: 'var(--gold)',
     accentSoft: 'var(--gold-soft)',
-    iconSrc: './assets/snipe-mark-128.png',
-    siteUrl: STUDIO_LINKS.snipeSite,
-    repoUrl: STUDIO_LINKS.snipeRepo,
-    releasesUrl: STUDIO_LINKS.snipeReleases,
-    quickCmd: 'git clone https://github.com/Verdamt/Snipe.git && cd Snipe && bash install/setup.sh',
-    ctaLabel: { en: 'Open Snipe Docs', id: 'Buka Dokumentasi Snipe' },
+    iconSrc: './assets/antares-mark-128.png',
+    siteUrl: STUDIO_LINKS.antaresSite,
+    repoUrl: STUDIO_LINKS.antaresRepo,
+    releasesUrl: STUDIO_LINKS.antaresReleases,
+    quickCmd: 'git clone https://github.com/Verdamt/Antares.git && cd Antares && bash install/setup.sh',
+    ctaLabel: { en: 'Open Antares Docs', id: 'Buka Dokumentasi Antares' },
     summary: {
-      en: 'Deterministic reconnaissance and penetration testing engine uniting Python 3.15+ AsyncIO, GIL-free Rust snipe-rs (12 features), Go verdamt-engine Proto v5, SQLite v3 Cross-Run Asset Graph, Attack-Path Correlator, and 10 Playwright Chromium modules under fail-closed OPSEC.',
-      id: 'Mesin pengintaian dan pengujian penetrasi deterministik yang memadukan Python 3.15+ AsyncIO, Rust snipe-rs bebas-GIL (12 fitur), Go verdamt-engine Proto v5, Cross-Run Asset Graph SQLite v3, Attack-Path Correlator, dan 10 modul Playwright Chromium dengan OPSEC fail-closed.',
+      en: 'Deterministic reconnaissance and penetration testing engine uniting Python 3.15+ AsyncIO, GIL-free Rust core (12 features), Go verdamt-engine Proto v5, SQLite v3 Cross-Run Asset Graph, Attack-Path Correlator, and 10 Playwright Chromium modules under fail-closed OPSEC.',
+      id: 'Mesin pengintaian dan pengujian penetrasi deterministik yang memadukan Python 3.15+ AsyncIO, inti Rust bebas-GIL (12 fitur), Go verdamt-engine Proto v5, Cross-Run Asset Graph SQLite v3, Attack-Path Correlator, dan 10 modul Playwright Chromium dengan OPSEC fail-closed.',
     },
-    stack: ['Python 3.15+', 'Rust snipe-rs', 'Go Proto v5', 'Playwright', 'SQLite WAL v3'],
+    stack: ['Python 3.15+', 'Rust Core', 'Go Proto v5', 'Playwright', 'SQLite WAL v3'],
     metrics: [
       { value: '73.60×', label: { en: 'Rust DOM-XSS Taint', id: 'Rust DOM-XSS Taint' } },
       { value: '−96.7%', label: { en: 'Go TCP Churn', id: 'Churn TCP Go' } },
@@ -283,13 +282,13 @@ export const ECOSYSTEM_INDEX: EcosystemEntry[] = [
     repoHref: 'https://github.com/Verdamt/verdamt.github.io',
   },
   {
-    endpoint: 'verdamt.github.io/Snipe/',
-    href: STUDIO_LINKS.snipeSite,
-    name: 'Verdamt-Snipe',
+    endpoint: 'verdamt.github.io/Antares/',
+    href: STUDIO_LINKS.antaresSite,
+    name: 'Antares',
     role: { en: 'Interactive showcase, CLI builder & v0.4.4 benchmarks', id: 'Showcase interaktif, CLI builder & benchmark v0.4.4' },
     status: 'v0.4.4',
-    repoLabel: 'Verdamt/Snipe',
-    repoHref: STUDIO_LINKS.snipeRepo,
+    repoLabel: 'Verdamt/Antares',
+    repoHref: STUDIO_LINKS.antaresRepo,
   },
   {
     endpoint: 'verdamt.github.io/Zerta/',
@@ -303,7 +302,7 @@ export const ECOSYSTEM_INDEX: EcosystemEntry[] = [
 ]
 
 export async function fetchLatestTag(
-  repo: 'Snipe' | 'Zerta',
+  repo: 'Antares' | 'Zerta',
   fallback: string,
   signal?: AbortSignal,
 ): Promise<string> {

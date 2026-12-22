@@ -56,10 +56,10 @@ export function Footer({ lang }: { lang: Lang }) {
               {lang === 'id' ? 'Proyek' : 'Projects'}
             </a>
             <a
-              href={STUDIO_LINKS.snipeSite}
+              href={STUDIO_LINKS.antaresSite}
               className="inline-flex items-center gap-1 transition-colors hover:text-[var(--gold-bright)]"
             >
-              <span>Verdamt-Snipe</span>
+              <span>Antares</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a

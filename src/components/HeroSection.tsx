@@ -8,11 +8,11 @@ const EASE_ATELIER: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 interface HeroSectionProps {
   lang: Lang
-  tags: { Snipe: string; Zerta: string }
+  tags: { Antares: string; Zerta: string }
 }
 
 interface CrestPlate {
-  id: 'verdamt' | 'snipe' | 'zerta'
+  id: 'verdamt' | 'antares' | 'zerta'
   num: string
   tabLabel: string
   plateTitle: string
@@ -50,19 +50,19 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       },
     },
     {
-      id: 'snipe',
+      id: 'antares',
       num: '01',
-      tabLabel: 'SNIPE',
+      tabLabel: 'ANTARES',
       plateTitle: 'PLATE 01 // ANTARES',
-      metaRight: `${tags.Snipe} · MIT`,
-      src: './assets/snipe-crest-512.png',
-      alt: 'Verdamt-Snipe ANTARES Winged Scorpion Crest',
+      metaRight: `${tags.Antares} · MIT`,
+      src: './assets/antares-crest-512.png',
+      alt: 'Antares Winged Scorpion Crest',
       matBg: '#170102',
       caption: {
         en: 'Tri-Engine web security framework · Python 3.15+, Rust 12-feat, Go Proto v5.',
         id: 'Framework keamanan web Tri-Engine · Python 3.15+, Rust 12-fitur, Go Proto v5.',
       },
-      href: STUDIO_LINKS.snipeSite,
+      href: STUDIO_LINKS.antaresSite,
     },
     {
       id: 'zerta',
