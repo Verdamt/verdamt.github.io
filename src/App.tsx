@@ -78,13 +78,23 @@ export function App() {
         <main className="flex-1">
           {/* Studio Hero */}
           <ParallaxHero>
-            <section className="mx-auto max-w-5xl px-6 pt-22 pb-16 text-center sm:px-10 sm:pt-28 sm:pb-22 lg:px-12">
+            <section className="mx-auto max-w-5xl px-6 pt-18 pb-16 text-center sm:px-10 sm:pt-22 sm:pb-20 lg:px-12">
               <div className="mx-auto flex flex-col items-center">
+                <motion.img
+                  src="./assets/verdamt-logo.jpeg"
+                  alt="VERDAMT Emblem"
+                  initial={{ opacity: 0, scale: 0.92, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ duration: 0.52, ease: EASE_STUDIO }}
+                  className="h-20 w-20 rounded-2xl border object-cover shadow-md sm:h-24 sm:w-24"
+                  style={{ borderColor: 'var(--border-strong)' }}
+                />
+
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: EASE_STUDIO }}
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-medium"
+                  transition={{ duration: 0.5, delay: 0.06, ease: EASE_STUDIO }}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-medium"
                   style={{
                     backgroundColor: 'var(--surface)',
                     borderColor: 'var(--border)',

@@ -8,9 +8,10 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
             <img
-              src="./assets/verdamt-mark.svg"
+              src="./assets/verdamt-logo.jpeg"
               alt="VERDAMT"
-              className="h-9 w-9 rounded-lg"
+              className="h-9 w-9 rounded-lg border object-cover"
+              style={{ borderColor: 'var(--border-strong)' }}
             />
             <div>
               <div

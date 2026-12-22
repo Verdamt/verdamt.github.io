@@ -33,9 +33,10 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           className="flex shrink-0 items-center gap-3 transition-opacity hover:opacity-85"
         >
           <img
-            src="./assets/verdamt-mark.svg"
+            src="./assets/verdamt-logo.jpeg"
             alt="VERDAMT"
-            className="h-8 w-8 rounded-lg"
+            className="h-8 w-8 rounded-lg border object-cover"
+            style={{ borderColor: 'var(--border-strong)' }}
           />
           <div className="flex items-baseline gap-2">
             <span
