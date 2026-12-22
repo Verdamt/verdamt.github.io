@@ -38,14 +38,63 @@ export const STUDIO_FACTS: StudioFact[] = [
     detail: { en: 'Zero Electron · Compiled Hot-Paths', id: 'Tanpa Electron · Hot-Path Terkompilasi' },
   },
   {
+    value: '1,915+',
+    label: { en: 'Verified Tests', id: 'Unit Test Terverifikasi' },
+    detail: { en: 'Snipe 1,808+ · ZERTA 107/107', id: 'Snipe 1.808+ · ZERTA 107/107' },
+  },
+  {
+    value: '73.60×',
+    label: { en: 'Rust Hot-Path', id: 'Hot-Path Rust' },
+    detail: { en: 'DOM-XSS Taint · Go −96.7% TCP', id: 'DOM-XSS Taint · Go −96.7% TCP' },
+  },
+  {
+    value: '0 Unsafe',
+    label: { en: 'Memory & Socket Safety', id: 'Keamanan Memori & Socket' },
+    detail: { en: 'forbid(unsafe_code) · Zero Sockets', id: 'forbid(unsafe_code) · Nol Socket' },
+  },
+  {
     value: '0 Telemetry',
     label: { en: 'Offline-First Defaults', id: 'Default Offline-First' },
     detail: { en: 'Fail-Closed OPSEC · Local-Only Data', id: 'OPSEC Fail-Closed · Data Lokal' },
   },
   {
+    value: 'Cross-Platform',
+    label: { en: 'Native Portability', id: 'Portabilitas Native' },
+    detail: { en: 'Linux · macOS · Windows', id: 'Linux · macOS · Windows' },
+  },
+  {
     value: 'MIT / GPL-3',
     label: { en: 'Publicly Auditable', id: 'Terbuka & Terukur' },
     detail: { en: 'Open Source · Reproducible Harnesses', id: 'Open Source · Benchmark Reproducible' },
+  },
+]
+
+export interface StackDiscipline {
+  lang: string
+  spec: string
+  role: BilingualText
+}
+
+export const STACK_DISCIPLINES: StackDiscipline[] = [
+  {
+    lang: 'Rust',
+    spec: 'Edition 2024 · PyO3 ABI3 · iced',
+    role: { en: 'GIL-free parsers & zero-unsafe native GUI', id: 'Parser bebas-GIL & GUI native 0-unsafe' },
+  },
+  {
+    lang: 'Go',
+    spec: 'Stdlib Proto v5 · CGO_ENABLED=0',
+    role: { en: 'Pooled keep-alive IPC daemon (6 targets)', id: 'Daemon IPC pooled keep-alive (6 target)' },
+  },
+  {
+    lang: 'Python',
+    spec: '3.15+ AsyncIO · PEP 750/784/810',
+    role: { en: 'Orchestration, Playwright & SQLite WAL v3', id: 'Orkestrasi, Playwright & SQLite WAL v3' },
+  },
+  {
+    lang: 'WGSL',
+    spec: 'wgpu · Hardware-Accelerated 3D',
+    role: { en: 'Offline 3D telemetry globe & HUD rendering', id: 'Globe telemetri 3D offline & render HUD' },
   },
 ]
 
@@ -70,6 +119,7 @@ export interface FlagshipProduct {
   siteUrl: string
   repoUrl: string
   releasesUrl: string
+  quickCmd: string
   ctaLabel: BilingualText
   summary: BilingualText
   stack: string[]
@@ -97,6 +147,7 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
     siteUrl: STUDIO_LINKS.snipeSite,
     repoUrl: STUDIO_LINKS.snipeRepo,
     releasesUrl: STUDIO_LINKS.snipeReleases,
+    quickCmd: 'git clone https://github.com/Verdamt/Snipe.git && cd Snipe && bash install/setup.sh',
     ctaLabel: { en: 'Open Snipe Docs', id: 'Buka Dokumentasi Snipe' },
     summary: {
       en: 'Deterministic reconnaissance and penetration testing engine uniting Python 3.15+ AsyncIO, GIL-free Rust snipe-rs (12 features), Go verdamt-engine Proto v5, SQLite v3 Cross-Run Asset Graph, Attack-Path Correlator, and 10 Playwright Chromium modules under fail-closed OPSEC.',
@@ -141,6 +192,7 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
     siteUrl: STUDIO_LINKS.zertaSite,
     repoUrl: STUDIO_LINKS.zertaRepo,
     releasesUrl: STUDIO_LINKS.zertaReleases,
+    quickCmd: 'sudo apt install ./zerta_0.1.0_amd64.deb',
     ctaLabel: { en: 'Open ZERTA & Downloads', id: 'Buka ZERTA & Unduh' },
     summary: {
       en: 'A ground-up Rust desktop terminal emulator and live system telemetry workstation featuring a GPU-rendered 3D WGSL globe, live filesystem explorer, 19-layout on-screen keyboard, and 5 visual themes — built with zero Electron, zero listening sockets, and zero unsafe Rust.',

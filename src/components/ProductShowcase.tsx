@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { type MouseEvent, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { type FlagshipProduct, type Lang, pick } from '../data/studio'
 import { RevealInView } from './MotionPrimitives'
 import { ZertaPreviewFrame } from './ZertaPreviewFrame'
@@ -9,13 +10,29 @@ interface ProductShowcaseProps {
   liveVersion: string
 }
 
+function handleSpotlight(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+}
+
 export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseProps) {
+  const [copied, setCopied] = useState(false)
   const versionLabel = product.codename ? `${liveVersion} ${product.codename}` : liveVersion
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(product.quickCmd).catch(() => {})
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
 
   return (
     <RevealInView>
-      <article className="studio-plate overflow-hidden rounded-xl p-6 sm:p-9 lg:p-11">
-        <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
+      <article
+        className="studio-plate spotlight-surface rounded-xl p-6 sm:p-9 lg:p-11"
+        onMouseMove={handleSpotlight}
+      >
+        <div className="relative z-10 grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Information Column */}
           <div className="min-w-0 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -124,8 +141,28 @@ export function ProductShowcase({ product, lang, liveVersion }: ProductShowcaseP
               ))}
             </div>
 
+            {/* 1-Line Copyable Quick-Start Command Bar */}
+            <div
+              className="mt-6 flex items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 font-mono text-[11.5px]"
+              style={{ backgroundColor: 'var(--recessed)', borderColor: 'var(--border)' }}
+            >
+              <code className="truncate" style={{ color: 'var(--ink-2)' }}>
+                <span style={{ color: 'var(--gold)' }}>$</span> {product.quickCmd}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopy}
+                aria-label={`Copy ${product.name} install command`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-sm px-2 py-1 text-[10.5px] font-medium transition-colors hover:bg-[var(--gold-soft)] cursor-pointer"
+                style={{ color: copied ? 'var(--gold-bright)' : 'var(--muted)' }}
+              >
+                {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                <span>{copied ? (lang === 'id' ? 'Tersalin' : 'Copied') : lang === 'id' ? 'Salin' : 'Copy'}</span>
+              </button>
+            </div>
+
             {/* Sharp Architectural Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={product.siteUrl}
                 className="group inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-opacity hover:opacity-90"

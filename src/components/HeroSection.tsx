@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type MouseEvent, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type Lang, STUDIO_FACTS, STUDIO_LINKS, pick } from '../data/studio'
@@ -21,6 +21,12 @@ interface CrestPlate {
   matBg: string
   caption: { en: string; id: string }
   href?: string
+}
+
+function handleSpotlight(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
 }
 
 export function HeroSection({ lang, tags }: HeroSectionProps) {
@@ -77,7 +83,10 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
 
   return (
     <section className="hero-architectural">
-      <div className="mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-10 sm:pt-20 sm:pb-22 lg:px-12 lg:pt-24 lg:pb-24">
+      {/* Subtle Architectural Blueprint Coordinate Grid */}
+      <div aria-hidden="true" className="hero-blueprint-grid" />
+
+      <div className="relative mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-10 sm:pt-20 sm:pb-22 lg:px-12 lg:pt-24 lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Typography Column */}
           <div className="min-w-0 lg:col-span-7">
@@ -96,9 +105,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 className="font-mono text-[11px] font-medium tracking-[0.22em] uppercase"
                 style={{ color: 'var(--gold)' }}
               >
-                {lang === 'id'
-                  ? 'Personal Open-Source Labs · Samasta Baskara'
-                  : 'Personal Open-Source Labs · Samasta Baskara'}
+                Personal Open-Source Labs · Samasta Baskara
               </span>
             </motion.div>
 
@@ -174,12 +181,42 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
               </a>
             </motion.div>
 
+            {/* Live Direct-Launch Project Chips */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.3 }}
+              className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[11px]"
+            >
+              <span className="uppercase tracking-[0.16em]" style={{ color: 'var(--muted)' }}>
+                {lang === 'id' ? 'Rilis Aktif:' : 'Live Releases:'}
+              </span>
+              <a
+                href={STUDIO_LINKS.snipeSite}
+                className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--gold)' }} />
+                <span>Snipe {tags.Snipe}</span>
+                <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--gold)' }} />
+              </a>
+              <a
+                href={STUDIO_LINKS.zertaSite}
+                className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--zerta)] hover:bg-[var(--zerta-soft)]"
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--zerta)' }} />
+                <span>ZERTA {tags.Zerta}</span>
+                <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--zerta)' }} />
+              </a>
+            </motion.div>
+
             {/* Quiet Studio Colophon Strip */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="mt-11 grid grid-cols-3 gap-4 border-t pt-6 font-mono text-[11px]"
+              transition={{ duration: 0.6, delay: 0.36 }}
+              className="mt-9 grid grid-cols-3 gap-4 border-t pt-6 font-mono text-[11px]"
               style={{ borderColor: 'var(--border)' }}
             >
               <div>
@@ -216,7 +253,10 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
             transition={{ duration: 0.65, delay: 0.14, ease: EASE_ATELIER }}
             className="min-w-0 lg:col-span-5"
           >
-            <div className="crest-frame rounded-xl">
+            <div
+              className="crest-frame spotlight-surface rounded-xl"
+              onMouseMove={handleSpotlight}
+            >
               <span aria-hidden="true" className="crest-corner crest-corner-tl" />
               <span aria-hidden="true" className="crest-corner crest-corner-tr" />
               <span aria-hidden="true" className="crest-corner crest-corner-bl" />
@@ -227,19 +267,50 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 className="flex items-center justify-between gap-2 border-b px-5 py-3.5 font-mono text-[10.5px] tracking-[0.14em]"
                 style={{ borderColor: 'var(--border)' }}
               >
-                <span style={{ color: 'var(--gold)' }}>{current.plateTitle}</span>
+                <span className="flex items-center gap-2" style={{ color: 'var(--gold)' }}>
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: 'var(--gold)' }}
+                  />
+                  <span>{current.plateTitle}</span>
+                </span>
                 <span style={{ color: 'var(--muted)' }}>{current.metaRight}</span>
               </div>
 
-              {/* Centered Engraved Crest Stage */}
+              {/* Centered Engraved Crest Stage with Subtle Rotating Orbital Dial */}
               <div className="p-6 sm:p-8">
-                <div
-                  className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border transition-colors duration-300"
+                <button
+                  type="button"
+                  onClick={() => setPlateIdx((i) => (i + 1) % plates.length)}
+                  title={lang === 'id' ? 'Klik untuk ganti crest' : 'Click to cycle crests'}
+                  className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border transition-colors duration-300 cursor-pointer"
                   style={{
                     backgroundColor: current.matBg,
                     borderColor: 'var(--border)',
                   }}
                 >
+                  {/* Whisper-Thin Orbital Astronomical Compass Ring */}
+                  <svg
+                    viewBox="0 0 320 320"
+                    aria-hidden="true"
+                    className="orbital-ring pointer-events-none absolute inset-0 h-full w-full p-2 opacity-55"
+                  >
+                    <circle
+                      cx="160"
+                      cy="160"
+                      r="150"
+                      fill="none"
+                      stroke="#C8AE74"
+                      strokeOpacity="0.22"
+                      strokeWidth="0.75"
+                      strokeDasharray="2 7"
+                    />
+                    <line x1="160" y1="5" x2="160" y2="14" stroke="#C8AE74" strokeOpacity="0.45" strokeWidth="1" />
+                    <line x1="160" y1="306" x2="160" y2="315" stroke="#C8AE74" strokeOpacity="0.45" strokeWidth="1" />
+                    <line x1="5" y1="160" x2="14" y2="160" stroke="#C8AE74" strokeOpacity="0.45" strokeWidth="1" />
+                    <line x1="306" y1="160" x2="315" y2="160" stroke="#C8AE74" strokeOpacity="0.45" strokeWidth="1" />
+                  </svg>
+
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={current.id}
@@ -247,14 +318,14 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                       alt={current.alt}
                       width={512}
                       height={512}
-                      initial={{ opacity: 0, scale: 0.97 }}
+                      initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.01 }}
+                      exit={{ opacity: 0, scale: 1.02 }}
                       transition={{ duration: 0.28, ease: EASE_ATELIER }}
-                      className="h-[88%] w-[88%] object-contain"
+                      className="relative z-10 h-[84%] w-[84%] object-contain transition-transform duration-500 group-hover:scale-[1.025]"
                     />
                   </AnimatePresence>
-                </div>
+                </button>
 
                 {/* Caption + Optional Quick Jump */}
                 <div className="mt-5 flex min-h-[2.6rem] items-start justify-between gap-3">
@@ -291,13 +362,20 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setPlateIdx(idx)}
-                      className="flex items-center justify-center gap-1.5 px-3 py-3 transition-colors cursor-pointer"
+                      className="relative flex items-center justify-center gap-1.5 px-3 py-3 transition-colors cursor-pointer hover:text-[var(--ink)]"
                       style={{
                         backgroundColor: active ? 'var(--gold-soft)' : 'transparent',
                         color: active ? 'var(--gold-bright)' : 'var(--muted)',
                         fontWeight: active ? 600 : 400,
                       }}
                     >
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-0 right-4 left-4 h-[1.5px]"
+                          style={{ backgroundColor: 'var(--gold)' }}
+                        />
+                      )}
                       <span style={{ opacity: active ? 1 : 0.65 }}>{pl.num}</span>
                       <span>{pl.tabLabel}</span>
                     </button>
@@ -309,13 +387,13 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Infinite Editorial Ticker Strip (Sponsor-Style Smooth Marquee) */}
+      {/* 8-Item Infinite Editorial Ticker Strip (Sponsor-Style Smooth Marquee) */}
       <div
-        className="border-y"
-        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--recessed)' }}
+        className="ticker-surface border-y"
+        style={{ borderColor: 'var(--border)' }}
         aria-label={lang === 'id' ? 'Ringkasan standar rekayasa VERDAMT' : 'VERDAMT studio engineering standards'}
       >
-        <div className="marquee-mask mx-auto max-w-[1600px]">
+        <div className="marquee-mask mx-auto max-w-[1680px]">
           <div className="marquee-track">
             {[0, 1].map((half) => (
               <div
@@ -323,48 +401,45 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 className="flex shrink-0 items-stretch"
                 aria-hidden={half === 1 ? true : undefined}
               >
-                {[0, 1].map((rep) =>
-                  STUDIO_FACTS.map((fact) => (
-                    <div
-                      key={`${half}-${rep}-${fact.value}`}
-                      aria-hidden={half === 1 || rep === 1 ? true : undefined}
-                      className="flex shrink-0 items-center"
-                    >
-                      <div className="flex items-center gap-4 px-8 py-5 sm:px-10 sm:py-6">
-                        <span
-                          className="tabular whitespace-nowrap font-mono text-lg font-semibold sm:text-xl"
-                          style={{ color: 'var(--ink)' }}
-                        >
-                          {fact.value}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="h-7 w-px shrink-0"
-                          style={{ backgroundColor: 'var(--border)' }}
-                        />
-                        <div className="whitespace-nowrap">
-                          <div
-                            className="text-xs font-medium sm:text-[13px]"
-                            style={{ color: 'var(--gold)' }}
-                          >
-                            {pick(fact.label, lang)}
-                          </div>
-                          <div
-                            className="mt-0.5 font-mono text-[11px]"
-                            style={{ color: 'var(--muted)' }}
-                          >
-                            {pick(fact.detail, lang)}
-                          </div>
-                        </div>
-                      </div>
+                {STUDIO_FACTS.map((fact) => (
+                  <div
+                    key={`${half}-${fact.value}`}
+                    className="flex shrink-0 items-center"
+                  >
+                    <div className="ticker-item flex items-center gap-4 px-7 py-5 sm:px-9 sm:py-5.5">
+                      <span
+                        className="tabular whitespace-nowrap font-mono text-base font-semibold sm:text-lg"
+                        style={{ color: 'var(--ink)' }}
+                      >
+                        {fact.value}
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rotate-45"
-                        style={{ backgroundColor: 'var(--border-strong)' }}
+                        className="h-7 w-px shrink-0"
+                        style={{ backgroundColor: 'var(--border)' }}
                       />
+                      <div className="whitespace-nowrap">
+                        <div
+                          className="text-xs font-medium sm:text-[13px]"
+                          style={{ color: 'var(--gold)' }}
+                        >
+                          {pick(fact.label, lang)}
+                        </div>
+                        <div
+                          className="mt-0.5 font-mono text-[10.5px]"
+                          style={{ color: 'var(--muted)' }}
+                        >
+                          {pick(fact.detail, lang)}
+                        </div>
+                      </div>
                     </div>
-                  )),
-                )}
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rotate-45"
+                      style={{ backgroundColor: 'var(--gold)', opacity: 0.55 }}
+                    />
+                  </div>
+                ))}
               </div>
             ))}
           </div>

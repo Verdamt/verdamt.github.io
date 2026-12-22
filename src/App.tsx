@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { type MouseEvent, useCallback, useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { MotionConfig } from 'motion/react'
 import { Footer } from './components/Footer'
@@ -11,10 +11,17 @@ import {
   ENGINEERING_PRINCIPLES,
   FLAGSHIP_PRODUCTS,
   type Lang,
+  STACK_DISCIPLINES,
   STUDIO_LINKS,
   fetchLatestTag,
   pick,
 } from './data/studio'
+
+function handleSpotlight(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+}
 
 function readInitialLang(): Lang {
   try {
@@ -142,10 +149,52 @@ export function App() {
                 </h2>
               </RevealInView>
 
-              <RevealInView className="mt-12">
+              {/* 4-Column Native Systems Stack Disciplines */}
+              <RevealInView className="mt-11">
                 <div
-                  className="studio-plate grid overflow-hidden rounded-xl md:grid-cols-2"
+                  className="grid grid-cols-1 overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-4"
+                  style={{ backgroundColor: 'var(--recessed)', borderColor: 'var(--border)' }}
+                >
+                  {STACK_DISCIPLINES.map((disc, idx) => {
+                    const borderCls =
+                      idx === 0
+                        ? ''
+                        : idx === 1
+                          ? 'border-t sm:border-t-0 sm:border-l'
+                          : idx === 2
+                            ? 'border-t lg:border-t-0 lg:border-l'
+                            : 'border-t sm:border-l lg:border-t-0'
+                    return (
+                      <div
+                        key={disc.lang}
+                        className={`p-5 transition-colors hover:bg-[var(--gold-soft)]/45 ${borderCls}`}
+                        style={{ borderColor: 'var(--border)' }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-sm font-semibold" style={{ color: 'var(--gold-bright)' }}>
+                            {disc.lang}
+                          </span>
+                          <span className="font-mono text-[10px]" style={{ color: 'var(--muted)' }}>
+                            0{idx + 1}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 font-mono text-[11px]" style={{ color: 'var(--ink)' }}>
+                          {disc.spec}
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
+                          {pick(disc.role, lang)}
+                        </p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </RevealInView>
+
+              <RevealInView className="mt-6">
+                <div
+                  className="studio-plate spotlight-surface grid overflow-hidden rounded-xl md:grid-cols-2"
                   style={{ borderColor: 'var(--border)' }}
+                  onMouseMove={handleSpotlight}
                 >
                   {ENGINEERING_PRINCIPLES.map((p, idx) => {
                     const cellBorder =
@@ -276,7 +325,8 @@ export function App() {
                 <div
                   itemScope
                   itemType="https://schema.org/Person"
-                  className="crest-frame flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
+                  onMouseMove={handleSpotlight}
+                  className="crest-frame spotlight-surface flex flex-col justify-between gap-7 rounded-xl p-7 sm:flex-row sm:items-center sm:p-10"
                 >
                   <span aria-hidden="true" className="crest-corner crest-corner-tl" />
                   <span aria-hidden="true" className="crest-corner crest-corner-tr" />

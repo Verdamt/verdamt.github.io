@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   VERDAMT — Editorial Obsidian & Antique Gold Design System
-   Architectural hairlines, Instrument Serif display, brushed antique gold.
-   Zero neon glows, zero generic SaaS bubbles.
+   VERDAMT — Editorial Obsidian & Antique Gold Design System v2
+   Architectural observatory grid, brushed titanium sheen, orbital hairline dial,
+   and silky infinite sponsor-style marquee. Zero neon slop.
    ============================================================================ */
 
 :root {
   --bg: #07080b;
   --surface: #0d0f14;
-  --surface-2: #12151c;
-  --subtle: #151820;
+  --surface-2: #12151d;
+  --subtle: #151922;
   --recessed: #090b0f;
 
   /* Warm champagne hairlines harmonized with the engraved gold crests */
   --border: rgba(200, 174, 116, 0.14);
-  --border-strong: rgba(200, 174, 116, 0.3);
+  --border-strong: rgba(200, 174, 116, 0.32);
   --border-subtle: rgba(255, 255, 255, 0.065);
 
   /* Warm archival ivory & limestone ink */
@@ -25,11 +25,11 @@
 
   /* Antique brushed gold accent */
   --gold: #c8ae74;
-  --gold-bright: #e0cb99;
+  --gold-bright: #e3ce9d;
   --gold-soft: rgba(200, 174, 116, 0.1);
-  --gold-ring: rgba(200, 174, 116, 0.34);
+  --gold-ring: rgba(200, 174, 116, 0.36);
 
-  /* Alias tokens for studio cohesion */
+  /* Alias tokens */
   --accent: var(--gold);
   --accent-soft: var(--gold-soft);
   --sage: var(--gold);
@@ -42,9 +42,9 @@
   --btn-bg: #f2efe9;
   --btn-fg: #07080b;
 
-  --shadow-plate: 0 1px 0 rgba(255, 248, 232, 0.04) inset, 0 22px 48px -28px rgba(0, 0, 0, 0.85);
-  --shadow-plate-hover: 0 1px 0 rgba(200, 174, 116, 0.14) inset, 0 28px 56px -24px rgba(0, 0, 0, 0.92);
-  --shadow-frame: 0 30px 76px -26px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(200, 174, 116, 0.12);
+  --shadow-plate: 0 1px 0 rgba(255, 248, 232, 0.045) inset, 0 24px 52px -28px rgba(0, 0, 0, 0.88);
+  --shadow-plate-hover: 0 1px 0 rgba(200, 174, 116, 0.18) inset, 0 30px 62px -24px rgba(0, 0, 0, 0.94);
+  --shadow-frame: 0 34px 84px -26px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(200, 174, 116, 0.14);
 }
 
 @layer base {
@@ -100,20 +100,39 @@
   }
 }
 
-/* Whisper-quiet architectural studio canvas rule (subtle vertical hairlines, zero glow) */
+/* Architectural Observatory Hero Canvas: whisper-quiet blueprint grid + deep zenith wash */
 .hero-architectural {
   position: relative;
   background-color: var(--bg);
-  background-image: radial-gradient(
-    ellipse 64% 48% at 72% 38%,
-    rgba(22, 34, 58, 0.34) 0%,
-    rgba(13, 15, 20, 0.1) 52%,
-    transparent 100%
-  );
+  background-image:
+    radial-gradient(
+      ellipse 62% 52% at 74% 38%,
+      rgba(22, 37, 68, 0.36) 0%,
+      rgba(13, 16, 24, 0.14) 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 36% at 16% 18%,
+      rgba(200, 174, 116, 0.055) 0%,
+      transparent 75%
+    );
 }
 
-/* Architectural Studio Plate (sharp 12px radius, warm champagne hairline) */
+.hero-blueprint-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(200, 174, 116, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 174, 116, 0.042) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 18%, transparent 82%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 18%, transparent 82%);
+}
+
+/* Machined Architectural Studio Plate with subtle top champagne sheen & pointer spotlight */
 .studio-plate {
+  position: relative;
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-plate);
@@ -123,9 +142,55 @@
     background-color 240ms ease;
 }
 
+.studio-plate::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 14%;
+  left: 14%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(227, 206, 157, 0.34) 50%,
+    transparent 100%
+  );
+  opacity: 0.65;
+  transition: opacity 260ms ease;
+}
+
 .studio-plate:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-plate-hover);
+}
+
+.studio-plate:hover::before {
+  opacity: 1;
+}
+
+/* Cursor-reactive machined titanium warm sheen (graceful no-op without pointer) */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 174, 116, 0.065),
+    transparent 65%
+  );
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
 }
 
 /* Precision Observatory Frame with 4 Antique Gold Corner Ticks */
@@ -136,13 +201,28 @@
   box-shadow: var(--shadow-frame);
 }
 
+.crest-frame::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 18%;
+  left: 18%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(227, 206, 157, 0.5) 50%,
+    transparent 100%
+  );
+}
+
 .crest-corner {
   position: absolute;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   pointer-events: none;
-  border-color: var(--gold);
-  opacity: 0.72;
+  opacity: 0.8;
 }
 
 .crest-corner-tl {
@@ -173,11 +253,33 @@
   border-right: 1.5px solid var(--gold);
 }
 
+/* Ultra-slow orbital astronomical dial ring */
+@keyframes orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbital-ring {
+  animation: orbital-spin 110s linear infinite;
+  transform-origin: center;
+}
+
+/* Subtle dot-matrix recessed ticker texture */
+.ticker-surface {
+  background-color: var(--recessed);
+  background-image: radial-gradient(rgba(200, 174, 116, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 .frame-shadow {
   box-shadow: var(--shadow-frame);
 }
 
-/* Smooth infinite editorial ticker (sponsor-style marquee) */
+/* Smooth infinite editorial ticker (8-item sponsor-style marquee) */
 @keyframes studio-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -209,7 +311,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: studio-marquee 34s linear infinite;
+  animation: studio-marquee 48s linear infinite;
 }
 
 .marquee-mask:hover .marquee-track,
@@ -217,11 +319,20 @@
   animation-play-state: paused;
 }
 
+.ticker-item {
+  transition: background-color 220ms ease;
+}
+
+.ticker-item:hover {
+  background-color: rgba(200, 174, 116, 0.055);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
+  .marquee-track,
+  .orbital-ring {
     animation: none;
   }
 }
