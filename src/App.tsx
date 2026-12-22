@@ -81,12 +81,14 @@ export function App() {
             <section className="mx-auto max-w-5xl px-6 pt-18 pb-16 text-center sm:px-10 sm:pt-22 sm:pb-20 lg:px-12">
               <div className="mx-auto flex flex-col items-center">
                 <motion.img
-                  src="./assets/verdamt-logo.jpeg"
+                  src="./assets/verdamt-crest-512.png"
                   alt="VERDAMT Emblem"
-                  initial={{ opacity: 0, scale: 0.92, y: 10 }}
+                  width={128}
+                  height={128}
+                  initial={{ opacity: 0, scale: 0.94, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 0.52, ease: EASE_STUDIO }}
-                  className="h-20 w-20 rounded-2xl border object-cover shadow-md sm:h-24 sm:w-24"
+                  className="h-28 w-28 rounded-2xl border object-cover shadow-md sm:h-32 sm:w-32"
                   style={{ borderColor: 'var(--border-strong)' }}
                 />
 
