@@ -93,7 +93,7 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
     license: 'MIT',
     accent: 'var(--sage)',
     accentSoft: 'var(--sage-soft)',
-    iconSrc: './assets/snipe-logo.jpeg',
+    iconSrc: './assets/snipe-mark-128.png',
     siteUrl: STUDIO_LINKS.snipeSite,
     repoUrl: STUDIO_LINKS.snipeRepo,
     releasesUrl: STUDIO_LINKS.snipeReleases,
