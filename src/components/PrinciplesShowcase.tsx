@@ -90,48 +90,63 @@ export function PrinciplesShowcase({ lang }: PrinciplesShowcaseProps) {
             <span className="sm:hidden">04 Core</span>
           </div>
 
-          {/* Seamless Infinite Running Marquee Track Inside Card */}
-          <div className="marquee-mask py-3.5 sm:py-4" aria-label="Core engineering stack disciplines">
+          {/* Seamless Infinite Running Marquee — Identical to Hero Top Sponsor Ticker, Contained Inside Card */}
+          <div
+            className="ticker-surface marquee-mask"
+            aria-label="Core engineering stack disciplines"
+          >
             <div className="marquee-track stack-marquee-track">
-              {[0, 1].map((pass) => (
+              {[0, 1].map((half) => (
                 <div
-                  key={pass}
-                  aria-hidden={pass === 1}
-                  className="flex shrink-0 items-stretch gap-3.5 pr-3.5 sm:gap-4 sm:pr-4"
+                  key={half}
+                  className="flex shrink-0 items-stretch"
+                  aria-hidden={half === 1 ? true : undefined}
                 >
                   {STACK_DISCIPLINES.map((disc, idx) => (
                     <div
-                      key={`${pass}-${disc.lang}`}
-                      className="flex w-[264px] shrink-0 flex-col justify-between rounded-lg border px-4 py-3.5 transition-colors hover:border-white/25 hover:bg-white/[0.04] sm:w-[320px] sm:px-5 sm:py-4"
-                      style={{
-                        backgroundColor: 'rgba(4, 8, 17, 0.78)',
-                        borderColor: 'rgba(255, 255, 255, 0.09)',
-                      }}
+                      key={`${half}-${disc.lang}`}
+                      className="flex shrink-0 items-center"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="ticker-item flex items-center gap-4 px-7 py-5 sm:px-9 sm:py-5.5">
+                        <div className="flex items-baseline gap-2 whitespace-nowrap">
+                          <span
+                            className="font-mono text-[10px]"
+                            style={{ color: 'var(--muted)' }}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span
+                            className="font-mono text-base font-semibold sm:text-lg"
+                            style={{ color: 'var(--ink)' }}
+                          >
+                            {disc.lang}
+                          </span>
+                        </div>
                         <span
-                          className="font-mono text-sm font-semibold tracking-wide sm:text-[15px]"
-                          style={{ color: 'var(--gold-bright)' }}
-                        >
-                          {disc.lang}
-                        </span>
-                        <span
-                          className="rounded-sm border px-1.5 py-0.5 font-mono text-[9.5px]"
-                          style={{
-                            borderColor: 'rgba(255, 255, 255, 0.1)',
-                            backgroundColor: 'rgba(2, 4, 8, 0.85)',
-                            color: 'var(--muted)',
-                          }}
-                        >
-                          0{idx + 1}
-                        </span>
+                          aria-hidden="true"
+                          className="h-7 w-px shrink-0"
+                          style={{ backgroundColor: 'var(--border)' }}
+                        />
+                        <div className="whitespace-nowrap">
+                          <div
+                            className="text-xs font-medium sm:text-[13px]"
+                            style={{ color: 'var(--gold)' }}
+                          >
+                            {disc.spec}
+                          </div>
+                          <div
+                            className="mt-0.5 font-mono text-[10.5px]"
+                            style={{ color: 'var(--muted)' }}
+                          >
+                            {pick(disc.role, lang)}
+                          </div>
+                        </div>
                       </div>
-                      <div className="mt-2 font-mono text-[11px] sm:text-[11.5px]" style={{ color: 'var(--ink)' }}>
-                        {disc.spec}
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
-                        {pick(disc.role, lang)}
-                      </p>
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rotate-45"
+                        style={{ backgroundColor: 'var(--gold)', opacity: 0.55 }}
+                      />
                     </div>
                   ))}
                 </div>
