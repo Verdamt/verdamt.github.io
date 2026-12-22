@@ -194,44 +194,12 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
               </a>
             </motion.div>
 
-            {/* Live Direct-Launch Project Chips */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.3 }}
-              className="mt-5 flex flex-col items-start gap-2 font-mono text-[11px] sm:mt-6 sm:flex-row sm:items-center sm:gap-2.5"
-            >
-              <span className="uppercase tracking-[0.16em]" style={{ color: 'var(--muted)' }}>
-                {lang === 'id' ? 'Rilis Aktif:' : 'Live Releases:'}
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={STUDIO_LINKS.snipeSite}
-                  className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--gold)' }} />
-                  <span>Snipe {tags.Snipe}</span>
-                  <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--gold)' }} />
-                </a>
-                <a
-                  href={STUDIO_LINKS.zertaSite}
-                  className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 transition-colors hover:border-[var(--zerta)] hover:bg-[var(--zerta-soft)]"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-2)' }}
-                >
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--zerta)' }} />
-                  <span>ZERTA {tags.Zerta}</span>
-                  <ArrowUpRight className="h-3 w-3" style={{ color: 'var(--zerta)' }} />
-                </a>
-              </div>
-            </motion.div>
-
             {/* Quiet Studio Colophon Strip */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.36 }}
-              className="mt-9 grid grid-cols-3 gap-4 border-t pt-6 font-mono text-[11px]"
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="mt-10 grid grid-cols-3 gap-4 border-t pt-6 font-mono text-[11px]"
               style={{ borderColor: 'var(--border)' }}
             >
               <div>
