@@ -1,7 +1,8 @@
-import { type MouseEvent, useState } from 'react'
+import { type MouseEvent, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type Lang, STUDIO_FACTS, STUDIO_LINKS, pick } from '../data/studio'
+import { HeroBackground } from './HeroBackground'
 
 const EASE_ATELIER: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -31,6 +32,7 @@ function handleSpotlight(e: MouseEvent<HTMLElement>) {
 
 export function HeroSection({ lang, tags }: HeroSectionProps) {
   const [plateIdx, setPlateIdx] = useState(0)
+  const pointerRef = useRef({ x: 0, y: 0, active: false })
 
   const plates: CrestPlate[] = [
     {
@@ -82,11 +84,22 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
   const current = plates[plateIdx]
 
   return (
-    <section className="hero-architectural">
-      {/* Subtle Architectural Blueprint Coordinate Grid */}
-      <div aria-hidden="true" className="hero-blueprint-grid" />
+    <section
+      className="hero-architectural"
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        pointerRef.current.x = e.clientX - rect.left
+        pointerRef.current.y = e.clientY - rect.top
+        pointerRef.current.active = true
+      }}
+      onMouseLeave={() => {
+        pointerRef.current.active = false
+      }}
+    >
+      {/* Layered Astrolabe SVG + Interactive Gold-Dust Constellation Canvas */}
+      <HeroBackground activeTheme={current.id} pointerRef={pointerRef} />
 
-      <div className="relative mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-10 sm:pt-20 sm:pb-22 lg:px-12 lg:pt-24 lg:pb-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-10 sm:pt-20 sm:pb-22 lg:px-12 lg:pt-24 lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Typography Column */}
           <div className="min-w-0 lg:col-span-7">
@@ -389,7 +402,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
 
       {/* 8-Item Infinite Editorial Ticker Strip (Sponsor-Style Smooth Marquee) */}
       <div
-        className="ticker-surface border-y"
+        className="ticker-surface relative z-10 border-y"
         style={{ borderColor: 'var(--border)' }}
         aria-label={lang === 'id' ? 'Ringkasan standar rekayasa VERDAMT' : 'VERDAMT studio engineering standards'}
       >

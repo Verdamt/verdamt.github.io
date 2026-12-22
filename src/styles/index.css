@@ -100,22 +100,16 @@
   }
 }
 
-/* Architectural Observatory Hero Canvas: whisper-quiet blueprint grid + deep zenith wash */
+/* Architectural Observatory Hero Canvas */
 .hero-architectural {
   position: relative;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(
-      ellipse 62% 52% at 74% 38%,
-      rgba(22, 37, 68, 0.36) 0%,
-      rgba(13, 16, 24, 0.14) 50%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 44% 36% at 16% 18%,
-      rgba(200, 174, 116, 0.055) 0%,
-      transparent 75%
-    );
+}
+
+.hero-ambient-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-blueprint-grid {
@@ -123,11 +117,62 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(200, 174, 116, 0.042) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 174, 116, 0.042) 1px, transparent 1px);
+    linear-gradient(to right, rgba(200, 174, 116, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 174, 116, 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 18%, transparent 82%);
-  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 54% 44%, #000 18%, transparent 84%);
+  mask-image: radial-gradient(ellipse 82% 76% at 54% 44%, #000 18%, transparent 84%);
+}
+
+/* Precision Observatory Astrolabe Positioning & Ultra-Slow Orbits */
+.hero-astrolabe-wrap {
+  position: absolute;
+  top: 47%;
+  left: 60%;
+  width: 1100px;
+  height: 1100px;
+  transform: translate(-50%, -50%);
+  opacity: 0.96;
+  -webkit-mask-image: radial-gradient(circle at center, #000 52%, transparent 92%);
+  mask-image: radial-gradient(circle at center, #000 52%, transparent 92%);
+}
+
+@media (max-width: 1023px) {
+  .hero-astrolabe-wrap {
+    top: 34%;
+    left: 56%;
+    width: 680px;
+    height: 680px;
+    opacity: 0.72;
+  }
+}
+
+@keyframes astrolabe-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astrolabe-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.astrolabe-cw {
+  transform-origin: 500px 500px;
+  animation: astrolabe-orbit-cw 190s linear infinite;
+}
+
+.astrolabe-ccw {
+  transform-origin: 500px 500px;
+  animation: astrolabe-orbit-ccw 240s linear infinite;
 }
 
 /* Machined Architectural Studio Plate with subtle top champagne sheen & pointer spotlight */
@@ -332,7 +377,9 @@
     scroll-behavior: auto;
   }
   .marquee-track,
-  .orbital-ring {
+  .orbital-ring,
+  .astrolabe-cw,
+  .astrolabe-ccw {
     animation: none;
   }
 }
