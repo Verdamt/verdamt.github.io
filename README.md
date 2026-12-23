@@ -7,7 +7,7 @@ Official main portal for **VERDAMT** (*Personal Open-Source Labs by Samasta Bask
 | Project | Stack | License | Live Site | Repository |
 |---|---|---|---|---|
 | **Antares** (`v0.4.4`) | Python 3.15+ · Rust · Go · Playwright | MIT | [verdamt.github.io/Antares/](https://verdamt.github.io/Antares/) | [Verdamt/Antares](https://github.com/Verdamt/Antares) |
-| **ZERTA** (`v0.1.1`) | Rust · wgpu · WGSL · iced | GPL-3.0 | [verdamt.github.io/Zerta/](https://verdamt.github.io/Zerta/) | [Verdamt/Zerta](https://github.com/Verdamt/Zerta) |
+| **ZERTA** (`v0.1.2`) | Rust · wgpu · WGSL · iced | GPL-3.0 | [verdamt.github.io/Zerta/](https://verdamt.github.io/Zerta/) | [Verdamt/Zerta](https://github.com/Verdamt/Zerta) |
 
 ## Stack & Commands
 
