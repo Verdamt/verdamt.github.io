@@ -79,7 +79,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>(readInitialLang)
   const [tags, setTags] = useState<{ Antares: string; Zerta: string }>({
     Antares: 'v0.4.4',
-    Zerta: 'v0.1.2',
+    Zerta: 'v0.1.3',
   })
 
   const toggleLang = useCallback(() => {
@@ -103,7 +103,7 @@ export function App() {
     const controller = new AbortController()
     Promise.all([
       fetchLatestTag('Antares', 'v0.4.4', controller.signal),
-      fetchLatestTag('Zerta', 'v0.1.2', controller.signal),
+      fetchLatestTag('Zerta', 'v0.1.3', controller.signal),
     ]).then(([antaresTag, zertaTag]) => {
       if (!controller.signal.aborted) {
         setTags({ Antares: antaresTag, Zerta: zertaTag })
