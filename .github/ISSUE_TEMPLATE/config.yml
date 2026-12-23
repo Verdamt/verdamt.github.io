@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Antares Issues
+    url: https://github.com/Verdamt/Antares/issues
+    about: Report bugs or feature requests for Antares.
+  - name: ZERTA Issues
+    url: https://github.com/Verdamt/Zerta/issues
+    about: Report bugs or feature requests for ZERTA.
+  - name: Security Vulnerability Report (Private)
+    url: https://github.com/Verdamt/verdamt.github.io/security/advisories/new
+    about: Privately report security vulnerabilities (see SECURITY.md).

@@ -1,0 +1,22 @@
+name: Portal Bug / Content Issue
+description: Report a visual bug, broken link, or copy issue on verdamt.github.io
+title: "[Portal]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the broken link, visual bug, or layout issue.
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Device / Viewport
+      options:
+        - Desktop
+        - Mobile
+        - Both
+    validations:
+      required: true
