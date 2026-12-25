@@ -1,6 +1,7 @@
 import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Image as ImageIcon, SlidersHorizontal } from 'lucide-react'
 import { type FlagshipProduct, type Lang, pick } from '../data/studio'
+import { CardHeroBackground } from './CardHeroBackground'
 import { RevealInView } from './MotionPrimitives'
 import { ZertaPreviewFrame } from './ZertaPreviewFrame'
 
@@ -27,6 +28,11 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
 
   const versionLabel = product.codename ? `${liveVersion} ${product.codename}` : liveVersion
   const isPreview = slide === 'preview'
+  const isAntares = product.id === 'antares'
+  const stageBg = isAntares ? 'rgba(15, 3, 4, 0.58)' : 'rgba(6, 6, 8, 0.62)'
+  const innerPanelBg = isAntares ? 'rgba(20, 4, 6, 0.72)' : 'rgba(8, 8, 11, 0.76)'
+  const tagBg = isAntares ? 'rgba(25, 5, 6, 0.76)' : 'rgba(10, 10, 13, 0.8)'
+  const cardBorder = isAntares ? 'rgba(200, 174, 116, 0.34)' : 'rgba(200, 174, 116, 0.26)'
 
   useEffect(() => {
     return () => {
@@ -74,9 +80,25 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
   return (
     <RevealInView delay={delay} className="h-full">
       <article
-        className="studio-plate project-showcase-plate spotlight-surface flex h-full flex-col rounded-xl p-4 sm:p-7 xl:p-8"
+        className="studio-plate spotlight-surface relative flex h-full flex-col overflow-hidden rounded-xl border p-4 sm:p-7 xl:p-8"
+        style={{
+          backgroundColor: isAntares ? '#130405' : '#050507',
+          borderColor: cardBorder,
+          boxShadow: isAntares
+            ? '0 1px 0 rgba(230, 209, 158, 0.16) inset, 0 -1px 0 rgba(8, 2, 3, 0.96) inset, 0 32px 68px -24px rgba(0, 0, 0, 0.96)'
+            : '0 1px 0 rgba(200, 174, 116, 0.14) inset, 0 -1px 0 rgba(2, 2, 4, 0.96) inset, 0 32px 68px -24px rgba(0, 0, 0, 0.96)',
+        }}
         onMouseMove={handleSpotlight}
       >
+        {/* Per-Project Live Hero Backdrop (Antares: Oxblood + Scorpius · ZERTA: Obsidian + Silicon Die) */}
+        <CardHeroBackground variant={product.id} />
+
+        {/* Subtle Architectural Corner Ticks */}
+        <span aria-hidden="true" className="crest-corner crest-corner-tl z-10" />
+        <span aria-hidden="true" className="crest-corner crest-corner-tr z-10" />
+        <span aria-hidden="true" className="crest-corner crest-corner-bl z-10" />
+        <span aria-hidden="true" className="crest-corner crest-corner-br z-10" />
+
         <div className="relative z-10 flex h-full min-w-0 flex-col">
           {/* ZONE A — Fixed Identity Header */}
           <div className="min-w-0">
@@ -134,8 +156,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
           <div
             className="mt-4 flex min-w-0 flex-1 flex-col justify-between rounded-lg border p-3.5 sm:mt-5 sm:p-5"
             style={{
-              backgroundColor: 'rgba(3, 6, 13, 0.7)',
-              borderColor: 'rgba(255, 255, 255, 0.09)',
+              backgroundColor: stageBg,
+              borderColor: 'rgba(200, 174, 116, 0.18)',
             }}
             onPointerDown={handleStagePointerDown}
             onPointerUp={handleStagePointerUp}
@@ -159,8 +181,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                 <div
                   className="grid min-w-0 grid-cols-3 divide-x rounded-md border"
                   style={{
-                    backgroundColor: 'rgba(6, 10, 20, 0.85)',
-                    borderColor: 'rgba(255, 255, 255, 0.09)',
+                    backgroundColor: innerPanelBg,
+                    borderColor: 'rgba(200, 174, 116, 0.16)',
                   }}
                 >
                   {product.metrics.map((m) => (
@@ -202,8 +224,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                       key={tag}
                       className="rounded-sm border px-2 py-0.5 font-mono text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px]"
                       style={{
-                        backgroundColor: 'rgba(8, 14, 28, 0.82)',
-                        borderColor: 'rgba(255, 255, 255, 0.09)',
+                        backgroundColor: tagBg,
+                        borderColor: 'rgba(200, 174, 116, 0.16)',
                         color: 'var(--ink-2)',
                       }}
                     >
@@ -315,8 +337,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                 data-swipe-toggle={product.id}
                 className="group inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-[11px] font-medium transition-all cursor-pointer hover:border-white/45 hover:bg-white/[0.08]"
                 style={{
-                  backgroundColor: isPreview ? 'rgba(255, 255, 255, 0.09)' : 'rgba(10, 18, 36, 0.9)',
-                  borderColor: isPreview ? 'rgba(255, 255, 255, 0.36)' : 'rgba(255, 255, 255, 0.2)',
+                  backgroundColor: isPreview ? 'rgba(200, 174, 116, 0.14)' : innerPanelBg,
+                  borderColor: isPreview ? 'rgba(230, 209, 158, 0.42)' : 'rgba(200, 174, 116, 0.24)',
                   color: '#f2efe9',
                 }}
               >
@@ -342,8 +364,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
             <div
               className="flex min-w-0 items-center justify-between gap-2.5 rounded-md border px-3 py-2 font-mono text-[10.5px] sm:gap-3 sm:px-3.5 sm:py-2.5 sm:text-[11px]"
               style={{
-                backgroundColor: 'rgba(4, 7, 15, 0.85)',
-                borderColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: isAntares ? 'rgba(17, 3, 5, 0.82)' : 'rgba(5, 5, 7, 0.86)',
+                borderColor: 'rgba(200, 174, 116, 0.18)',
               }}
             >
               <code className="min-w-0 truncate" style={{ color: 'var(--ink-2)' }}>
@@ -377,7 +399,7 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-md border px-3.5 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)] sm:px-4 sm:text-sm"
                 style={{
-                  backgroundColor: 'rgba(8, 14, 28, 0.72)',
+                  backgroundColor: isAntares ? 'rgba(25, 5, 6, 0.78)' : 'rgba(10, 10, 13, 0.82)',
                   borderColor: 'var(--border-strong)',
                   color: 'var(--ink)',
                 }}
