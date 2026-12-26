@@ -268,7 +268,7 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                     </div>
                     <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
-                        src="./assets/antares-cockpit-v044.png"
+                        src="./assets/antares-cockpit-v044-r2.png"
                         alt="Antares v0.4.4 Hybrid Textual TUI Cockpit"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                       />

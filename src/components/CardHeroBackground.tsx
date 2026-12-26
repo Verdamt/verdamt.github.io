@@ -589,9 +589,24 @@ export function CardHeroBackground({ variant }: CardHeroBackgroundProps) {
     let rafId = 0
     let lastTime = performance.now()
     let lastRender = 0
+    let inView = true
+
+    // Pause canvas painting when scrolled away from viewport (saves CPU/battery)
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const visible = Boolean(entry?.isIntersecting)
+              if (visible && !inView) lastTime = performance.now()
+              inView = visible
+            },
+            { rootMargin: '120px 0px' },
+          )
+        : null
+    io?.observe(container)
 
     const loop = (now: number) => {
-      if (document.hidden) {
+      if (document.hidden || !inView) {
         lastTime = now
         rafId = window.requestAnimationFrame(loop)
         return
@@ -614,6 +629,7 @@ export function CardHeroBackground({ variant }: CardHeroBackgroundProps) {
     }
 
     return () => {
+      io?.disconnect()
       ro.disconnect()
       window.cancelAnimationFrame(rafId)
     }

@@ -97,7 +97,7 @@ export function ZertaPreviewFrame({ lang }: { lang: Lang }) {
             style={{ borderColor: 'var(--border-subtle)', color: 'var(--muted)' }}
           >
             <span>PTY READY</span>
-            <span>107/107 TESTS</span>
+            <span>149/149 TESTS</span>
           </div>
         </div>
 
