@@ -51,7 +51,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       num: '01',
       tabLabel: 'ANTARES',
       plateTitle: 'PLATE 01 // ANTARES',
-      metaRight: `${tags.Antares} · MIT`,
+      metaRight: `${tags.Antares} · PRIVATE`,
       src: './assets/antares-crest-512.webp',
       alt: 'Antares Winged Scorpion Crest',
       matBg: '#170102',

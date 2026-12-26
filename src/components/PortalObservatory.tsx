@@ -308,13 +308,11 @@ export default function PortalObservatory({
                   <ArrowUpRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: 'var(--gold)' }} />
                 </a>
                 <a
-                  href={STUDIO_LINKS.antaresReleases}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={STUDIO_LINKS.antaresSite}
                   className="inline-flex min-w-0 items-center justify-center gap-1 rounded-md border px-2 py-2.5 text-[11px] font-medium whitespace-nowrap transition-colors hover:border-[var(--gold)] hover:bg-[var(--gold-soft)] sm:gap-1.5 sm:px-4 sm:text-xs"
                   style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
                 >
-                  <span>Antares Releases</span>
+                  <span>Antares Showcase</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" style={{ color: 'var(--gold)' }} />
                 </a>
               </div>

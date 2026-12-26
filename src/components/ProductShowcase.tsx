@@ -1,5 +1,5 @@
 import { type MouseEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Image as ImageIcon, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Image as ImageIcon, Lock, SlidersHorizontal } from 'lucide-react'
 import { type FlagshipProduct, type Lang, pick } from '../data/studio'
 import { CardHeroBackground } from './CardHeroBackground'
 import { RevealInView } from './MotionPrimitives'
@@ -417,8 +417,17 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                   color: 'var(--ink)',
                 }}
               >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--gold)' }} />
+                {product.isPrivateRepo ? (
+                  <>
+                    <Lock className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--gold)' }} />
+                    <span>{lang === 'id' ? 'Repo Privat' : 'Private Repo'}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--gold)' }} />
+                  </>
+                )}
               </a>
             </div>
           </div>

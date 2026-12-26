@@ -99,12 +99,9 @@ export function App() {
     if (!mountBelowFold) return
     const controller = new AbortController()
     const timer = window.setTimeout(() => {
-      Promise.all([
-        fetchLatestTag('Antares', 'v0.4.4', controller.signal),
-        fetchLatestTag('Zerta', 'v0.1.11', controller.signal),
-      ]).then(([antaresTag, zertaTag]) => {
+      fetchLatestTag('Zerta', 'v0.1.11', controller.signal).then((zertaTag) => {
         if (!controller.signal.aborted) {
-          setTags({ Antares: antaresTag, Zerta: zertaTag })
+          setTags((prev) => ({ ...prev, Zerta: zertaTag }))
         }
       })
     }, 1400)

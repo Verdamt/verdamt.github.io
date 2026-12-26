@@ -13,8 +13,6 @@ export const STUDIO_LINKS = {
   portal: 'https://verdamt.github.io/',
   githubProfile: 'https://github.com/Verdamt',
   antaresSite: 'https://verdamt.github.io/Antares/',
-  antaresRepo: 'https://github.com/Verdamt/Antares',
-  antaresReleases: 'https://github.com/Verdamt/Antares/releases',
   zertaSite: 'https://verdamt.github.io/Zerta/',
   zertaRepo: 'https://github.com/Verdamt/Zerta',
   zertaReleases: 'https://github.com/Verdamt/Zerta/releases',
@@ -113,6 +111,7 @@ export interface FlagshipProduct {
   codename?: string
   category: BilingualText
   license: string
+  isPrivateRepo?: boolean
   accent: string
   accentSoft: string
   iconSrc: string
@@ -139,14 +138,15 @@ export const FLAGSHIP_PRODUCTS: FlagshipProduct[] = [
     repo: 'Antares',
     fallbackVersion: 'v0.4.4',
     category: { en: 'Security Framework', id: 'Framework Keamanan' },
-    license: 'MIT',
+    license: 'Private Repo',
+    isPrivateRepo: true,
     accent: 'var(--gold)',
     accentSoft: 'var(--gold-soft)',
     iconSrc: './assets/antares-mark-128.webp',
     siteUrl: STUDIO_LINKS.antaresSite,
-    repoUrl: STUDIO_LINKS.antaresRepo,
-    releasesUrl: STUDIO_LINKS.antaresReleases,
-    quickCmd: 'git clone https://github.com/Verdamt/Antares.git && cd Antares && bash install/setup.sh',
+    repoUrl: STUDIO_LINKS.githubProfile,
+    releasesUrl: STUDIO_LINKS.antaresSite,
+    quickCmd: 'git clone git@github.com:Verdamt/Antares.git && cd Antares && bash install/setup.sh',
     ctaLabel: { en: 'Open Antares Docs', id: 'Buka Dokumentasi Antares' },
     summary: {
       en: 'Deterministic reconnaissance and penetration testing engine uniting Python 3.15+ AsyncIO, GIL-free Rust core (12 features), Go verdamt-engine Proto v5, SQLite v3 Cross-Run Asset Graph, Attack-Path Correlator, and 10 Playwright Chromium modules under fail-closed OPSEC.',
@@ -287,8 +287,8 @@ export const ECOSYSTEM_INDEX: EcosystemEntry[] = [
     name: 'Antares',
     role: { en: 'Interactive showcase, lineage (ex Verdamt-Snipe) & v0.4.4 benchmarks', id: 'Showcase interaktif, lineage (ex Verdamt-Snipe) & benchmark v0.4.4' },
     status: 'v0.4.4',
-    repoLabel: 'Verdamt/Antares',
-    repoHref: STUDIO_LINKS.antaresRepo,
+    repoLabel: 'Private · @Verdamt',
+    repoHref: STUDIO_LINKS.githubProfile,
   },
   {
     endpoint: 'verdamt.github.io/Zerta/',

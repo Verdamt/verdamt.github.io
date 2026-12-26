@@ -1,0 +1,587 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Antares v0.4.4 (VERDAMT) — Deep Oxblood Maroon / Antique Gold / Muted Sage
+   Color ratio: 70% deep maroon (#0f0304 / #190506 matching Antares.jpeg) ·
+                15% antique brushed gold (#c8ae74 / #e6d19e) ·
+                15% muted sage green (#7ea88c / #9bc0a7).
+   Architectural language unified with VERDAMT Portal & ZERTA.
+   ============================================================================ */
+
+:root {
+  /* 70% Dominant Deep Oxblood Maroon */
+  --bg: #0f0304;
+  --bg-crest: #190506;
+  --surface: #180608;
+  --surface-2: #21080b;
+  --subtle: #2b0b10;
+  --recessed: #120406;
+  --code-bg: #110305;
+
+  /* Warm antique-gold hairlines */
+  --border: rgba(200, 174, 116, 0.18);
+  --border-strong: rgba(200, 174, 116, 0.38);
+  --border-subtle: rgba(200, 174, 116, 0.11);
+
+  /* Archival warm ivory & stone ink */
+  --ink: #f4efe8;
+  --ink-2: #beb5ab;
+  --muted: #8a7f75;
+
+  /* 15% Antique Brushed Gold */
+  --gold: #c8ae74;
+  --gold-bright: #e6d19e;
+  --gold-rgb: 200, 174, 116;
+  --gold-soft: rgba(200, 174, 116, 0.11);
+  --gold-ring: rgba(200, 174, 116, 0.38);
+
+  /* 15% Muted Sage Green */
+  --sage: #7ea88c;
+  --sage-bright: #9bc0a7;
+  --sage-rgb: 126, 168, 140;
+  --sage-soft: rgba(126, 168, 140, 0.13);
+  --sage-ring: rgba(126, 168, 140, 0.34);
+
+  /* Semantic aliases */
+  --accent: var(--gold);
+  --ok: var(--sage-bright);
+  --warn: #d8a762;
+  --danger: #d4747a;
+
+  --btn-bg: #f4efe8;
+  --btn-fg: #140406;
+
+  --shadow-plate:
+    0 1px 0 rgba(230, 209, 158, 0.06) inset,
+    0 24px 52px -28px rgba(0, 0, 0, 0.92);
+  --shadow-plate-hover:
+    0 1px 0 rgba(230, 209, 158, 0.2) inset,
+    0 30px 64px -24px rgba(0, 0, 0, 0.96);
+  --shadow-frame:
+    0 34px 86px -26px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(200, 174, 116, 0.2);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+  }
+
+  section[id] {
+    scroll-margin-top: 74px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(200, 174, 116, 0.3);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .font-serif {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   Architectural Surfaces: Studio Plate, Crest Frame & Corner Ticks
+   ============================================================================ */
+
+.studio-plate {
+  position: relative;
+  background: linear-gradient(180deg, rgba(33, 8, 11, 0.94) 0%, rgba(20, 5, 7, 0.98) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-plate);
+  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+}
+
+.studio-plate:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-plate-hover);
+}
+
+.crest-frame {
+  position: relative;
+  background: linear-gradient(180deg, rgba(24, 5, 8, 0.9) 0%, rgba(15, 3, 5, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 174, 116, 0.24);
+  box-shadow:
+    0 1px 0 rgba(230, 209, 158, 0.12) inset,
+    0 -1px 0 rgba(5, 1, 2, 0.96) inset,
+    0 0 0 1px rgba(5, 1, 2, 0.84),
+    0 32px 68px -24px rgba(0, 0, 0, 0.96);
+}
+
+/* Corner registration ticks (Antique Gold) */
+.corner-tick {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-tick-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+}
+
+.corner-tick-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+}
+
+.corner-tick-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+}
+
+.corner-tick-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+}
+
+/* Mouse spotlight sheen */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(200, 174, 116, 0.085),
+    rgba(126, 168, 140, 0.03) 36%,
+    transparent 68%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================================
+   Sponsor-Style Infinite Running Marquee
+   ============================================================================ */
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-slow {
+  animation-duration: 42s;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Orbital rotation for Hero Scorpius Reticle */
+@keyframes orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbital-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Flowing telemetry signal dashes for SVG DAG / architecture connectors */
+@keyframes flow-dash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Gentle breathing pulse beacon on active SVG status nodes */
+@keyframes beacon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0.08;
+  }
+}
+
+/* Subtle radar sweep cone inside Section II WAF Coverage Radar */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.flow-dash {
+  animation: flow-dash 1.35s linear infinite;
+}
+
+.flow-dash-slow {
+  animation: flow-dash 2.1s linear infinite;
+}
+
+.beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beacon-pulse 2.4s ease-in-out infinite;
+}
+
+.radar-sweep-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-sweep 8s linear infinite;
+}
+
+.cap-chip {
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.cap-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-ring);
+  color: var(--gold-bright);
+}
+
+.orbital-ring {
+  animation: orbital-spin 96s linear infinite;
+  transform-origin: center;
+}
+
+.orbital-ring-rev {
+  animation: orbital-spin-rev 128s linear infinite;
+  transform-origin: center;
+}
+
+/* Subtle section vignette bands */
+.section-band {
+  position: relative;
+}
+
+/* Engraved double-pass Oxblood-Black & Antique-Gold Blueprint Grid (matching verdamt.github.io) */
+.maroon-blueprint-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(200, 174, 116, 0.052) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 174, 116, 0.048) 1px, transparent 1px),
+    linear-gradient(to right, rgba(5, 1, 2, 0.56) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 1, 2, 0.56) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px;
+  background-position: 0 0, 0 0, 1px 1px, 1px 1px;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ============================================================================
+   Dark Maroon-Obsidian Navbar + Stealth Smoked Maroon-Gold Glass Drawer
+   ============================================================================ */
+
+.nav-maroon {
+  background-color: rgba(15, 3, 4, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200, 174, 116, 0.2);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.88);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.nav-maroon-scrolled {
+  background-color: rgba(15, 3, 4, 0.97);
+  border-bottom-color: rgba(200, 174, 116, 0.3);
+  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.95);
+}
+
+.nav-maroon-rail {
+  background-color: rgba(25, 5, 6, 0.92);
+  border: 1px solid rgba(200, 174, 116, 0.22);
+  box-shadow: inset 0 1px 0 rgba(230, 209, 158, 0.08);
+}
+
+.nav-maroon-active {
+  background: linear-gradient(
+    180deg,
+    rgba(200, 174, 116, 0.16) 0%,
+    rgba(126, 168, 140, 0.05) 100%
+  );
+  border: 1px solid rgba(200, 174, 116, 0.38);
+  box-shadow: inset 0 1px 0 rgba(230, 209, 158, 0.16);
+}
+
+.nav-maroon-control {
+  background-color: rgba(25, 5, 6, 0.92);
+  border: 1px solid rgba(200, 174, 116, 0.24);
+}
+
+/* Calibrated dark smoked maroon-gold glass (~58% translucent, low brightness) */
+.nav-maroon-glass-drawer {
+  background:
+    radial-gradient(
+      90% 62% at 16% 0%,
+      rgba(200, 174, 116, 0.08) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      70% 55% at 88% 100%,
+      rgba(126, 168, 140, 0.06) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(48, 18, 18, 0.58) 0%,
+      rgba(28, 11, 12, 0.64) 55%,
+      rgba(18, 6, 7, 0.7) 100%
+    );
+  backdrop-filter: blur(22px) saturate(122%) brightness(0.58);
+  -webkit-backdrop-filter: blur(22px) saturate(122%) brightness(0.58);
+  border: 1px solid rgba(200, 174, 116, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 209, 158, 0.16),
+    inset 0 -1px 0 rgba(126, 168, 140, 0.09),
+    0 24px 56px -14px rgba(0, 0, 0, 0.94);
+}
+
+.nav-maroon-glass-drawer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    rgba(200, 174, 116, 0.05) 0%,
+    transparent 42%
+  );
+}
+
+.nav-maroon-glass-tile {
+  background: linear-gradient(180deg, rgba(16, 5, 6, 0.54) 0%, rgba(10, 3, 4, 0.64) 100%);
+  border: 1px solid rgba(200, 174, 116, 0.15);
+  box-shadow: inset 0 1px 0 rgba(230, 209, 158, 0.05);
+}
+
+.nav-maroon-glass-tile-active {
+  background: linear-gradient(
+    150deg,
+    rgba(200, 174, 116, 0.14) 0%,
+    rgba(68, 28, 24, 0.28) 55%,
+    rgba(20, 6, 8, 0.52) 100%
+  );
+  border: 1px solid rgba(200, 174, 116, 0.38);
+  box-shadow: inset 0 1px 0 rgba(230, 209, 158, 0.18);
+}
+
+.nav-maroon-glass-btn {
+  background: linear-gradient(180deg, rgba(16, 5, 6, 0.54) 0%, rgba(10, 3, 4, 0.64) 100%);
+  border: 1px solid rgba(200, 174, 116, 0.2);
+  box-shadow: inset 0 1px 0 rgba(230, 209, 158, 0.05);
+}
+
+.nav-maroon-glass-cta {
+  background: linear-gradient(
+    180deg,
+    rgba(200, 174, 116, 0.18) 0%,
+    rgba(126, 168, 140, 0.14) 100%
+  );
+  border: 1px solid rgba(200, 174, 116, 0.38);
+  color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 209, 158, 0.2),
+    0 8px 20px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* Scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 174, 116, 0.34);
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .crest-frame {
+    background: linear-gradient(180deg, rgba(24, 5, 8, 0.95) 0%, rgba(15, 3, 5, 0.98) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.reveal-in-view {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-in-view.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes plate-fade-in {
+  from {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.plate-fade-in {
+  animation: plate-fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nav-drawer-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nav-drawer-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-drawer-fade {
+  animation: nav-drawer-fade 180ms ease both;
+}
+
+.nav-drawer-slide {
+  animation: nav-drawer-slide 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .orbital-ring,
+  .orbital-ring-rev,
+  .flow-dash,
+  .flow-dash-slow,
+  .beacon-ring,
+  .radar-sweep-group,
+  .plate-fade-in,
+  .nav-drawer-fade,
+  .nav-drawer-slide {
+    animation: none;
+  }
+  .reveal-in-view {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

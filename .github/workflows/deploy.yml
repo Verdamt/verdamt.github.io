@@ -30,11 +30,20 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Install dependencies
+      - name: Install dependencies (Portal)
         run: npm ci
 
-      - name: Typecheck & Build
+      - name: Typecheck & Build Portal
         run: npm run typecheck && npm run build
+
+      - name: Install dependencies (Antares Showcase)
+        run: npm --prefix antares ci
+
+      - name: Typecheck & Build Antares Showcase
+        run: npm --prefix antares run typecheck && npm --prefix antares run build
+
+      - name: Assemble Unified Pages Artifact
+        run: node scripts/assemble-pages.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:pages": "npm run build && npm --prefix antares run typecheck && npm --prefix antares run build && node scripts/assemble-pages.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit"
   },

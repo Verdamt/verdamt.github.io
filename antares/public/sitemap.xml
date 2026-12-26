@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://verdamt.github.io/Antares/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://verdamt.github.io/Antares/assets/og-antares-v2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://verdamt.github.io/Antares/assets/logo.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://verdamt.github.io/Antares/assets/antares_cockpit_v044_r2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://verdamt.github.io/Antares/assets/antares_doctor_v044_r2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://verdamt.github.io/Antares/assets/antares_report_v044_r2.png</image:loc>
+    </image:image>
+  </url>
+</urlset>
