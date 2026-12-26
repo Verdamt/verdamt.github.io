@@ -23,8 +23,13 @@ function handleSpotlight(e: MouseEvent<HTMLElement>) {
 export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: ProductShowcaseProps) {
   const [copied, setCopied] = useState(false)
   const [slide, setSlide] = useState<SlideMode>('specs')
+  const [previewMounted, setPreviewMounted] = useState(false)
   const copyTimerRef = useRef<number | null>(null)
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    if (slide === 'preview') setPreviewMounted(true)
+  }, [slide])
 
   const versionLabel = product.codename ? `${liveVersion} ${product.codename}` : liveVersion
   const isPreview = slide === 'preview'
@@ -131,6 +136,8 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                 alt={product.name}
                 width={44}
                 height={44}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 shrink-0 rounded-lg border object-cover sm:h-11 sm:w-11"
                 style={{ borderColor: 'var(--gold-ring)' }}
               />
@@ -267,11 +274,17 @@ export function ProductShowcase({ product, lang, liveVersion, delay = 0 }: Produ
                       />
                     </div>
                     <div className="aspect-[16/10] w-full overflow-hidden">
-                      <img
-                        src="./assets/antares-cockpit-v044-r2.png"
-                        alt="Antares v0.4.4 Hybrid Textual TUI Cockpit"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-                      />
+                      {previewMounted && (
+                        <img
+                          src="./assets/antares-cockpit-v044-r2.webp"
+                          alt="Antares v0.4.4 Hybrid Textual TUI Cockpit"
+                          width={1280}
+                          height={768}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                        />
+                      )}
                     </div>
                     <div
                       className="flex items-center justify-between gap-2 border-t px-3 py-2 font-mono text-[9px] sm:hidden"

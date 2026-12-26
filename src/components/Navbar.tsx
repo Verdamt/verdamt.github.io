@@ -33,10 +33,11 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           className="flex shrink-0 items-center gap-3 transition-opacity hover:opacity-90"
         >
           <img
-            src="./assets/verdamt-mark-128.png"
+            src="./assets/verdamt-mark-128.webp"
             alt="VERDAMT"
             width={34}
             height={34}
+            decoding="async"
             className="h-8.5 w-8.5 rounded-md border object-cover"
             style={{ borderColor: 'var(--gold-ring)' }}
           />

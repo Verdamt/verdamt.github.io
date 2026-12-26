@@ -1,10 +1,7 @@
 import { type MouseEvent, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
 import { type Lang, STUDIO_FACTS, STUDIO_LINKS, pick } from '../data/studio'
 import { HeroBackground } from './HeroBackground'
-
-const EASE_ATELIER: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 interface HeroSectionProps {
   lang: Lang
@@ -41,7 +38,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       tabLabel: 'VERDAMT',
       plateTitle: 'PLATE 00 // STUDIO CREST',
       metaRight: 'OPEN-SOURCE LABS',
-      src: './assets/verdamt-crest-512.png',
+      src: './assets/verdamt-crest-512.webp',
       alt: 'VERDAMT Celestial Crest Emblem',
       matBg: '#132343',
       caption: {
@@ -55,7 +52,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       tabLabel: 'ANTARES',
       plateTitle: 'PLATE 01 // ANTARES',
       metaRight: `${tags.Antares} · MIT`,
-      src: './assets/antares-crest-512.png',
+      src: './assets/antares-crest-512.webp',
       alt: 'Antares Winged Scorpion Crest',
       matBg: '#170102',
       caption: {
@@ -70,7 +67,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
       tabLabel: 'ZERTA',
       plateTitle: 'PLATE 02 // WORKSTATION',
       metaRight: `${tags.Zerta} · GPL-3.0`,
-      src: './assets/zerta-crest-512.png',
+      src: './assets/zerta-crest-512.webp',
       alt: 'ZERTA Winged Terminal Crest',
       matBg: '#0b0b0b',
       caption: {
@@ -103,12 +100,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
         <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-9">
           {/* 1. Left Editorial Typography Column */}
           <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_ATELIER }}
-              className="flex items-center gap-3.5"
-            >
+            <div className="flex items-center gap-3.5">
               <span
                 aria-hidden="true"
                 className="h-px w-8 shrink-0"
@@ -120,12 +112,9 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
               >
                 Personal Open-Source Labs · Samasta Baskara
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: EASE_ATELIER }}
+            <h1
               className="font-editorial mt-7 text-[48px] leading-[1.01] font-normal sm:text-[66px] lg:text-[78px]"
               style={{ color: 'var(--ink)' }}
             >
@@ -148,27 +137,19 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                   </em>
                 </>
               )}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16, ease: EASE_ATELIER }}
+            <p
               className="mt-7 max-w-xl text-[15.5px] leading-[1.72] sm:text-[17px]"
               style={{ color: 'var(--ink-2)' }}
             >
               {lang === 'id'
                 ? 'VERDAMT adalah laboratorium rekayasa open-source independen oleh Samasta Baskara — membangun kakas keamanan web deterministik dan workstation desktop native dalam Rust, Go, dan Python dengan standar offline-first serta fail-closed.'
                 : 'VERDAMT is an independent open-source engineering lab by Samasta Baskara — crafting deterministic web security tooling and native desktop systems in Rust, Go, and Python under strict offline-first, fail-closed guarantees.'}
-            </motion.p>
+            </p>
 
             {/* Sharp Architectural Action Row — Side-by-side on Mobile & Desktop */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24, ease: EASE_ATELIER }}
-              className="mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5"
-            >
+            <div className="mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="#projects"
                 className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-3 text-[12.5px] font-medium transition-opacity hover:opacity-90 sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
@@ -192,16 +173,11 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 <span>GitHub (@Verdamt)</span>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" style={{ color: 'var(--gold)' }} />
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* 2. Observatory Crest Frame Column (2nd on mobile, spans right side on desktop) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.14, ease: EASE_ATELIER }}
-            className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center"
-          >
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center">
             <div
               className="crest-frame spotlight-surface rounded-xl"
               onMouseMove={handleSpotlight}
@@ -260,20 +236,16 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                     <line x1="306" y1="160" x2="315" y2="160" stroke="#C8AE74" strokeOpacity="0.45" strokeWidth="1" />
                   </svg>
 
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={current.id}
-                      src={current.src}
-                      alt={current.alt}
-                      width={512}
-                      height={512}
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.02 }}
-                      transition={{ duration: 0.28, ease: EASE_ATELIER }}
-                      className="relative z-10 h-[84%] w-[84%] object-contain transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
-                  </AnimatePresence>
+                  <img
+                    key={current.id}
+                    src={current.src}
+                    alt={current.alt}
+                    width={512}
+                    height={512}
+                    fetchPriority={plateIdx === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    className="plate-fade-in relative z-10 h-[84%] w-[84%] object-contain transition-transform duration-500 group-hover:scale-[1.025]"
+                  />
                 </button>
 
                 {/* Caption + Optional Quick Jump */}
@@ -332,19 +304,14 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 })}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* 3. Studio Colophon Box (below Plate on mobile, bottom-left under CTAs on desktop) */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.28, ease: EASE_ATELIER }}
-            className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start"
-          >
+          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
             <div
-              className="studio-plate spotlight-surface grid grid-cols-3 divide-x rounded-lg font-mono backdrop-blur-md"
+              className="studio-plate spotlight-surface grid grid-cols-3 divide-x rounded-lg font-mono sm:backdrop-blur-md"
               style={{
-                backgroundColor: 'color-mix(in srgb, var(--surface) 86%, transparent)',
+                backgroundColor: 'color-mix(in srgb, var(--surface) 92%, transparent)',
                 borderColor: 'var(--border)',
               }}
               onMouseMove={handleSpotlight}
@@ -374,7 +341,7 @@ export function HeroSection({ lang, tags }: HeroSectionProps) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

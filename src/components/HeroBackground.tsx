@@ -74,7 +74,7 @@ export function HeroBackground({ activeTheme, pointerRef }: HeroBackgroundProps)
 
     const initParticles = () => {
       const rand = mulberry32(20261223)
-      const count = width < 640 ? 46 : width < 1024 ? 76 : 112
+      const count = width < 640 ? 28 : width < 1024 ? 64 : 104
       particles = Array.from({ length: count }, (_, idx) => {
         const tintRoll = rand()
         const tint: StarParticle['tint'] =
@@ -99,7 +99,7 @@ export function HeroBackground({ activeTheme, pointerRef }: HeroBackgroundProps)
     const resize = () => {
       width = host.clientWidth || 1280
       height = host.clientHeight || 720
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       canvas.style.width = `${width}px`
@@ -298,29 +298,43 @@ export function HeroBackground({ activeTheme, pointerRef }: HeroBackgroundProps)
       }
     }
 
-    resize()
     let frame = 0
-    drawFrame(frame)
+    let lastDraw = 0
+    let initialized = false
 
-    const loop = () => {
+    const loop = (now: number) => {
       if (!isVisible || document.hidden || reducedMotion) {
         rafId = 0
         return
       }
-      frame += 1
-      drawFrame(frame)
+      const interval = width < 768 ? 50 : 33
+      if (now - lastDraw >= interval) {
+        lastDraw = now
+        frame += 1
+        drawFrame(frame)
+      }
       rafId = window.requestAnimationFrame(loop)
     }
 
     const startLoop = () => {
-      if (!reducedMotion && isVisible && !document.hidden && !rafId) {
+      if (initialized && !reducedMotion && isVisible && !document.hidden && !rafId) {
         rafId = window.requestAnimationFrame(loop)
       }
     }
 
-    startLoop()
+    let startTimer = 0
+    const initTimer = window.setTimeout(() => {
+      resize()
+      drawFrame(frame)
+      initialized = true
+      startTimer = window.setTimeout(startLoop, 320)
+    }, 60)
 
     const ro = new ResizeObserver(() => {
+      if (!initialized) return
+      const nextW = host.clientWidth || 1280
+      const nextH = host.clientHeight || 720
+      if (nextW === width && nextH === height) return
       resize()
       drawFrame(frame)
     })
@@ -350,6 +364,8 @@ export function HeroBackground({ activeTheme, pointerRef }: HeroBackgroundProps)
     document.addEventListener('visibilitychange', onVisChange)
 
     return () => {
+      window.clearTimeout(initTimer)
+      window.clearTimeout(startTimer)
       if (rafId) window.cancelAnimationFrame(rafId)
       ro.disconnect()
       io.disconnect()

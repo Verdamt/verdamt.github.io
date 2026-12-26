@@ -239,7 +239,7 @@ export function CardHeroBackground({ variant }: CardHeroBackgroundProps) {
       const rect = container.getBoundingClientRect()
       w = Math.max(240, Math.floor(rect.width))
       h = Math.max(300, Math.floor(rect.height))
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.floor(w * dpr)
       canvas.height = Math.floor(h * dpr)
       canvas.style.width = `${w}px`
@@ -582,36 +582,35 @@ export function CardHeroBackground({ variant }: CardHeroBackgroundProps) {
       }
     }
 
-    resize()
-    const ro = new ResizeObserver(resize)
+    let initialized = false
+    const ensureInit = () => {
+      if (initialized) return
+      initialized = true
+      resize()
+      if (variant === 'antares') drawAntares(0)
+      else drawZerta(0, 0)
+    }
+
+    const ro = new ResizeObserver(() => {
+      if (!initialized) return
+      resize()
+      if (variant === 'antares') drawAntares(0)
+      else drawZerta(0, 0)
+    })
     ro.observe(container)
 
     let rafId = 0
     let lastTime = performance.now()
     let lastRender = 0
-    let inView = true
-
-    // Pause canvas painting when scrolled away from viewport (saves CPU/battery)
-    const io =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(
-            ([entry]) => {
-              const visible = Boolean(entry?.isIntersecting)
-              if (visible && !inView) lastTime = performance.now()
-              inView = visible
-            },
-            { rootMargin: '120px 0px' },
-          )
-        : null
-    io?.observe(container)
+    let inView = false
 
     const loop = (now: number) => {
-      if (document.hidden || !inView) {
-        lastTime = now
-        rafId = window.requestAnimationFrame(loop)
+      if (document.hidden || !inView || reducedMotion) {
+        rafId = 0
         return
       }
-      if (now - lastRender >= 33) {
+      const interval = window.innerWidth < 768 ? 50 : 33
+      if (now - lastRender >= interval) {
         const dt = Math.min(0.08, (now - lastTime) / 1000)
         lastTime = now
         lastRender = now
@@ -621,17 +620,51 @@ export function CardHeroBackground({ variant }: CardHeroBackgroundProps) {
       rafId = window.requestAnimationFrame(loop)
     }
 
-    if (reducedMotion) {
-      if (variant === 'antares') drawAntares(0)
-      else drawZerta(0, 0)
-    } else {
-      rafId = window.requestAnimationFrame(loop)
+    const startLoop = () => {
+      if (!inView || document.hidden) return
+      ensureInit()
+      if (!reducedMotion && !rafId) {
+        lastTime = performance.now()
+        rafId = window.requestAnimationFrame(loop)
+      }
     }
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+    }
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              inView = Boolean(entry?.isIntersecting)
+              if (inView) startLoop()
+              else stopLoop()
+            },
+            { rootMargin: '220px 0px' },
+          )
+        : null
+    if (io) {
+      io.observe(container)
+    } else {
+      inView = true
+      startLoop()
+    }
+
+    const onVisChange = () => {
+      if (document.hidden) stopLoop()
+      else startLoop()
+    }
+    document.addEventListener('visibilitychange', onVisChange)
 
     return () => {
       io?.disconnect()
       ro.disconnect()
-      window.cancelAnimationFrame(rafId)
+      document.removeEventListener('visibilitychange', onVisChange)
+      stopLoop()
     }
   }, [variant])
 
